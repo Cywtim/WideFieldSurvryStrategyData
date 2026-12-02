@@ -1,0 +1,16 @@
+# Keep observing logs on the local machine. Track directory markers at any depth.
+**/raw/nightly/**
+!**/raw/nightly/**/
+!**/raw/nightly/**/.gitkeep
+**/logs/**
+!**/logs/**/
+!**/logs/**/.gitkeep
+**/logs-rebuilt/**
+
+# Local interpreter, operating system, and request database files.
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+*.sqlite3
+*.sqlite3-*

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "project": "Southern-Synthetic-Demo",
+  "revision": "demo-1",
+  "facility": "Synthetic-Southern-Observatory",
+  "instrument_id": "DemoCam",
+  "timezone": "America/Santiago",
+  "night_boundary_hour": 12,
+  "site": {
+    "latitude_deg": -30.0,
+    "longitude_deg": -70.0,
+    "elevation_m": 2000
+  },
+  "instrument": {
+    "readout_seconds": 8,
+    "filter_change_seconds": 25,
+    "slew_seconds": 10,
+    "min_altitude_deg": 30,
+    "max_sun_altitude_deg": -18,
+    "min_moon_separation_deg": 20
+  },
+  "programs": {
+    "Wide": {
+      "kind": "wide",
+      "grid": "tiles",
+      "bands": ["g", "r", "i"],
+      "exposure_seconds": 30,
+      "exposures_per_band": 1,
+      "visit_rule": "any",
+      "cadence_nights": [3, 4],
+      "freshness_nights": 4,
+      "priority": 10
+    },
+    "Deep": {
+      "kind": "monitoring",
+      "bands": ["i"],
+      "exposure_seconds": 60,
+      "exposures_per_band": 2,
+      "visit_rule": "sequence",
+      "cadence_nights": [2, 3],
+      "freshness_nights": null,
+      "priority": 20
+    }
+  },
+  "grids": {
+    "tiles": {
+      "version": "v1",
+      "region": {
+        "ra_start_deg": 40,
+        "ra_span_deg": 12,
+        "dec_min_deg": -32,
+        "dec_max_deg": -28,
+        "ra_step_deg": 4,
+        "dec_step_deg": 4
+      },
+      "group_count": 2,
+      "group_version": "v1"
+    }
+  },
+  "all_grid_targets": ["Wide"],
+  "targets": "targets.csv",
+  "exposures": ["observations.csv"],
+  "exposure_mapping": "mapping.json",
+  "complete_nights": [
+    "2023-12-01", "2023-12-02", "2023-12-03", "2023-12-04",
+    "2023-12-05", "2023-12-06", "2023-12-07"
+  ]
+}

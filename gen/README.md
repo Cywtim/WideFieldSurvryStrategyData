@@ -1,0 +1,55 @@
+# Generate a survey project
+
+Describe your survey in a JSON file and supply target coordinates, a grid catalog, or exposure records. The generator writes the project profile, target list, grid catalogs, group assignments, and exposure log in a format that `WideFieldSurvryStrategy` can read. Python must be able to import `wfst_strategy`. Install the package or place the `WideFieldSurvryStrategy` and `WideFieldSurvryStrategyData` repositories in the same parent directory.
+
+## Run the example
+
+From `WideFieldSurvryStrategyData/`, check the example inputs and create the synthetic project in `demo_survey/`. The output directory must be new or empty. For your own project, pass your requirements file to `--spec` and choose an output directory such as an empty `your_telescope/`.
+
+```sh
+python3 gen/create_project.py --spec gen/example/requirements.json --dry-run
+python3 gen/create_project.py --spec gen/example/requirements.json --output demo_survey
+```
+
+From `WideFieldSurvryStrategy/`, validate the project, generate an observing-frequency report and sky map, and draft a schedule. Plotting and scheduling require the strategy repository's full set of dependencies.
+
+```sh
+profile=../WideFieldSurvryStrategyData/demo_survey/project.json
+python -m wfst_strategy --profile "$profile" validate
+python -m wfst_strategy --profile "$profile" report --as-of 2023-12-01 --output output/example-report.json
+python -m wfst_strategy --profile "$profile" map --as-of 2023-12-01 --band r --output output/example-r.png
+python -m wfst_strategy --profile "$profile" plan --start 2023-12-09T02:00:00Z --end 2023-12-09T02:30:00Z --available-bands g r i --output output/example-draft.json
+```
+
+The example defines a three-band `Wide` program with six grid fields in two groups and a `Deep` program with one target specified by its own coordinates. [Example requirements](example/requirements.json)
+
+Use the four sample exposure records to check how visits are counted. On the local observing night of December 1, `Wide/F000001` had one accepted g exposure and one accepted r exposure. Together they count as one visit, so the next visit is due December 4–5. `Deep/South-A` had one 60-second i exposure. Its visit requires two. [Target list](example/targets.csv) · [Raw observing log](example/observations.csv) · [Column and quality mapping](example/mapping.json)
+
+## Define your own survey
+
+Copy `example/` and edit the copy. Input paths can be relative to the directory containing the requirements JSON file.
+
+| Input | What to specify |
+|---|---|
+| Project and observing rules | Set `project`, `revision`, `facility`, `instrument_id`, the IANA `timezone`, and the local `night_boundary_hour`. In `programs`, give each program its filters, exposure time, exposures per band, priority, revisit interval, and optional freshness window for coverage in each band. With `visit_rule=any`, an accepted exposure in any configured band qualifies that night as a visit. With `sequence`, all required exposures must be completed on the same observing night. |
+| Grid fields | Set `version` for each entry in `grids`. Use `catalog` to import a CSV with `field_id,ra_deg,dec_deg` and ICRS coordinates in degrees. Use `catalog_columns` to map standard names to source columns. To generate a grid, set `region` to the starting RA, RA span, lower and upper Dec limits, and RA and Dec step sizes. RA advances from the start, excludes the end of the span, and can cross 0°. Dec advances from the lower limit and includes the upper limit when a step lands on it. The generator places one center at each included pole. The instrument determines the exposure footprint around each field center. |
+| Groups | Within a grid, set `groups` to a CSV with `field_id,group` and assign each field to one group. Alternatively, set `group_count` to generate groups with balanced field counts. Both methods require a `group_version`. The group count can be at most the number of fields. Omit the group settings for an ungrouped grid. |
+| Targets | Set a program's default `grid` and include the program in `all_grid_targets` to use every field as a target. Each target then inherits its field ID. For selected fields, supply `program,target_id,field_id` in the `targets` CSV. For independent targets, supply `program,target_id,ra_deg,dec_deg`. Use `target_columns` to map standard names to source columns, for example `{"target_id":"Name","ra_deg":"RA","dec_deg":"Dec"}`. Standard column names work directly. |
+| Exposure history | Set `exposures` to one CSV path or a list of paths. The standard columns are `exposure_id,observed_at,program,target_id,band,seconds,quality`. For custom columns, set `exposure_mapping` to a mapping file and map source quality values to `accepted`, `rejected`, or `pending`. If you have no exposure history, omit the exposure input to create an empty log with its column headers. List only local observing nights with confirmed complete records in `complete_nights`. The default is an empty list. |
+| Site and instrument | For scheduling, supply the site's latitude, longitude, and elevation in `site`. In `instrument`, specify readout, slew, and filter-change times, minimum target altitude, maximum solar altitude, and minimum angular separation from the Moon. Both sections are optional for historical statistics. The example values describe a synthetic observatory. |
+
+## Review and reproduce the output
+
+Each output project contains `project.json`, `targets.csv`, and `logs/exposures.csv`. Grid catalogs are written under `catalogs/`, and group assignments under `groups/` when configured. The original requirements are saved in `raw/requirements.json`, with input CSVs and mapping files under `raw/inputs/`. Pass `raw/replay.json` to `--spec` to rebuild the project in a new directory.
+
+In a Git clone of this data repository, each generated project retains the log directories. Restore `logs/exposures.csv` from your data archive before running the survey. To rebuild instead, restore the original exposure inputs at the paths listed in `raw/replay.json` (relative to `raw/`) and run the generator with that replay file. The project checksum list covers the restored files as well.
+
+The project’s `SHA256SUMS` records the checksums of the generated files. To verify them, run `sha256sum -c SHA256SUMS` from the output project's root directory. On macOS, use `shasum -a 256 -c SHA256SUMS`.
+
+The generator preserves extra columns in standard-format exposure logs, including provenance fields such as `source_path`. To archive an external observing log, list it explicitly in the requirements file. When changing grids, check how historical exposures correspond to the new fields. The same field ID can represent different coordinates in different grids.
+
+Run the generator regression tests from `WideFieldSurvryStrategyData/` with `python3 -m unittest discover -s gen/tests -v`.
+
+## Create a project through DSH
+
+You can describe a project to DSH in English. For example, “Build a grid from the RA and Dec columns in my table, split it into eight groups, and revisit each pointing in g and r every three to four nights. Save the project in my new directory.” Supply the column names, angular units, and exposure requirements. For scheduling, also provide site and instrument parameters. DSH puts the requirements into the same JSON format and runs the generator.

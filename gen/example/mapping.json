@@ -1,0 +1,15 @@
+{
+  "columns": {
+    "exposure_id": "Frame",
+    "observed_at": "UTC_Start",
+    "program": "Survey",
+    "target_id": "Field",
+    "band": "Filter",
+    "seconds": "Seconds",
+    "quality": "Flag"
+  },
+  "quality": {
+    "OK": "accepted",
+    "BAD": "rejected"
+  }
+}
