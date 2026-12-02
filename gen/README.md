@@ -1,20 +1,20 @@
 # Generate a survey project
 
-Describe your survey in a JSON file and supply target coordinates, a grid catalog, or exposure records. The generator writes the project profile, target list, grid catalogs, group assignments, and exposure log in a format that `WideFieldSurvryStrategy` can read. Python must be able to import `wfst_strategy`. Install the package or place the `WideFieldSurvryStrategy` and `WideFieldSurvryStrategyData` repositories in the same parent directory.
+Describe your survey in a JSON file and supply target coordinates, a grid catalog, or exposure records. The generator writes the project profile, target list, grid catalogs, group assignments, and exposure log in a format that `WideFieldSurvryStrategy` can read. Install the engine once in the Python environment used by the generator. From the engine checkout, run `python -m pip install '.[full]'`. For source development, you can instead put your chosen engine checkout on Python's `PYTHONPATH`. The data tools use the importable package first. An adjacent checkout named `WideFieldSurvryStrategy` is a fallback when the package is unavailable.
 
 ## Run the example
 
-From `WideFieldSurvryStrategyData/`, check the example inputs and create the synthetic project in `demo_survey/`. The output directory must be new or empty. For your own project, pass your requirements file to `--spec` and choose an output directory such as an empty `your_telescope/`.
+From the root of this data checkout, check the example inputs and create the synthetic project in `demo_survey/`. The output directory must be new or empty. For your own project, pass your requirements file to `--spec` and choose an output directory such as an empty `your_telescope/`.
 
 ```sh
 python3 gen/create_project.py --spec gen/example/requirements.json --dry-run
 python3 gen/create_project.py --spec gen/example/requirements.json --output demo_survey
 ```
 
-From `WideFieldSurvryStrategy/`, validate the project, generate an observing-frequency report and sky map, and draft a schedule. Plotting and scheduling require the strategy repository's full set of dependencies.
+From the same data repository root, validate the generated profile and run reports, maps, and schedules with the installed engine. Plotting and scheduling use the engine's full dependencies.
 
 ```sh
-profile=../WideFieldSurvryStrategyData/demo_survey/project.json
+profile=demo_survey/project.json
 python -m wfst_strategy --profile "$profile" validate
 python -m wfst_strategy --profile "$profile" report --as-of 2023-12-01 --output output/example-report.json
 python -m wfst_strategy --profile "$profile" map --as-of 2023-12-01 --band r --output output/example-r.png
@@ -27,7 +27,7 @@ Use the four sample exposure records to check how visits are counted. On the loc
 
 ## Define your own survey
 
-Copy `example/` and edit the copy. Input paths can be relative to the directory containing the requirements JSON file.
+Copy `example/` and edit the copy. Relative input paths inside the requirements JSON resolve from that file's directory. The CLI arguments `--spec` and `--output` accept absolute paths or paths relative to the current working directory.
 
 | Input | What to specify |
 |---|---|
@@ -38,9 +38,11 @@ Copy `example/` and edit the copy. Input paths can be relative to the directory 
 | Exposure history | Set `exposures` to one CSV path or a list of paths. The standard columns are `exposure_id,observed_at,program,target_id,band,seconds,quality`. For custom columns, set `exposure_mapping` to a mapping file and map source quality values to `accepted`, `rejected`, or `pending`. If you have no exposure history, omit the exposure input to create an empty log with its column headers. List only local observing nights with confirmed complete records in `complete_nights`. The default is an empty list. |
 | Site and instrument | For scheduling, supply the site's latitude, longitude, and elevation in `site`. In `instrument`, specify readout, slew, and filter-change times, minimum target altitude, maximum solar altitude, and minimum angular separation from the Moon. Both sections are optional for historical statistics. The example values describe a synthetic observatory. |
 
+By default, the nightly PNG plots commanded pointing centers by filter. Set `"daily_plot_reference": "builtin:wfst"` to use the WFST field rectangles and extinction mask packaged with the engine. To supply your own compatible numeric NPZ, set the same key to its path in the requirements file. The generator archives that input and records a profile-relative path.
+
 ## Review and reproduce the output
 
-Each output project contains `project.json`, `targets.csv`, and `logs/exposures.csv`. Grid catalogs are written under `catalogs/`, and group assignments under `groups/` when configured. The original requirements are saved in `raw/requirements.json`, with input CSVs and mapping files under `raw/inputs/`. Pass `raw/replay.json` to `--spec` to rebuild the project in a new directory.
+Each output project contains `project.json`, `targets.csv`, `logs/exposures.csv`, and an `obs/` directory. A subsequent `plan` run fills `obs/YYMMDD_daily_update.csv` and `obs/YYMMDD_daily_update.png` with the exposure list and pointing map for the local observing night. Grid catalogs are written under `catalogs/`, and group assignments under `groups/` when configured. The original requirements are saved in `raw/requirements.json`, with input CSVs and mapping files under `raw/inputs/`. Pass `raw/replay.json` to `--spec` to rebuild the project in a new directory.
 
 In a Git clone of this data repository, each generated project retains the log directories. Restore `logs/exposures.csv` from your data archive before running the survey. To rebuild instead, restore the original exposure inputs at the paths listed in `raw/replay.json` (relative to `raw/`) and run the generator with that replay file. The project checksum list covers the restored files as well.
 

@@ -10,6 +10,6 @@ except ModuleNotFoundError as exc:
         raise
     sibling = Path(__file__).resolve().parents[2] / "WideFieldSurvryStrategy"
     if not (sibling / "wfst_strategy/__init__.py").is_file():
-        raise SystemExit("Install WideFieldSurvryStrategy with this Python, or place its checkout beside the data directory.")
+        raise SystemExit("Install WideFieldSurvryStrategy with this Python or put its checkout on PYTHONPATH.")
     sys.path.insert(0, str(sibling))
     from wfst_strategy import config, history, import_csv

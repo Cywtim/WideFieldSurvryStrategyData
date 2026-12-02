@@ -16,10 +16,11 @@ from engine_support import config, history
 from grid_inputs import build_grids
 from log_inputs import write_logs
 
+BUILTIN_WFST_REFERENCE = "builtin:wfst"
 PROFILE = ("project", "revision", "facility", "instrument_id", "timezone", "programs")
 INPUT_OPTIONS = {"schema_version", "site", "instrument", "night_boundary_hour", "complete_nights",
                  "grids", "targets", "target_columns", "all_grid_targets", "exposures",
-                 "exposure_mapping", "request_store"}
+                 "exposure_mapping", "request_store", "daily_plot_reference"}
 POLICY = {"kind", "bands", "exposure_seconds", "exposures_per_band", "cadence_nights",
           "freshness_nights", "visit_rule", "priority", "grid"}
 TARGET = ("program", "target_id", "field_id", "grid", "ra_deg", "dec_deg", "log_name", "active",
@@ -124,6 +125,9 @@ def archive_inputs(spec, source_dir, raw):
     for key in ("targets", "exposure_mapping"):
         if replay.get(key) is not None:
             replay[key] = archive(replay[key])
+    reference = replay.get("daily_plot_reference")
+    if reference is not None and reference != BUILTIN_WFST_REFERENCE:
+        replay["daily_plot_reference"] = archive(reference)
     logs = replay.get("exposures")
     if logs is not None:
         if isinstance(logs, str):
@@ -192,12 +196,19 @@ def generate(source, stage):
     original = json.loads((raw / "requirements.json").read_text(encoding="utf-8-sig"), object_pairs_hook=unique_keys)
     profile = prepare_profile(original)
     spec = archive_inputs(original, source.parent, raw)
+    reference = spec.get("daily_plot_reference")
+    if reference == BUILTIN_WFST_REFERENCE:
+        profile["daily_plot_reference"] = reference
+    elif reference is not None:
+        profile["daily_plot_reference"] = (Path("raw") / reference).as_posix()
     refs, fields = build_grids(spec.get("grids", {}), stage, raw.joinpath)
     profile["grids"] = refs
     write_targets(spec, fields, stage / profile["targets"], raw.joinpath)
     count = write_logs(spec.get("exposures"), spec.get("exposure_mapping"), stage / profile["exposures"],
                        raw.joinpath, project=profile["project"])
     (stage / profile["exposures"]).with_name(".gitkeep").touch()
+    (stage / "obs").mkdir()
+    (stage / "obs" / ".gitkeep").touch()
     write_json(stage / "project.json", profile)
     checked, targets = config.load(stage / "project.json")
     history.validate_exposures(checked, targets, stage / profile["exposures"])

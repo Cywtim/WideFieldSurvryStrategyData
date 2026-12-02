@@ -6,6 +6,7 @@
   "instrument_id": "WFST",
   "timezone": "Asia/Shanghai",
   "night_boundary_hour": 12,
+  "daily_plot_reference": "builtin:wfst",
   "targets": "targets.csv",
   "exposures": "logs/exposures.csv",
   "complete_nights": [],

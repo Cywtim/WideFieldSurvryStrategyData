@@ -29,6 +29,17 @@ class BuildTests(unittest.TestCase):
         edit(spec)
         self.spec.write_text(json.dumps(spec))
 
+    def test_bundled_plot_reference_survives_generation_and_replay(self):
+        self.configure(lambda spec: spec.update(daily_plot_reference="builtin:wfst"))
+        build(self.spec, self.output)
+        replay = self.output / "raw/replay.json"
+        self.assertEqual(json.loads(replay.read_text())["daily_plot_reference"], "builtin:wfst")
+        replica = self.root / "replica"
+        build(replay, replica)
+        for root in (self.output, replica):
+            self.assertEqual(json.loads((root / "project.json").read_text())["daily_plot_reference"], "builtin:wfst")
+            self.assertEqual(list((root / "raw").rglob("*.npz")), [])
+
     def test_build_then_replay_after_removing_original_inputs(self):
         self.output.mkdir()
         info = build(self.spec, self.output)
@@ -60,6 +71,7 @@ class BuildTests(unittest.TestCase):
         listed = subprocess.check_output(["git", "ls-files", "-z"], cwd=self.output)
         tracked = set(listed.decode().split("\0"))
         self.assertIn("logs/.gitkeep", tracked)
+        self.assertIn("obs/.gitkeep", tracked)
         self.assertNotIn("logs/exposures.csv", tracked)
         for relative in replay["exposures"]:
             path = Path("raw") / relative
