@@ -40,6 +40,38 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(json.loads((root / "project.json").read_text())["daily_plot_reference"], "builtin:wfst")
             self.assertEqual(list((root / "raw").rglob("*.npz")), [])
 
+    def test_night_sun_altitude_is_preserved_and_validated(self):
+        self.configure(lambda spec: spec.update(night_sun_altitude_deg=-18.5))
+        build(self.spec, self.output)
+        profile = json.loads((self.output / "project.json").read_text())
+        self.assertEqual(profile["night_sun_altitude_deg"], -18.5)
+        for invalid in [-91, 91, True]:
+            with self.subTest(invalid=invalid):
+                self.configure(lambda spec: spec.update(night_sun_altitude_deg=invalid))
+                with self.assertRaisesRegex(ValueError, "night_sun_altitude_deg"):
+                    build(self.spec, dry_run=True)
+
+    def test_project_adapter_is_packaged_and_replays_without_running_it(self):
+        adapter = self.inputs / "read_night.py"
+        adapter.write_text("raise RuntimeError('adapter ran during generation')\n")
+        pattern = r"camera_(?P<night>\d{4}-\d{2}-\d{2})\.fits"
+        self.configure(lambda spec: spec.update(nightly_log_adapter=adapter.name,
+                                                nightly_log_filename_pattern=pattern,
+                                                nightly_log_date_format="%Y-%m-%d"))
+        build(self.spec, dry_run=True)
+        build(self.spec, self.output)
+        adapter_source = adapter.read_bytes()
+        self.inputs.rename(self.root / "old inputs")
+        replica = self.root / "replica"
+        build(self.output / "raw/replay.json", replica)
+        for project in (self.output, replica):
+            profile = json.loads((project / "project.json").read_text())
+            self.assertEqual(profile["nightly_log_adapter"], "tools/read_night.py")
+            self.assertEqual(profile["nightly_log_filename_pattern"], pattern)
+            self.assertEqual(profile["nightly_log_date_format"], "%Y-%m-%d")
+            self.assertEqual((project / profile["nightly_log_adapter"]).read_bytes(), adapter_source)
+            self.assertTrue((project / "raw/nightly/.gitkeep").is_file())
+
     def test_build_then_replay_after_removing_original_inputs(self):
         self.output.mkdir()
         info = build(self.spec, self.output)
@@ -80,6 +112,16 @@ class BuildTests(unittest.TestCase):
             self.assertIn((path.parent / ".gitignore").as_posix(), tracked)
         for key in ("targets", "exposure_mapping"):
             self.assertIn(f"raw/{replay[key]}", tracked)
+
+    def test_planning_configured_with_instrument_and_default_site(self):
+        self.configure(lambda spec: spec.pop("site"))
+        result = build(self.spec, self.output)
+        self.assertTrue(result["planning_configured"])
+        self.assertNotIn("site", json.loads((self.output / "project.json").read_text()))
+        for empty in (None, {}):
+            with self.subTest(site=empty):
+                self.configure(lambda spec: spec.update(site=empty))
+                self.assertTrue(build(self.spec, dry_run=True)["planning_configured"])
 
     def test_empty_history_and_mapped_coordinates(self):
         (self.inputs / "custom.csv").write_text("program,object,RA,Dec\nDeep,new,12,30\n")

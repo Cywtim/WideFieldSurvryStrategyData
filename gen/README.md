@@ -36,13 +36,26 @@ Copy `example/` and edit the copy. Relative input paths inside the requirements 
 | Groups | Within a grid, set `groups` to a CSV with `field_id,group` and assign each field to one group. Alternatively, set `group_count` to generate groups with balanced field counts. Both methods require a `group_version`. The group count can be at most the number of fields. Omit the group settings for an ungrouped grid. |
 | Targets | Set a program's default `grid` and include the program in `all_grid_targets` to use every field as a target. Each target then inherits its field ID. For selected fields, supply `program,target_id,field_id` in the `targets` CSV. For independent targets, supply `program,target_id,ra_deg,dec_deg`. Use `target_columns` to map standard names to source columns, for example `{"target_id":"Name","ra_deg":"RA","dec_deg":"Dec"}`. Standard column names work directly. |
 | Exposure history | Set `exposures` to one CSV path or a list of paths. The standard columns are `exposure_id,observed_at,program,target_id,band,seconds,quality`. For custom columns, set `exposure_mapping` to a mapping file and map source quality values to `accepted`, `rejected`, or `pending`. If you have no exposure history, omit the exposure input to create an empty log with its column headers. List only local observing nights with confirmed complete records in `complete_nights`. The default is an empty list. |
-| Site and instrument | For scheduling, supply the site's latitude, longitude, and elevation in `site`. In `instrument`, specify readout, slew, and filter-change times, minimum target altitude, maximum solar altitude, and minimum angular separation from the Moon. Both sections are optional for historical statistics. The example values describe a synthetic observatory. |
+| Site and instrument | To schedule at the telescope's fixed location, set `latitude_deg`, `longitude_deg`, and `elevation_m` together in `site`. An omitted, null, or empty `site` selects the WFST default at Lenghu. In `instrument`, specify readout, slew, and filter-change times, minimum target altitude, maximum solar altitude for an exposure, and minimum angular separation from the Moon. Both sections are optional for historical statistics. The example values describe a synthetic observatory. |
+| Nightly observing window | Set the optional top-level `night_sun_altitude_deg` to the solar altitude in degrees used to determine dusk and dawn at your site. WFST uses −19°. An explicit start or end time overrides the corresponding solar boundary for that plan. |
+
+For ongoing nightly ingestion, add the adapter and the observatory's filename convention to your requirements. This example accepts `ChileCam_2026-12-02.txt` from a camera that dates its nightly logs with a four-digit year.
+
+```json
+{
+  "nightly_log_adapter": "camera/read_night.py",
+  "nightly_log_filename_pattern": "ChileCam_(?P<night>[0-9]{4}-[0-9]{2}-[0-9]{2})[.]txt",
+  "nightly_log_date_format": "%Y-%m-%d"
+}
+```
+
+The generator resolves the adapter path from the requirements file, copies the one Python entry script into `tools/` and creates `raw/nightly/` for originals. Put additional imported local modules alongside the generated entry script or install them in its Python environment. The filename pattern matches the entire filename case-insensitively. Its `night` group must parse with the supplied date format (default `%y%m%d`). The adapter defines the file contents, time convention, target mapping and quality rules for the telescope. Include any initial exposure history when building a new snapshot. The full WFST profile and its reader show how to support Excel, CSV and delimited text with the same observing columns. [WFST profile](../wfst/project.json) · [WFST import guide](../wfst/tools/log-import.md)
 
 By default, the nightly PNG plots commanded pointing centers by filter. Set `"daily_plot_reference": "builtin:wfst"` to use the WFST field rectangles and extinction mask packaged with the engine. To supply your own compatible numeric NPZ, set the same key to its path in the requirements file. The generator archives that input and records a profile-relative path.
 
 ## Review and reproduce the output
 
-Each output project contains `project.json`, `targets.csv`, `logs/exposures.csv`, and an `obs/` directory. A subsequent `plan` run fills `obs/YYMMDD_daily_update.csv` and `obs/YYMMDD_daily_update.png` with the exposure list and pointing map for the local observing night. Grid catalogs are written under `catalogs/`, and group assignments under `groups/` when configured. The original requirements are saved in `raw/requirements.json`, with input CSVs and mapping files under `raw/inputs/`. Pass `raw/replay.json` to `--spec` to rebuild the project in a new directory.
+Each output project contains `project.json`, `targets.csv`, `logs/exposures.csv`, and an `obs/` directory. A subsequent `plan` run fills `obs/YYMMDD/YYMMDD_daily_update.csv` and `obs/YYMMDD/YYMMDD_daily_update.png` with the exposure list and pointing map for the local observing night. Grid catalogs are written under `catalogs/`, and group assignments under `groups/` when configured. The original requirements are saved in `raw/requirements.json`, with input CSVs and mapping files under `raw/inputs/`. Pass `raw/replay.json` to `--spec` to rebuild the project in a new directory.
 
 In a Git clone of this data repository, each generated project retains the log directories. Restore `logs/exposures.csv` from your data archive before running the survey. To rebuild instead, restore the original exposure inputs at the paths listed in `raw/replay.json` (relative to `raw/`) and run the generator with that replay file. The project checksum list covers the restored files as well.
 
@@ -54,4 +67,4 @@ Run the generator regression tests from `WideFieldSurvryStrategyData/` with `pyt
 
 ## Create a project through DSH
 
-You can describe a project to DSH in English. For example, “Build a grid from the RA and Dec columns in my table, split it into eight groups, and revisit each pointing in g and r every three to four nights. Save the project in my new directory.” Supply the column names, angular units, and exposure requirements. For scheduling, also provide site and instrument parameters. DSH puts the requirements into the same JSON format and runs the generator.
+You can describe a project to DSH in English. For example, “Build a grid from the RA and Dec columns in my table, split it into eight groups, and revisit each pointing in g and r every three to four nights. Save the project in my new directory.” Supply the column names, angular units, and exposure requirements. For scheduling, also provide the instrument parameters and any telescope site recorded in your project. DSH puts the requirements into the same JSON format and runs the generator.

@@ -20,11 +20,51 @@ python -m wfst_strategy.plot_sky_map --input output/wfst-week.json --band r --ou
 python -m wfst_strategy --profile "$profile" plan --start 2026-12-02T22:00:00+08:00 --end 2026-12-02T22:30:00+08:00 --available-bands u g r --output output/wfst-draft.json
 ```
 
-The last command saves the half-hour WFST draft in `wfst/obs/261202_daily_update.csv` and its planned pointing map in `wfst/obs/261202_daily_update.png`. Each telescope has an `obs/` directory beside its project profile. The filename uses the local observing-night date, and rerunning the plan for that night replaces the pair. The JSON draft also goes to the specified `--output` path, relative to the working directory in this example. The project stores new `temp` requests in `wfst/state/requests.sqlite3` inside the data directory.
+The last command saves the half-hour WFST draft in `wfst/obs/261202/261202_daily_update.csv` and its planned pointing map in `wfst/obs/261202/261202_daily_update.png`. The directory and filenames use the local observing-night date in the selected telescope’s time zone. A rerun updates an existing generic draft for that night. The JSON draft also goes to the specified `--output` path, relative to the working directory in this example. The project stores new `temp` requests in `wfst/state/requests.sqlite3` inside the data directory.
+
+### Build a WFST period plan
+
+Install the strategy engine with its WFST scheduling dependencies and select this profile from any working directory. Restore the group histories and rotation seed listed below when working from a fresh clone. Generate a trial in a new directory with the desired bands for each program.
+
+```sh
+survey-strategy --profile /path/to/wfst/project.json plan-night --night 2026-12-03 \
+  --wf-bands u r --dh-bands u g r --output-dir /path/to/new/trial
+```
+
+For a new official night, omit `--output-dir` to publish numbered period CSVs, a period index, the merged CSV, maps, and a rotation snapshot in `obs/YYMMDD/`. The dated directory uses the local observing night of the selected telescope. The profile provides the site and timezone. The native recipe provides the nightly WF/DH settings and the recurring NEP and M31 programs. Temporary requests with an observing window belong to the project request store. The software and data can live in independently named directories. [WFST recipe](wfst/native_recipe.json)
+
+| Input or state | Location relative to `wfst/` | Role |
+| --- | --- | --- |
+| Site, geometry and program selection | `project.json`, `native_recipe.json` | `native.geometry` maps the driver's logical filenames to local files. Its `group_versions` identify the matching WF and DH memberships. |
+| Pointings, group centers and starting fields, active mask, DH corrections and field widths | `raw/grid/` | The DW_4 layout supplies membership, centers and start fields. The night driver uses `archived-dw2/idset_galaxymask_DW.npy` as its traversal mask. Six entries differ from the later DW_4 mask. |
+| Galactic extinction map | `reference/sky/EBV_SFD98_1_512.fits` | Shared native plotting input. The compressed `plan_map.npz` also supports the report and daily-map tools. |
+| Observing history, locally restored or rebuilt | `logs/groups/<WF group version>/sci_summary_{u,g,r}.csv`, `logs/exposures.csv` | The matrices drive WF cadence and dither choices. Subsequent matched DH ledger exposures continue the DH dither history. |
+| Migrated DH history through 2026-12-02 | `logs/legacy/sci_list/sci_summary_{u,g,r}.csv` | The Dec 3 replay uses the four DH rows in each archived table. For later dates, each night's matched DH exposures in a group and band are divided by the group size and capped at one. Only nights strictly earlier than the planned night contribute. |
+| Initial high-altitude rotation | `logs/native/rotation_seed.json` | The Dec 2 migration seed contains the ten last-pick timestamps available before Dec 3. Entries dated Dec 3 were excluded. A fresh start can set `native.rotation_seed` to `null`. |
+| Approved planner state | `obs/YYMMDD/rotation.json` | Plans consume the latest earlier snapshot for the active WF group version. A trial writes its state in its own output directory. Actual exposure history is updated separately from delivered observing logs. |
+
+Back up `raw/nightly/` and `logs/` separately from Git. The WFST group matrices and exposure ledger can be rebuilt from the nightly files. The two migration inputs, `logs/legacy/sci_list/` and `logs/native/rotation_seed.json`, must be included in a backup for reproducible replay.
+
+The [2026-12-03 period index](wfst/obs/261203/index.csv) covers all 517 approved exposures. The two row-index columns in the final CSV reset at each period boundary. Matching these indices, shutter times, filters and pointings to the archived notebook run recovers 34, 81, 81, 114, 193 and 14 exposures in periods 0 through 5. Period 0 omits the twelve M31 r-band exposures removed from the final list. Periods 1 through 5 retain the original native CSVs. The period maps use the final commanded coordinates, including the DH pointing corrections.
+
+### Update the WFST log
+
+From the data repository root, pass the delivered nightly file directly to the installed engine. WFST accepts Excel (.xlsx), CSV and delimited text (.txt) with the WFST observing-log columns.
+
+```sh
+python -m wfst_strategy --profile wfst/project.json logs update /path/to/WFST_261202.xlsx
+```
+
+The update archives the original file in `wfst/raw/nightly/` and refreshes two cumulative histories inside the WFST data directory.
+
+- `wfst/logs/observations.csv` contains the individual observations with measured coordinates from the archived nights.
+- `wfst/logs/groups/<group_version>/sci_summary_<band>.csv` contains one WF group per row and one archived night per date column, newest first. The current `dw4-wf48-v1` tables cover u, g and r. Through 2026-12-02 they cover 48 groups across 305 archived nights.
+
+The per-night observation table, group coverage table and observed pointing map go in `wfst/logs/nightly/`. The legacy notebook snapshot for u, g and r is archived separately under `wfst/logs/legacy/sci_list/`. [Nightly log guide](wfst/tools/log-import.md#output-files)
 
 ### Historical replay for the December 1 observing night
 
-The archived allocation ran from 03:23:17 through 07:03:35 China Standard Time (UTC+08:00) on December 2, 2026, with the g and r filters. The local observing-night date is December 1, hence the `261201` filenames. These files show a draft generated by replaying that allocation with the current planner. [Replay exposure list](wfst/obs/261201_daily_update.csv) · [Replay sky map](wfst/obs/261201_daily_update.png)
+The archived allocation ran from 03:23:17 through 07:03:35 China Standard Time (UTC+08:00) on December 2, 2026, with the g and r filters. The local observing-night date is December 1, hence the `261201` filenames. These files show a draft generated by replaying that allocation with the current planner. [Replay exposure list](wfst/obs/261201/261201_daily_update.csv) · [Replay sky map](wfst/obs/261201/261201_daily_update.png)
 
 ## Fields, groups, and targets
 
@@ -35,18 +75,18 @@ The archived allocation ran from 03:23:17 through 07:03:35 China Standard Time (
 | [Original grid files](wfst/raw/grid/) | Archived from `WFST/data/` in the original project. These files contain the original fields, DW_4 group membership and centers, the active mask, DH names and corrections, and the field widths used for WF dithers. |
 | [Special-program catalog](wfst/catalogs/extra-notebook-v1/catalog.csv) | The full-night scheduling cell in `notebooks/WFST_daily_update_full_night.ipynb` supplied the coordinates, exposure times, placement, grouping, and required-member flags for 5 NEP members and 12 M31 members. On odd-numbered days of the month, the notebook adds 0.031 radians to the RA of 10 M31 members. The table records the base positions and odd-day offsets separately. Two M31 entries share a display name and have distinct target IDs. |
 | [Historical temporary-target candidates](wfst/catalogs/extra-notebook-v1/temp_candidates.csv) | The same notebook lists 13 candidates with no explicit validity windows. They are archived here for reference. Set an observing window before registering a live request. |
-| [Survey target table](wfst/targets.csv) | Contains 1,448 targets across WF, DH, EX.NEP, and EX.M31. All 17 EX targets are available for historical reporting and have `active=false` for scheduling. The first scheduler handles members individually and cannot fully reproduce the notebook's linked sequences or date-dependent M31 pointings. |
+| [Survey target table](wfst/targets.csv) | Contains 1,448 targets across WF, DH, EX.NEP, and EX.M31. All 17 EX members are available for reporting. Their `active=false` flag applies to the generic field planner. The native period planner reads the grouped members of NEP and M31 from the recurring catalog when their programs are enabled in the recipe. |
 | [SFD extinction map](wfst/reference/sky/EBV_SFD98_1_512.fits) and [nightly plotting reference](wfst/reference/sky/plan_map.npz) | The plotting reference stores the mask derived from the archived SFD FITS map and the geometry used for the original WFST field rectangles. The data archive retains this copy of the plotting reference. The WFST profile uses `"daily_plot_reference": "builtin:wfst"` to load the copy packaged with the strategy engine. |
 
 To regenerate the reference, run `python -m wfst_strategy.build_plan_map --data-dir wfst --output output/plan_map-review.npz` from the data repository root with the engine and Healpy installed. The builder reads the archived FITS, grid, and width files. The existing `wfst/tools/build_plan_map.py` command also calls this engine module. [Archive rebuild script](wfst/tools/build_plan_map.py)
 
 The original notebook also used DW_2 files to summarize past observations. This exposure-by-exposure replay uses positions checked against the DW_4 targets. To determine which scheduling groups were used on a particular night, consult that night's schedule. [Three archived DW_2 source files](wfst/raw/grid/archived-dw2/)
 
-Group membership and field coordinates have independent versions. The source material documents 48 WF groups. To use an official 96-group mapping, add the new table under `groups/` and update `groups` and `group_version` in the profile. If pointings also change, create a new grid version and recheck the assignments of historical exposures.
+Group membership and field coordinates have independent versions. The source material documents 48 WF groups. To use an official 96-group mapping, add the new table under `groups/` and update `groups` and `group_version` in the profile. If pointings also change, create a new grid version and recheck the assignments of historical exposures. For a native WFST run, provide the corresponding membership, start fields, centers and DH mapping in `native.geometry`, update `native.group_versions`, and regenerate group histories. Bind new DH history and WF rotation seeds to their respective group versions.
 
 ## Exposure history and survey rules
 
-The archive contains 304 XLSX/CSV pairs spanning 2026-02-01 through 2026-12-01. The source selected for each night contributed a combined 109,549 records with coordinates. Of those, 75,452 unique exposures passed the program, filter, and positional matching checks. The replay classified 62,864 as accepted, 12,585 as rejected, and 3 as pending. The other records comprised 3,089 focus exposures, 29,563 unmatched target names, 1,020 positions outside the matching tolerance, and 425 exposures in filters outside the program recipe. The original files retain these records. Of the selected input tables, 25 had no exposure rows.
+The original 2026-12-02 snapshot contains 304 XLSX/CSV pairs spanning 2026-02-01 through 2026-12-01. The source selected for each night contributed a combined 109,549 records with coordinates. Of those, 75,452 unique exposures passed the program, filter, and positional matching checks. The replay classified 62,864 as accepted, 12,585 as rejected, and 3 as pending. The other records comprised 3,089 focus exposures, 29,563 unmatched target names, 1,020 positions outside the matching tolerance, and 425 exposures in filters outside the program recipe. The original files retain these records. Of the selected input tables, 25 had no exposure rows.
 
 The nightly audit records the counts for each night. The summary records totals, source substitutions, and matching tolerances. The import guide explains how to build a new snapshot from the original files. The local files are `wfst/logs/nightly_import.csv` and `wfst/logs/import_summary.json`. [Import guide](wfst/tools/log-import.md)
 
@@ -58,4 +98,4 @@ The WF replay uses u/g/r, a revisit interval of 3–4 local observing nights, an
 
 The `raw/grid/` and `raw/nightly/` directories preserve the originals. The derived CSV for 2026-04-15 duplicates the CSV for 2026-04-16. The original XLSX workbooks contain different records for those two nights, so the replay uses the April 15 workbook for April 15. The exposure history is built from individual nightly records. Group percentages, schedule files, and cumulative snapshots are excluded.
 
-From the root of the data directory, verify the snapshot inputs and fixed plotting reference with `shasum -a 256 -c SHA256SUMS` or, on Linux, `sha256sum -c SHA256SUMS`. The SHA-256 digest of the original notebook is `a6d789623509da0171ac038cbd07c438723a8430fcfef031ee648af43216f5dc`.
+The raw and derived log hashes in `SHA256SUMS` identify the original snapshot. A nightly update changes the working log hashes. To check a restored copy of the snapshot, run `shasum -a 256 -c SHA256SUMS` or, on Linux, `sha256sum -c SHA256SUMS`. The SHA-256 digest of the original notebook is `a6d789623509da0171ac038cbd07c438723a8430fcfef031ee648af43216f5dc`.

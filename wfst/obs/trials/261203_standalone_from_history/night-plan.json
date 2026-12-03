@@ -1,0 +1,117 @@
+{
+  "engine": "native_wfst",
+  "night": "2026-12-03",
+  "project": "WFST",
+  "profile_revision": "dw4-replay-20261202-v1",
+  "group_versions": {
+    "WF": "dw4-wf48-v1",
+    "DH": "dw4-dh4-v1"
+  },
+  "history_before": "2026-12-03",
+  "start_utc": "2026-12-03T12:02:53+00:00",
+  "end_utc": "2026-12-03T23:05:51+00:00",
+  "science_end_utc": "2026-12-03T23:05:51+00:00",
+  "reserved_boundary_seconds": {
+    "2": 115,
+    "3": 115
+  },
+  "trailing_reserve_seconds": 0,
+  "wf_bands": [
+    "u",
+    "r"
+  ],
+  "dh_bands": [
+    "u",
+    "g",
+    "r"
+  ],
+  "seed": 261203,
+  "recipe": "native_recipe.json",
+  "overrides": {},
+  "ex_omissions": [
+    {
+      "period": 0,
+      "band": "r",
+      "group": 2,
+      "targets": [
+        "WF851sci-M31",
+        "WF947sci-M31",
+        "WF948sci-M31",
+        "WF1049sci-M31",
+        "WF1050sci-M31",
+        "WF949sci-M31",
+        "M31",
+        "M31",
+        "WF852sci-M31",
+        "WF853sci-M31",
+        "WF950sci-M31",
+        "WF1051sci-M31"
+      ],
+      "limits_deg": [
+        28.0,
+        80.0
+      ],
+      "mandatory": false,
+      "reason": "altitude",
+      "violating_target": "WF947sci-M31",
+      "altitude_deg": 83.3874400306431,
+      "utc": "2026-12-03 12:48:15.000"
+    }
+  ],
+  "wf_omissions": [
+    {
+      "period": 3,
+      "group": 10,
+      "band": "u",
+      "target": "WF1649sci-1",
+      "command_ra": "07h52m07.86861958s",
+      "command_dec": "+26d21m15.99737181s",
+      "shutter_open_utc": "2026-12-03 20:28:28.000",
+      "exposure_seconds": 30.0,
+      "reason": "altitude",
+      "limits_deg": [
+        33.0,
+        77.0
+      ],
+      "shutter_phase": "end",
+      "altitude_deg": 77.07773373073026,
+      "utc": "2026-12-03 20:28:58.000"
+    },
+    {
+      "period": 4,
+      "group": 44,
+      "band": "u",
+      "target": "WF1082sci-2",
+      "command_ra": "08h04m39.77223s",
+      "command_dec": "+39d20m36.00313542s",
+      "shutter_open_utc": "2026-12-03 22:03:06.000",
+      "exposure_seconds": 30.0,
+      "reason": "altitude",
+      "limits_deg": [
+        33.0,
+        77.0
+      ],
+      "shutter_phase": "start",
+      "altitude_deg": 77.71265321950831,
+      "utc": "2026-12-03 22:03:06.000"
+    },
+    {
+      "period": 4,
+      "group": 20,
+      "band": "r",
+      "target": "WF1660sci-1",
+      "command_ra": "10h01m58.03158839s",
+      "command_dec": "+26d21m15.99737181s",
+      "shutter_open_utc": "2026-12-03 22:38:52.000",
+      "exposure_seconds": 30.0,
+      "reason": "altitude",
+      "limits_deg": [
+        33.0,
+        77.0
+      ],
+      "shutter_phase": "end",
+      "altitude_deg": 77.0829680688708,
+      "utc": "2026-12-03 22:39:22.000"
+    }
+  ]
+}

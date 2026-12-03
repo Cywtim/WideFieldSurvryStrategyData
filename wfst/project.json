@@ -6,6 +6,9 @@
   "instrument_id": "WFST",
   "timezone": "Asia/Shanghai",
   "night_boundary_hour": 12,
+  "nightly_log_adapter": "tools/rebuild_logs.py",
+  "nightly_log_filename_pattern": "^WFST_(?P<night>[0-9]{6})\\.(?:xlsx|csv|txt)$",
+  "nightly_log_date_format": "%y%m%d",
   "daily_plot_reference": "builtin:wfst",
   "targets": "targets.csv",
   "exposures": "logs/exposures.csv",
@@ -22,6 +25,23 @@
     "min_altitude_deg": 28,
     "max_sun_altitude_deg": -16,
     "min_moon_separation_deg": 25
+  },
+  "period_planning": {
+    "instrument": {
+      "filter_change_seconds": 300,
+      "temp_overhead_seconds": 60,
+      "max_altitude_deg": 80
+    },
+    "period_limits": {
+      "DH": {
+        "min_altitude_deg": 20,
+        "max_altitude_deg": 80
+      },
+      "WF": {
+        "min_altitude_deg": 33,
+        "max_altitude_deg": 77
+      }
+    }
   },
   "grids": {
     "wide": {
@@ -118,5 +138,34 @@
       "priority": 30
     }
   },
-  "request_store": "state/requests.sqlite3"
+  "request_store": "state/requests.sqlite3",
+  "native": {
+    "recipe": "native_recipe.json",
+    "geometry": {
+      "grid_dict.npy": "raw/grid/grid_dict.npy",
+      "idset_galaxymask_DW_4.npy": "raw/grid/archived-dw2/idset_galaxymask_DW.npy",
+      "set_2layer_DW_4.npy": "raw/grid/set_2layer_DW_4.npy",
+      "id_centers_2layer_DW_4.npy": "raw/grid/id_centers_2layer_DW_4.npy",
+      "id_starts_2layer_DW_4.npy": "raw/grid/id_starts_2layer_DW_4.npy",
+      "dh_names_DW_4.npy": "raw/grid/dh_names_DW_4.npy",
+      "DHugr_pointing_new.txt": "raw/grid/DHugr_pointing_new.txt",
+      "w_fov_changed.npy": "raw/grid/w_fov_changed.npy",
+      "EBV_SFD98_1_512.fits": "reference/sky/EBV_SFD98_1_512.fits"
+    },
+    "group_versions": {
+      "WF": "dw4-wf48-v1",
+      "DH": "dw4-dh4-v1"
+    },
+    "dh_history_seed": {
+      "directory": "logs/legacy/sci_list",
+      "through": "2026-12-02",
+      "bands": [
+        "u",
+        "g",
+        "r"
+      ],
+      "group_version": "dw4-dh4-v1"
+    },
+    "rotation_seed": "logs/native/rotation_seed.json"
+  }
 }

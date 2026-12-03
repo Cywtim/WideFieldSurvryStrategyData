@@ -1,0 +1,19 @@
+{
+  "wf_bands": ["r", "g"],
+  "dh_bands": ["r", "u", "g"],
+  "recurring_catalog": "catalogs/extra-notebook-v1/catalog.csv",
+  "recurring_programs": ["EX.NEP", "EX.M31"],
+  "excluded_dh_groups": [48, 49],
+  "options": {
+    "extra_first_segment": true,
+    "period_hours": 2.0,
+    "dh_per_period": 1,
+    "dh_alt_min": 30,
+    "alt_lower_sci": 40,
+    "alt_upper_sci": 77,
+    "lookahead_gate": true,
+    "lookahead_max_delay": 180,
+    "single_band_per_night": 1,
+    "group_overhead": 20
+  }
+}

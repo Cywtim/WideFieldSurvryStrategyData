@@ -1,0 +1,430 @@
+{
+  "project": "WFST",
+  "status": "trial",
+  "observing_night": "2026-12-03",
+  "timezone": "Asia/Shanghai",
+  "allocation_local": [
+    "2026-12-03T20:02:53+08:00",
+    "2026-12-04T07:05:51+08:00"
+  ],
+  "input_policy": {
+    "notebook": "notebooks/WFST_daily_update_full_night.ipynb",
+    "scheduler": "WFST/wide_field_explore/WFST_survey_twobands.py",
+    "solar_altitude_deg": -19,
+    "science_group_layout": "DW_4",
+    "WF_bands": [
+      "u",
+      "r"
+    ],
+    "DH_extra_band": "g",
+    "DH_allowed_groups": [
+      50,
+      51
+    ],
+    "DH_excluded_groups": [
+      48,
+      49
+    ],
+    "DH_groups_per_segment_effective": 1,
+    "DH_nominal_exposure_seconds": 90,
+    "DH_queue_center_min_altitude_deg": 30,
+    "open_with_extra_segment": true,
+    "NEP": {
+      "members": [
+        "NEP-4",
+        "NEP-5",
+        "NEP-6",
+        "NEP-7",
+        "NEP-8"
+      ],
+      "required": true,
+      "exposure_seconds": 60
+    },
+    "M31": {
+      "members": 12,
+      "required": false,
+      "max_separation_rad": 2,
+      "exposure_seconds": 30,
+      "odd_day_ra_offset_rad_for_ten_wf_named_members": 0.031
+    },
+    "EP251020a": {
+      "required_for_this_trial": true,
+      "exposure_seconds": 90,
+      "inherited_WF_extra_bands": [
+        "u",
+        "r"
+      ]
+    },
+    "inputs": "Current DW4 WF coverage through 2026-12-02; local notebook snapshot rows 48–51 for the native DH dither lookup; frozen pre-night rotation state.",
+    "trial_timing": "Recalculate each new segment after the preceding integration ends and reserve a 17-second handoff allowance. Check at least 300 seconds between different filters and require every integration to finish by the morning solar boundary. The notebook retargets DH RA and Dec at the end; its native altitude column retains the earlier computation."
+  },
+  "raw_native_comparison": {
+    "rows": 538,
+    "overlapping_exposures": 4,
+    "last_end_local": "2026-12-04T07:06:13.000004+08:00"
+  },
+  "export_audit": {
+    "source": "261203_daily_update.csv",
+    "rows": 529,
+    "counts": {
+      "EX.NEP": {
+        "u": 5,
+        "r": 5
+      },
+      "EX.M31": {
+        "u": 12,
+        "r": 12
+      },
+      "other named extra": {
+        "u": 7,
+        "r": 8
+      },
+      "DH": {
+        "r": 54,
+        "g": 54,
+        "u": 54
+      },
+      "EP": {
+        "r": 1,
+        "u": 1
+      },
+      "WF": {
+        "r": 169,
+        "u": 147
+      }
+    },
+    "first_start": "2026-12-03T20:03:14.999988+08:00",
+    "last_end": "2026-12-04T07:05:07+08:00",
+    "EP": [
+      {
+        "band": "r",
+        "start": "2026-12-04T02:33:31+08:00",
+        "seconds": 90.0,
+        "altitude_old_csv": "38.80133907444357"
+      },
+      {
+        "band": "u",
+        "start": "2026-12-04T03:34:50+08:00",
+        "seconds": 90.0,
+        "altitude_old_csv": "34.29521026983985"
+      }
+    ],
+    "ex_members": {
+      "EX.NEP": {
+        "u": [
+          [
+            "NEP-4",
+            1
+          ],
+          [
+            "NEP-5",
+            1
+          ],
+          [
+            "NEP-6",
+            1
+          ],
+          [
+            "NEP-7",
+            1
+          ],
+          [
+            "NEP-8",
+            1
+          ]
+        ],
+        "r": [
+          [
+            "NEP-4",
+            1
+          ],
+          [
+            "NEP-5",
+            1
+          ],
+          [
+            "NEP-6",
+            1
+          ],
+          [
+            "NEP-7",
+            1
+          ],
+          [
+            "NEP-8",
+            1
+          ]
+        ]
+      },
+      "EX.M31": {
+        "u": [
+          [
+            "M31-01",
+            1
+          ],
+          [
+            "M31-02",
+            1
+          ],
+          [
+            "M31-03",
+            1
+          ],
+          [
+            "M31-04",
+            1
+          ],
+          [
+            "M31-05",
+            1
+          ],
+          [
+            "M31-06",
+            1
+          ],
+          [
+            "M31-07",
+            1
+          ],
+          [
+            "M31-08",
+            1
+          ],
+          [
+            "M31-09",
+            1
+          ],
+          [
+            "M31-10",
+            1
+          ],
+          [
+            "M31-11",
+            1
+          ],
+          [
+            "M31-12",
+            1
+          ]
+        ],
+        "r": [
+          [
+            "M31-01",
+            1
+          ],
+          [
+            "M31-02",
+            1
+          ],
+          [
+            "M31-03",
+            1
+          ],
+          [
+            "M31-04",
+            1
+          ],
+          [
+            "M31-05",
+            1
+          ],
+          [
+            "M31-06",
+            1
+          ],
+          [
+            "M31-07",
+            1
+          ],
+          [
+            "M31-08",
+            1
+          ],
+          [
+            "M31-09",
+            1
+          ],
+          [
+            "M31-10",
+            1
+          ],
+          [
+            "M31-11",
+            1
+          ],
+          [
+            "M31-12",
+            1
+          ]
+        ]
+      }
+    },
+    "dh_groups": {
+      "50": {
+        "r": 27,
+        "g": 27,
+        "u": 27
+      },
+      "51": {
+        "u": 27,
+        "g": 27,
+        "r": 27
+      }
+    },
+    "dh_band_order": {
+      "50": [
+        "r",
+        "g",
+        "u"
+      ],
+      "51": [
+        "u",
+        "g",
+        "r"
+      ]
+    },
+    "offsets_arcsec": {
+      "EX.NEP": 2.171401939144191e-08,
+      "EX.M31": 5.6972221246695265e-08,
+      "DH corrected": 1.997884067992588e-07,
+      "EP": 5.888241825168526e-08
+    },
+    "segment_check": [
+      {
+        "file": "obs_seq2layer_261203_update_0.csv",
+        "rows": 46,
+        "bands": {
+          "u": 23,
+          "r": 23
+        }
+      },
+      {
+        "file": "obs_seq2layer_261203_update_1.csv",
+        "rows": 81,
+        "bands": {
+          "r": 27,
+          "g": 27,
+          "u": 27
+        }
+      },
+      {
+        "file": "obs_seq2layer_261203_update_2.csv",
+        "rows": 81,
+        "bands": {
+          "u": 27,
+          "g": 27,
+          "r": 27
+        }
+      },
+      {
+        "file": "obs_seq2layer_261203_update_3.csv",
+        "rows": 114,
+        "bands": {
+          "r": 68,
+          "u": 46
+        }
+      },
+      {
+        "file": "obs_seq2layer_261203_update_4.csv",
+        "rows": 193,
+        "bands": {
+          "u": 103,
+          "r": 90
+        }
+      },
+      {
+        "file": "obs_seq2layer_261203_update_5.csv",
+        "rows": 14,
+        "bands": {
+          "r": 14
+        }
+      }
+    ],
+    "configured_mandatory": [
+      "NEP-4",
+      "NEP-5",
+      "NEP-6",
+      "NEP-7",
+      "NEP-8",
+      "EP251020a"
+    ],
+    "overlapping_exposures": 0,
+    "overlap_examples": [],
+    "durations_by_program": {
+      "EX.NEP": {
+        "60.0": 10
+      },
+      "EX.M31": {
+        "30.0": 24
+      },
+      "other named extra": {
+        "30.0": 15
+      },
+      "DH": {
+        "90.0": 162
+      },
+      "EP": {
+        "90.0": 2
+      },
+      "WF": {
+        "30.0": 316
+      }
+    },
+    "filter_changes": 7,
+    "adjacent_exposure_pairs": 528,
+    "min_all_gap_sec": 17.0,
+    "gaps_below_17_sec": 0,
+    "min_segment_boundary_gap_sec": 22.0,
+    "segment_boundary_gaps": [
+      {
+        "next_segment": "obs_seq2layer_261203_update_1.csv",
+        "filter_pair": [
+          "r",
+          "r"
+        ],
+        "gap_sec": 59.0
+      },
+      {
+        "next_segment": "obs_seq2layer_261203_update_2.csv",
+        "filter_pair": [
+          "u",
+          "u"
+        ],
+        "gap_sec": 59.0
+      },
+      {
+        "next_segment": "obs_seq2layer_261203_update_3.csv",
+        "filter_pair": [
+          "r",
+          "r"
+        ],
+        "gap_sec": 39.0
+      },
+      {
+        "next_segment": "obs_seq2layer_261203_update_4.csv",
+        "filter_pair": [
+          "u",
+          "u"
+        ],
+        "gap_sec": 22.0
+      },
+      {
+        "next_segment": "obs_seq2layer_261203_update_5.csv",
+        "filter_pair": [
+          "r",
+          "r"
+        ],
+        "gap_sec": 22.0
+      }
+    ],
+    "min_filter_change_gap_sec": 317.0,
+    "short_filter_changes": 0,
+    "short_filter_change_examples": [],
+    "issue_count": 0,
+    "issues": []
+  },
+  "sha256": {
+    "261203_daily_update.csv": "556c10eac4e2ecfee9b24b30b83ecbbbb525a0362f71ddf19ebabb30a48f4b98",
+    "261203_daily_update.png": "6ff82f26441372cdb35561ed4f33b4a2f94bc8a1db1108eb8231dc2d44befaf3"
+  }
+}

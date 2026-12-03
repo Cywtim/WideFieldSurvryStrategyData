@@ -20,7 +20,8 @@ BUILTIN_WFST_REFERENCE = "builtin:wfst"
 PROFILE = ("project", "revision", "facility", "instrument_id", "timezone", "programs")
 INPUT_OPTIONS = {"schema_version", "site", "instrument", "night_boundary_hour", "complete_nights",
                  "grids", "targets", "target_columns", "all_grid_targets", "exposures",
-                 "exposure_mapping", "request_store", "daily_plot_reference"}
+                 "exposure_mapping", "request_store", "daily_plot_reference", "night_sun_altitude_deg",
+                 "nightly_log_adapter", "nightly_log_filename_pattern", "nightly_log_date_format"}
 POLICY = {"kind", "bands", "exposure_seconds", "exposures_per_band", "cadence_nights",
           "freshness_nights", "visit_rule", "priority", "grid"}
 TARGET = ("program", "target_id", "field_id", "grid", "ra_deg", "dec_deg", "log_name", "active",
@@ -71,9 +72,17 @@ def prepare_profile(spec):
                    complete_nights=spec.get("complete_nights", []))
     if not isinstance(profile["complete_nights"], list):
         raise ValueError("complete_nights must be a list of observing nights")
+    for key in ("nightly_log_filename_pattern", "nightly_log_date_format"):
+        if key in spec:
+            profile[key] = spec[key]
+    if "night_sun_altitude_deg" in spec:
+        profile["night_sun_altitude_deg"] = config.numeric(
+            spec["night_sun_altitude_deg"], "night_sun_altitude_deg", -90, 90)
     for section, fields in PLANNING.items():
         if section in spec:
             values = spec[section]
+            if section == "site" and (values is None or values == {}):
+                continue
             if not isinstance(values, dict) or set(values) != set(fields):
                 raise ValueError(f"{section} requires these fields: {', '.join(fields)}")
             profile[section] = {key: config.numeric(values[key], key, *bounds)
@@ -122,7 +131,7 @@ def archive_inputs(spec, source_dir, raw):
         for key in ("catalog", "groups"):
             if key in grid:
                 grid[key] = archive(grid[key])
-    for key in ("targets", "exposure_mapping"):
+    for key in ("targets", "exposure_mapping", "nightly_log_adapter"):
         if replay.get(key) is not None:
             replay[key] = archive(replay[key])
     reference = replay.get("daily_plot_reference")
@@ -201,6 +210,17 @@ def generate(source, stage):
         profile["daily_plot_reference"] = reference
     elif reference is not None:
         profile["daily_plot_reference"] = (Path("raw") / reference).as_posix()
+    adapter = spec.get("nightly_log_adapter")
+    if adapter is not None:
+        source_adapter = raw / adapter
+        if source_adapter.suffix != ".py":
+            raise ValueError("nightly_log_adapter must name a Python (.py) script")
+        destination = Path("tools") / source_adapter.name
+        (stage / destination.parent).mkdir()
+        shutil.copyfile(source_adapter, stage / destination)
+        profile["nightly_log_adapter"] = destination.as_posix()
+        (raw / "nightly").mkdir()
+        (raw / "nightly" / ".gitkeep").touch()
     refs, fields = build_grids(spec.get("grids", {}), stage, raw.joinpath)
     profile["grids"] = refs
     write_targets(spec, fields, stage / profile["targets"], raw.joinpath)
@@ -221,7 +241,7 @@ def generate(source, stage):
             "targets_by_program": dict(Counter(t["program"] for t in targets)),
             "grid_fields": {k: len(v) for k, v in fields.items()},
             "exposure_rows": count, "complete_nights": len(profile["complete_nights"]),
-            "planning_configured": all(k in profile for k in PLANNING)}
+            "planning_configured": "instrument" in profile}
 
 
 def build(spec, output=None, *, dry_run=False):

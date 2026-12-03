@@ -1,0 +1,485 @@
+{
+  "timezone": "Asia/Shanghai",
+  "allocation_start_local": "2026-12-03T20:02:53.000+08:00",
+  "allocation_end_local": "2026-12-04T07:05:51.000+08:00",
+  "baseline": {
+    "exposures": 550,
+    "bands": {
+      "u": 246,
+      "r": 250,
+      "g": 54
+    },
+    "exposures_by_kind_and_band": {
+      "EX": {
+        "u": 17,
+        "r": 5
+      },
+      "DH": {
+        "r": 54,
+        "g": 54,
+        "u": 54
+      },
+      "WF": {
+        "r": 191,
+        "u": 175
+      }
+    },
+    "periods": [
+      {
+        "id": "0",
+        "period_number": 0,
+        "kind": "EX",
+        "exposures": 22,
+        "bands": {
+          "u": 17,
+          "r": 5
+        }
+      },
+      {
+        "id": "1",
+        "period_number": 1,
+        "kind": "DH",
+        "exposures": 81,
+        "bands": {
+          "r": 27,
+          "g": 27,
+          "u": 27
+        }
+      },
+      {
+        "id": "2",
+        "period_number": 2,
+        "kind": "DH",
+        "exposures": 81,
+        "bands": {
+          "u": 27,
+          "g": 27,
+          "r": 27
+        }
+      },
+      {
+        "id": "3",
+        "period_number": 3,
+        "kind": "WF",
+        "exposures": 198,
+        "bands": {
+          "r": 122,
+          "u": 76
+        }
+      },
+      {
+        "id": "4",
+        "period_number": 4,
+        "kind": "WF",
+        "exposures": 159,
+        "bands": {
+          "u": 99,
+          "r": 60
+        }
+      },
+      {
+        "id": "5",
+        "period_number": 5,
+        "kind": "WF",
+        "exposures": 9,
+        "bands": {
+          "r": 9
+        }
+      }
+    ],
+    "temp": [],
+    "filter_changes": 7,
+    "minimum_changed_filter_gap_seconds": 337.0,
+    "short_filter_changes": 0,
+    "overlapping_exposures": 0,
+    "summed_pointing_separation_deg": 2219.283,
+    "first_open_local": "2026-12-03T20:03:15.000+08:00",
+    "last_close_local": "2026-12-04T07:05:38.000+08:00",
+    "seconds_before_allocation_end": 13.0,
+    "outside_allocation": 0
+  },
+  "trial": {
+    "exposures": 552,
+    "bands": {
+      "u": 247,
+      "r": 251,
+      "g": 54
+    },
+    "exposures_by_kind_and_band": {
+      "EX": {
+        "u": 17,
+        "r": 5
+      },
+      "DH": {
+        "r": 54,
+        "g": 54,
+        "u": 54
+      },
+      "temp": {
+        "u": 1,
+        "r": 1
+      },
+      "WF": {
+        "r": 191,
+        "u": 175
+      }
+    },
+    "periods": [
+      {
+        "id": "0",
+        "period_number": 0,
+        "kind": "EX",
+        "exposures": 22,
+        "bands": {
+          "u": 17,
+          "r": 5
+        }
+      },
+      {
+        "id": "1",
+        "period_number": 1,
+        "kind": "DH",
+        "exposures": 81,
+        "bands": {
+          "r": 27,
+          "g": 27,
+          "u": 27
+        }
+      },
+      {
+        "id": "temp/EP251020a/2",
+        "period_number": 2,
+        "kind": "temp",
+        "exposures": 1,
+        "bands": {
+          "u": 1
+        }
+      },
+      {
+        "id": "2",
+        "period_number": 3,
+        "kind": "DH",
+        "exposures": 81,
+        "bands": {
+          "u": 27,
+          "g": 27,
+          "r": 27
+        }
+      },
+      {
+        "id": "temp/EP251020a/3",
+        "period_number": 4,
+        "kind": "temp",
+        "exposures": 1,
+        "bands": {
+          "r": 1
+        }
+      },
+      {
+        "id": "3",
+        "period_number": 5,
+        "kind": "WF",
+        "exposures": 198,
+        "bands": {
+          "r": 122,
+          "u": 76
+        }
+      },
+      {
+        "id": "4",
+        "period_number": 6,
+        "kind": "WF",
+        "exposures": 159,
+        "bands": {
+          "u": 99,
+          "r": 60
+        }
+      },
+      {
+        "id": "5",
+        "period_number": 7,
+        "kind": "WF",
+        "exposures": 9,
+        "bands": {
+          "r": 9
+        }
+      }
+    ],
+    "temp": [
+      {
+        "target_id": "EP251020a",
+        "object_name": "EP251020a",
+        "band": "u",
+        "seconds": 90.0,
+        "period": "temp/EP251020a/2",
+        "period_number": 2,
+        "host_kind": "temp",
+        "open_local": "2026-12-03T23:21:27.000+08:00",
+        "close_local": "2026-12-03T23:22:57.000+08:00",
+        "open_altitude_deg": 28.538,
+        "close_altitude_deg": 28.738
+      },
+      {
+        "target_id": "EP251020a",
+        "object_name": "EP251020a",
+        "band": "r",
+        "seconds": 90.0,
+        "period": "temp/EP251020a/3",
+        "period_number": 4,
+        "host_kind": "temp",
+        "open_local": "2026-12-04T01:59:11.000+08:00",
+        "close_local": "2026-12-04T02:00:41.000+08:00",
+        "open_altitude_deg": 39.685,
+        "close_altitude_deg": 39.673
+      }
+    ],
+    "filter_changes": 7,
+    "minimum_changed_filter_gap_seconds": 337.0,
+    "short_filter_changes": 0,
+    "overlapping_exposures": 0,
+    "summed_pointing_separation_deg": 2370.812,
+    "first_open_local": "2026-12-03T20:03:15.000+08:00",
+    "last_close_local": "2026-12-04T07:05:38.000+08:00",
+    "seconds_before_allocation_end": 13.0,
+    "outside_allocation": 0
+  },
+  "trial_minus_baseline": {
+    "exposures": 2.0,
+    "filter_changes": 0.0,
+    "summed_pointing_separation_deg": 151.529,
+    "overlapping_exposures": 0.0,
+    "last_close_seconds": 0.0
+  },
+  "matched_temp_changes": [],
+  "retained_science": {
+    "expected": 550,
+    "actual": 550,
+    "same_order_and_count": true,
+    "missing_source_rows": [],
+    "extra_source_rows": [],
+    "changed_command_source_rows": [],
+    "per_period": [
+      {
+        "source_period": "0",
+        "kind": "EX",
+        "retained": 22,
+        "shifted": 0,
+        "first_shift_seconds": 0.0,
+        "last_shift_seconds": 0.0,
+        "min_shift_seconds": 0.0,
+        "median_shift_seconds": 0.0,
+        "max_shift_seconds": 0.0,
+        "max_absolute_shift_seconds": 0.0
+      },
+      {
+        "source_period": "1",
+        "kind": "DH",
+        "retained": 81,
+        "shifted": 0,
+        "first_shift_seconds": 0.0,
+        "last_shift_seconds": 0.0,
+        "min_shift_seconds": 0.0,
+        "median_shift_seconds": 0.0,
+        "max_shift_seconds": 0.0,
+        "max_absolute_shift_seconds": 0.0
+      },
+      {
+        "source_period": "2",
+        "kind": "DH",
+        "retained": 81,
+        "shifted": 0,
+        "first_shift_seconds": 0.0,
+        "last_shift_seconds": 0.0,
+        "min_shift_seconds": 0.0,
+        "median_shift_seconds": 0.0,
+        "max_shift_seconds": 0.0,
+        "max_absolute_shift_seconds": 0.0
+      },
+      {
+        "source_period": "3",
+        "kind": "WF",
+        "retained": 198,
+        "shifted": 0,
+        "first_shift_seconds": 0.0,
+        "last_shift_seconds": 0.0,
+        "min_shift_seconds": 0.0,
+        "median_shift_seconds": 0.0,
+        "max_shift_seconds": 0.0,
+        "max_absolute_shift_seconds": 0.0
+      },
+      {
+        "source_period": "4",
+        "kind": "WF",
+        "retained": 159,
+        "shifted": 0,
+        "first_shift_seconds": 0.0,
+        "last_shift_seconds": 0.0,
+        "min_shift_seconds": 0.0,
+        "median_shift_seconds": 0.0,
+        "max_shift_seconds": 0.0,
+        "max_absolute_shift_seconds": 0.0
+      },
+      {
+        "source_period": "5",
+        "kind": "WF",
+        "retained": 9,
+        "shifted": 0,
+        "first_shift_seconds": 0.0,
+        "last_shift_seconds": 0.0,
+        "min_shift_seconds": 0.0,
+        "median_shift_seconds": 0.0,
+        "max_shift_seconds": 0.0,
+        "max_absolute_shift_seconds": 0.0
+      }
+    ]
+  },
+  "status": "complete",
+  "project": "WFST",
+  "revision": "dw4-replay-20261202-v1",
+  "night": "2026-12-03",
+  "source": {
+    "generated_by": "native_wfst",
+    "history_before": "2026-12-03",
+    "full_night_sha256": "8b38f9bf819cddb51c12e72bdb2b6b8d49704d911fa3fe11d857b230403f6e40",
+    "index_sha256": "473dec1336669e9554714b268ec077609de0b93bee417c767fba43e29ce1e493"
+  },
+  "start_utc": "2026-12-03T12:02:53+00:00",
+  "end_utc": "2026-12-03T23:05:51+00:00",
+  "placements": [
+    {
+      "target_id": "EP251020a",
+      "boundary": 2,
+      "before_period": "1",
+      "after_period": "2",
+      "bands": [
+        "u"
+      ],
+      "start": "2026-12-03T15:21:26.999989+00:00",
+      "end": "2026-12-03T15:22:56.999989+00:00",
+      "min_altitude_deg": 28.537683436503688,
+      "added_setup_seconds": 60.0,
+      "extra_slew_deg": 118.8569788706927,
+      "extra_filter_changes": 0
+    },
+    {
+      "target_id": "EP251020a",
+      "boundary": 3,
+      "before_period": "2",
+      "after_period": "3",
+      "bands": [
+        "r"
+      ],
+      "start": "2026-12-03T17:59:10.999994+00:00",
+      "end": "2026-12-03T18:00:40.999994+00:00",
+      "min_altitude_deg": 39.67252126544264,
+      "added_setup_seconds": 60.0,
+      "extra_slew_deg": 32.67265016125914,
+      "extra_filter_changes": 0
+    }
+  ],
+  "unplaced": [],
+  "diagnostics": [
+    {
+      "target_id": "EP251020a",
+      "evaluated": 1,
+      "rejected": {}
+    }
+  ],
+  "science_without_temp_reserve": {
+    "exposures": 557,
+    "bands": {
+      "u": 249,
+      "r": 254,
+      "g": 54
+    },
+    "exposures_by_kind_and_band": {
+      "EX": {
+        "u": 17,
+        "r": 5
+      },
+      "DH": {
+        "r": 54,
+        "g": 54,
+        "u": 54
+      },
+      "WF": {
+        "r": 195,
+        "u": 178
+      }
+    },
+    "periods": [
+      {
+        "id": "0",
+        "period_number": 0,
+        "kind": "EX",
+        "exposures": 22,
+        "bands": {
+          "u": 17,
+          "r": 5
+        }
+      },
+      {
+        "id": "1",
+        "period_number": 1,
+        "kind": "DH",
+        "exposures": 81,
+        "bands": {
+          "r": 27,
+          "g": 27,
+          "u": 27
+        }
+      },
+      {
+        "id": "2",
+        "period_number": 2,
+        "kind": "DH",
+        "exposures": 81,
+        "bands": {
+          "u": 27,
+          "g": 27,
+          "r": 27
+        }
+      },
+      {
+        "id": "3",
+        "period_number": 3,
+        "kind": "WF",
+        "exposures": 201,
+        "bands": {
+          "r": 123,
+          "u": 78
+        }
+      },
+      {
+        "id": "4",
+        "period_number": 4,
+        "kind": "WF",
+        "exposures": 161,
+        "bands": {
+          "u": 100,
+          "r": 61
+        }
+      },
+      {
+        "id": "5",
+        "period_number": 5,
+        "kind": "WF",
+        "exposures": 11,
+        "bands": {
+          "r": 11
+        }
+      }
+    ],
+    "temp": [],
+    "filter_changes": 7,
+    "minimum_changed_filter_gap_seconds": 337.0,
+    "short_filter_changes": 0,
+    "overlapping_exposures": 0,
+    "summed_pointing_separation_deg": 2238.63,
+    "first_open_local": "2026-12-03T20:03:15.000+08:00",
+    "last_close_local": "2026-12-04T07:05:43.000+08:00",
+    "seconds_before_allocation_end": 8.0,
+    "outside_allocation": 0
+  },
+  "visibility_violations": []
+}

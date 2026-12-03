@@ -1,14 +1,34 @@
-# Rebuild the exposure table from nightly logs
+# Import a WFST nightly observing log
 
-Restore the original nightly files to `wfst/raw/nightly/` after cloning. From the `wfst/` directory, run the command below with Python 3.9 or later and NumPy installed. Choose a new output directory, then verify the results before selecting the log path for scheduling.
+From the `wfst/` directory, pass one delivered file directly to the installed engine. This example uses the original Excel file for the night of December 2, 2026.
+
+```sh
+python -m wfst_strategy --profile project.json logs update /path/to/WFST_261202.xlsx
+```
+
+For CSV or plain text, use the same command with `/path/to/WFST_261202.csv` or `/path/to/WFST_261202.txt` as the input. The command archives the supplied bytes under `raw/nightly/` and refreshes the observing history. Running it again with the same file counts each exposure once. Once a source has been selected for a night, use `--replace` to apply a corrected version or switch to a different format for that night. On a switch of format, the archive retains both originals. Subsequent rebuilds use the choice recorded in `logs/nightly_sources.json`.
+
+Inspect the nightly audit for coordinate-bearing input rows, matched science exposures, quality outcomes and skipped records. An exposure taken on the morning of December 3 belongs to December 2's file until the local noon boundary. Add a date to the profile's `complete_nights` when the observing team confirms complete records for that night.
+
+## Input files
+
+The full WFST profile matches the entire basename case-insensitively against `^WFST_(?P<night>[0-9]{6})\.(?:xlsx|csv|txt)$`. The `night` group captures the local evening date and `%y%m%d` maps `261202` to 2026-12-02. The file must contain one observing night in the WFST tabular layout. Supply the original column names, including `ID`, `Object`, `Filter`, `ExposureTime`, `RA` and `Dec`. Quality uses `Ellipticity`, `FWHM`, `Background` and `N_Sources`. The reader skips rows missing either RA or Dec when creating the observation tables.
+
+| Format | Table layout |
+|---|---|
+| Excel (`.xlsx`) | Column names in the first worksheet, followed by observing records. |
+| CSV (`.csv`) | UTF-8, with an optional byte-order mark. Use a header and records separated by commas, tabs or pipes. A leading unnamed pandas index column is accepted. |
+| Plain text (`.txt`) | UTF-8, with an optional byte-order mark. Use commas, tabs, pipes or whitespace between fields. In whitespace tables, quote text fields that contain spaces. |
+
+For a night without a recorded source selection, the importer uses the first available format in the order XLSX, CSV, then TXT. The archived April 15, 2026 CSV duplicates April 16. Restore the April 15 workbook to reproduce that historical night. Files named `obs_seq_all_*.csv` are earlier cumulative products.
+
+## Rebuild a separate snapshot
+
+After cloning, restore the nightly source archive to `raw/nightly/` and restore `logs/nightly_sources.json` if it records subsequent source choices. To inspect a standalone rebuild, run the following from `wfst/` with NumPy installed and a new output directory.
 
 ```sh
 python tools/rebuild_logs.py --output-dir logs-rebuilt
 ```
-
-## Input files
-
-The `raw/nightly/` directory contains the original `WFST_YYMMDD.xlsx` workbooks and their companion `.csv` files. The importer normally reads the CSVs, which already exclude rows without RA/Dec. The CSV for 2026-04-15 is byte-for-byte identical to the next day's CSV, so the importer reads SCI exposures with coordinates directly from the April 15 workbook. The archive retains both source formats. Empty tables and logs of uncertain completeness cannot establish that a night had zero visits. The import excludes historical cumulative snapshots named `obs_seq_all_*.csv`.
 
 ## Matching exposures to targets
 
@@ -26,8 +46,16 @@ The observer comment for exposure `SCI260720_22_15_23` on 2026-07-20 reports hea
 
 ## Output files
 
-- `exposures.csv` contains all matched science exposures across all quality outcomes. Each `source_path` is relative to `wfst/`. The `source_row` is the CSV record number, counting the header, or the original worksheet row number.
-- `nightly_import.csv` gives counts of included, skipped, and pending records for each night.
-- `import_summary.json` records the thresholds, target matching method, derived sources replaced during import, and totals.
+- `raw/nightly/` preserves each original source file and `logs/nightly_sources.json` records the chosen filename for each explicitly selected night.
+- `logs/nightly/YYMMDD_observations.csv` contains the coordinate-bearing records from the selected file, including focus and unmapped targets.
+- `logs/observations.csv` combines the coordinate-bearing records in the available nightly archive, including focus exposures and targets outside the survey catalog.
+- `logs/exposures.csv` contains all matched science exposures across all quality outcomes. Each `source_path` is relative to `wfst/`. The `source_row` refers to the record in the selected source table.
+- `logs/nightly/YYMMDD_group_coverage.csv` summarizes the configured WF groups and bands before quality cuts. For regular WF identifiers, `observed_exposures` includes dithers and repeats, `observed_fields` counts distinct group members, and `field_fraction` divides that count by group size. `notebook_exposures` also counts names with an embedded `WF<number>sci` identifier, including qualifying focus and M31 labels. `capped_exposure_fraction` divides this notebook count by group size and caps the result at one.
+- `logs/groups/<group_version>/sci_summary_<band>.csv` records WF coverage across all archived nights for each configured band. Each row is a group and each `YYMMDD` column is an observing night, newest first. The value matches the single-night table’s `capped_exposure_fraction`. Each coordinate-bearing record whose object name contains a WF field identifier in the group counts once before quality cuts, including repeats. Divide this count by the group size and cap the fraction at one. A blank means zero matching records for that group and band in the archived night. Only nights with an archived source have a column.
+- The current group version is `dw4-wf48-v1`. Each nightly import rebuilds its matrices from the local source archive. When a project adopts a new group map and version, the next import recomputes the archived nights using that map and writes the matrices under the new version name.
+- `logs/legacy/sci_list/` holds byte-for-byte copies of the notebook’s original `sci_summary_u.csv`, `sci_summary_g.csv` and `sci_summary_r.csv`, including their original date columns and blanks. This frozen snapshot preserves the historical group labels and is independent of the current import.
+- `logs/nightly/YYMMDD_observed.png` plots recorded positions in g/u/r/i/z after the four quality cuts. Targets outside the survey catalog can appear on this observed map. The planning command writes its pointing map separately to `obs/YYMMDD/YYMMDD_daily_update.png` for the local observing night.
+- `logs/nightly_import.csv` gives counts of included, skipped, and pending records for each night.
+- `logs/import_summary.json` records the thresholds, target matching method, derived sources replaced during import, and totals.
 
-The totals cover exposures that can be verified against this catalog version. Use the original nightly logs to investigate other programs, previous DH layouts, or additional historical filters.
+The matched-exposure totals cover observations that can be verified against this catalog version. Use the original nightly logs to investigate other programs, previous DH layouts, or additional historical filters.

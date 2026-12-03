@@ -1,0 +1,433 @@
+{
+  "timezone": "Asia/Shanghai",
+  "allocation_start_local": "2026-12-03T20:02:53.000+08:00",
+  "allocation_end_local": "2026-12-04T07:05:51.000+08:00",
+  "baseline": {
+    "exposures": 517,
+    "bands": {
+      "u": 226,
+      "r": 237,
+      "g": 54
+    },
+    "exposures_by_kind_and_band": {
+      "EX": {
+        "u": 23,
+        "r": 11
+      },
+      "DH": {
+        "r": 54,
+        "g": 54,
+        "u": 54
+      },
+      "temp": {
+        "r": 1,
+        "u": 1
+      },
+      "WF": {
+        "r": 171,
+        "u": 148
+      }
+    },
+    "periods": [
+      {
+        "id": "0",
+        "period_number": 0,
+        "kind": "EX",
+        "exposures": 34,
+        "bands": {
+          "u": 23,
+          "r": 11
+        }
+      },
+      {
+        "id": "1",
+        "period_number": 1,
+        "kind": "DH",
+        "exposures": 81,
+        "bands": {
+          "r": 27,
+          "g": 27,
+          "u": 27
+        }
+      },
+      {
+        "id": "2",
+        "period_number": 2,
+        "kind": "DH",
+        "exposures": 81,
+        "bands": {
+          "u": 27,
+          "g": 27,
+          "r": 27
+        }
+      },
+      {
+        "id": "3",
+        "period_number": 3,
+        "kind": "WF",
+        "exposures": 114,
+        "bands": {
+          "r": 68,
+          "u": 46
+        }
+      },
+      {
+        "id": "4",
+        "period_number": 4,
+        "kind": "WF",
+        "exposures": 193,
+        "bands": {
+          "u": 103,
+          "r": 90
+        }
+      },
+      {
+        "id": "5",
+        "period_number": 5,
+        "kind": "WF",
+        "exposures": 14,
+        "bands": {
+          "r": 14
+        }
+      }
+    ],
+    "temp": [
+      {
+        "target_id": "EP251020a",
+        "object_name": "EP251020a",
+        "band": "r",
+        "seconds": 90.0,
+        "period": "3",
+        "period_number": 3,
+        "host_kind": "WF",
+        "open_local": "2026-12-04T02:33:32.000+08:00",
+        "close_local": "2026-12-04T02:35:02.000+08:00",
+        "open_altitude_deg": 38.799,
+        "close_altitude_deg": 38.732
+      },
+      {
+        "target_id": "EP251020a",
+        "object_name": "EP251020a",
+        "band": "u",
+        "seconds": 90.0,
+        "period": "3",
+        "period_number": 3,
+        "host_kind": "WF",
+        "open_local": "2026-12-04T03:34:51.000+08:00",
+        "close_local": "2026-12-04T03:36:21.000+08:00",
+        "open_altitude_deg": 34.295,
+        "close_altitude_deg": 34.143
+      }
+    ],
+    "filter_changes": 7,
+    "minimum_changed_filter_gap_seconds": 317.0,
+    "short_filter_changes": 0,
+    "overlapping_exposures": 0,
+    "summed_pointing_separation_deg": 2413.061,
+    "first_open_local": "2026-12-03T20:03:15.000+08:00",
+    "last_close_local": "2026-12-04T07:05:07.000+08:00",
+    "seconds_before_allocation_end": 44.0,
+    "outside_allocation": 0
+  },
+  "trial": {
+    "exposures": 517,
+    "bands": {
+      "u": 226,
+      "r": 237,
+      "g": 54
+    },
+    "exposures_by_kind_and_band": {
+      "EX": {
+        "u": 23,
+        "r": 11
+      },
+      "DH": {
+        "r": 54,
+        "g": 54,
+        "u": 54
+      },
+      "temp": {
+        "r": 1,
+        "u": 1
+      },
+      "WF": {
+        "r": 171,
+        "u": 148
+      }
+    },
+    "periods": [
+      {
+        "id": "0",
+        "period_number": 0,
+        "kind": "EX",
+        "exposures": 34,
+        "bands": {
+          "u": 23,
+          "r": 11
+        }
+      },
+      {
+        "id": "1",
+        "period_number": 1,
+        "kind": "DH",
+        "exposures": 81,
+        "bands": {
+          "r": 27,
+          "g": 27,
+          "u": 27
+        }
+      },
+      {
+        "id": "2",
+        "period_number": 2,
+        "kind": "DH",
+        "exposures": 81,
+        "bands": {
+          "u": 27,
+          "g": 27,
+          "r": 27
+        }
+      },
+      {
+        "id": "temp/EP251020a/3",
+        "period_number": 3,
+        "kind": "temp",
+        "exposures": 1,
+        "bands": {
+          "r": 1
+        }
+      },
+      {
+        "id": "3",
+        "period_number": 4,
+        "kind": "WF",
+        "exposures": 112,
+        "bands": {
+          "r": 67,
+          "u": 45
+        }
+      },
+      {
+        "id": "temp/EP251020a/4",
+        "period_number": 5,
+        "kind": "temp",
+        "exposures": 1,
+        "bands": {
+          "u": 1
+        }
+      },
+      {
+        "id": "4",
+        "period_number": 6,
+        "kind": "WF",
+        "exposures": 193,
+        "bands": {
+          "u": 103,
+          "r": 90
+        }
+      },
+      {
+        "id": "5",
+        "period_number": 7,
+        "kind": "WF",
+        "exposures": 14,
+        "bands": {
+          "r": 14
+        }
+      }
+    ],
+    "temp": [
+      {
+        "target_id": "EP251020a",
+        "object_name": "EP251020a",
+        "band": "r",
+        "seconds": 90.0,
+        "period": "temp/EP251020a/3",
+        "period_number": 3,
+        "host_kind": "temp",
+        "open_local": "2026-12-04T02:33:16.000+08:00",
+        "close_local": "2026-12-04T02:34:46.000+08:00",
+        "open_altitude_deg": 38.811,
+        "close_altitude_deg": 38.744
+      },
+      {
+        "target_id": "EP251020a",
+        "object_name": "EP251020a",
+        "band": "u",
+        "seconds": 90.0,
+        "period": "temp/EP251020a/4",
+        "period_number": 5,
+        "host_kind": "temp",
+        "open_local": "2026-12-04T04:10:22.000+08:00",
+        "close_local": "2026-12-04T04:11:52.000+08:00",
+        "open_altitude_deg": 30.256,
+        "close_altitude_deg": 30.066
+      }
+    ],
+    "filter_changes": 7,
+    "minimum_changed_filter_gap_seconds": 317.0,
+    "short_filter_changes": 0,
+    "overlapping_exposures": 0,
+    "summed_pointing_separation_deg": 2367.594,
+    "first_open_local": "2026-12-03T20:03:15.000+08:00",
+    "last_close_local": "2026-12-04T07:05:07.000+08:00",
+    "seconds_before_allocation_end": 44.0,
+    "outside_allocation": 0
+  },
+  "trial_minus_baseline": {
+    "exposures": 0.0,
+    "filter_changes": 0.0,
+    "summed_pointing_separation_deg": -45.467,
+    "overlapping_exposures": 0.0,
+    "last_close_seconds": 0.0
+  },
+  "matched_temp_changes": [
+    {
+      "object_name": "EP251020a",
+      "band": "r",
+      "occurrence": 1,
+      "start_shift_seconds": -16.0,
+      "open_altitude_change_deg": 0.012
+    },
+    {
+      "object_name": "EP251020a",
+      "band": "u",
+      "occurrence": 1,
+      "start_shift_seconds": 2131.0,
+      "open_altitude_change_deg": -4.039
+    }
+  ],
+  "retained_science": {
+    "expected": 515,
+    "actual": 515,
+    "same_order_and_count": true,
+    "missing_source_rows": [],
+    "extra_source_rows": [],
+    "changed_command_source_rows": [],
+    "per_period": [
+      {
+        "source_period": "0",
+        "kind": "EX",
+        "retained": 34,
+        "shifted": 0,
+        "first_shift_seconds": 0.0,
+        "last_shift_seconds": 0.0,
+        "min_shift_seconds": 0.0,
+        "median_shift_seconds": 0.0,
+        "max_shift_seconds": 0.0,
+        "max_absolute_shift_seconds": 0.0
+      },
+      {
+        "source_period": "1",
+        "kind": "DH",
+        "retained": 81,
+        "shifted": 0,
+        "first_shift_seconds": 0.0,
+        "last_shift_seconds": 0.0,
+        "min_shift_seconds": 0.0,
+        "median_shift_seconds": 0.0,
+        "max_shift_seconds": 0.0,
+        "max_absolute_shift_seconds": 0.0
+      },
+      {
+        "source_period": "2",
+        "kind": "DH",
+        "retained": 81,
+        "shifted": 0,
+        "first_shift_seconds": 0.0,
+        "last_shift_seconds": 0.0,
+        "min_shift_seconds": 0.0,
+        "median_shift_seconds": 0.0,
+        "max_shift_seconds": 0.0,
+        "max_absolute_shift_seconds": 0.0
+      },
+      {
+        "source_period": "3",
+        "kind": "WF",
+        "retained": 112,
+        "shifted": 112,
+        "first_shift_seconds": -36.0,
+        "last_shift_seconds": -200.0,
+        "min_shift_seconds": -200.0,
+        "median_shift_seconds": -36.0,
+        "max_shift_seconds": -36.0,
+        "max_absolute_shift_seconds": 200.0
+      },
+      {
+        "source_period": "4",
+        "kind": "WF",
+        "retained": 193,
+        "shifted": 0,
+        "first_shift_seconds": 0.0,
+        "last_shift_seconds": 0.0,
+        "min_shift_seconds": 0.0,
+        "median_shift_seconds": 0.0,
+        "max_shift_seconds": 0.0,
+        "max_absolute_shift_seconds": 0.0
+      },
+      {
+        "source_period": "5",
+        "kind": "WF",
+        "retained": 14,
+        "shifted": 0,
+        "first_shift_seconds": 0.0,
+        "last_shift_seconds": 0.0,
+        "min_shift_seconds": 0.0,
+        "median_shift_seconds": 0.0,
+        "max_shift_seconds": 0.0,
+        "max_absolute_shift_seconds": 0.0
+      }
+    ]
+  },
+  "status": "complete",
+  "project": "WFST",
+  "revision": "dw4-replay-20261202-v1",
+  "night": "2026-12-03",
+  "source": {
+    "indexed_night": "261203",
+    "full_night_sha256": "01c22a4c82a04a0639b53d14291c31016df0d0f04b9a349a71d787553c6c2a1b",
+    "index_sha256": "faa231949afac39f4fcbc862021a077a9c579cc7f815b1ddc392d1fbf7508c01"
+  },
+  "start_utc": "2026-12-03T12:02:53+00:00",
+  "end_utc": "2026-12-03T23:05:51+00:00",
+  "placements": [
+    {
+      "target_id": "EP251020a",
+      "boundary": 3,
+      "before_period": "2",
+      "after_period": "3",
+      "bands": [
+        "r"
+      ],
+      "start": "2026-12-03T18:33:15.999885+00:00",
+      "end": "2026-12-03T18:34:45.999885+00:00",
+      "min_altitude_deg": 38.7444462088437,
+      "added_setup_seconds": 60.0,
+      "extra_slew_deg": 32.67265016125914,
+      "extra_filter_changes": 0
+    },
+    {
+      "target_id": "EP251020a",
+      "boundary": 4,
+      "before_period": "3",
+      "after_period": "4",
+      "bands": [
+        "u"
+      ],
+      "start": "2026-12-03T20:10:21.999825+00:00",
+      "end": "2026-12-03T20:11:51.999825+00:00",
+      "min_altitude_deg": 30.066133948579207,
+      "added_setup_seconds": 60.0,
+      "extra_slew_deg": 78.90050964984377,
+      "extra_filter_changes": 0
+    }
+  ],
+  "unplaced": [],
+  "diagnostics": [
+    {
+      "target_id": "EP251020a",
+      "evaluated": 1,
+      "rejected": {}
+    }
+  ]
+}
