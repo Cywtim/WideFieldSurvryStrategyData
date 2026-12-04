@@ -1,7 +1,9 @@
 {
   "wf_bands": ["r", "g"],
+  "wf_balance": {"window_nights": 30, "bands": ["u", "g", "r"], "bands_per_night": 2},
   "dh_bands": ["r", "u", "g"],
   "recurring_catalog": "catalogs/extra-notebook-v1/catalog.csv",
+  "optional_temp_catalog": "catalogs/extra-notebook-v1/temp_candidates.csv",
   "recurring_programs": ["EX.NEP", "EX.M31"],
   "excluded_dh_groups": [48, 49],
   "options": {

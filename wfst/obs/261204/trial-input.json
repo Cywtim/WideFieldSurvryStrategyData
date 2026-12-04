@@ -1,0 +1,25 @@
+{
+  "requests": [],
+  "period_kinds": {},
+  "science_bands": {},
+  "period_limits": {
+    "DH": {
+      "min_altitude_deg": 20,
+      "max_altitude_deg": 80
+    },
+    "WF": {
+      "min_altitude_deg": 33,
+      "max_altitude_deg": 77
+    }
+  },
+  "instrument": {
+    "max_altitude_deg": 80,
+    "readout_seconds": 8,
+    "filter_change_seconds": 300,
+    "slew_seconds": 15,
+    "min_altitude_deg": 28,
+    "max_sun_altitude_deg": -16,
+    "min_moon_separation_deg": 25,
+    "temp_overhead_seconds": 60
+  }
+}

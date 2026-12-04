@@ -1,8 +1,24 @@
 # WideFieldSurvryStrategyData
 
-This WFST snapshot contains the original nightly logs, field catalogs, exposure history, and survey configuration used to replay those observations. It was prepared on 2026-12-02. The survey profile uses relative paths, so you can move the whole data directory to a Linux server or a shared drive. [WFST project profile](wfst/project.json)
+This repository contains telescope project directories and shared tools. The WFST snapshot contains the original nightly logs, field catalogs, exposure history, and survey configuration used to replay those observations. It was prepared on 2026-12-02. The survey profile uses relative paths, so you can move the whole data directory to a Linux server or a shared drive. [WFST project profile](wfst/project.json)
 
 To create a profile from your own fields and observing rules, see the [project generator guide](gen/README.md).
+
+## Edit the nightly survey draft
+
+Use the shared [nightly survey editor](tools/temp_editor/) with any telescope's `project.json`. From the Data checkout, open a browser draft for the local observing night:
+
+```sh
+python3 tools/temp_editor --profile wfst/project.json
+```
+
+The command builds and opens `wfst/survey-editor.html`. Open that same file on subsequent nights. The date picker starts on today's date in the telescope's time zone. Select another date to load that night's saved plan or the project defaults. Drafts are stored separately for each night. Run the command again after changing project catalogs or receiving another saved night plan. The page works offline.
+
+Pass another telescope's profile to generate its editor there. Use `--night YYYY-MM-DD` to open a specific date or `--no-open` to build the editor on a headless machine. Use `--night YYYY-MM-DD --output /path/to/night.html` to export a portable snapshot of one night. Python 3.9 or later reads JSON and CSV inputs. NumPy enables native binary pointing grids.
+
+Open a science program to edit its nightly participation, filters and exposure recipe. Grid programs expose their pointing groups. Recurring programs list their own target IDs and coordinates. For WFST, `EX.NEP` and `EX.M31` are separate programs in the EX family and follow the WF filters for that night. The shared page reads the selected telescope's program list.
+
+Open **Temp** to edit temporary targets. Use **Temp group** to join a group, create one, or keep a target independent. The member list previews the order within each filter. A saved night plan supplies its actual bands, allocation and exclusions when available. Other nights show the configured defaults and the local observing-night bounds. Changes stay in the browser draft for that project and night. **Export draft JSON** downloads the edits for review. The editor leaves the project's catalogs and observing lists untouched. Exported drafts record science and temp changes together. Applying the draft to the scheduler is a separate step.
 
 ## Logs in a Git checkout
 
@@ -31,7 +47,11 @@ survey-strategy --profile /path/to/wfst/project.json plan-night --night 2026-12-
   --wf-bands u r --dh-bands u g r --output-dir /path/to/new/trial
 ```
 
-For a new official night, omit `--output-dir` to publish numbered period CSVs, a period index, the merged CSV, maps, and a rotation snapshot in `obs/YYMMDD/`. The dated directory uses the local observing night of the selected telescope. The profile provides the site and timezone. The native recipe provides the nightly WF/DH settings and the recurring NEP and M31 programs. Temporary requests with an observing window belong to the project request store. The software and data can live in independently named directories. [WFST recipe](wfst/native_recipe.json)
+The example fixes WF to u and r. Omit `--wf-bands` to let the profile choose the two filters with the fewest accepted WF field-nights among u, g and r. Each pointing and filter contributes at most once per local observing night. Within the same revisit priority, the scheduler favors a visit that completes the pointing’s three-band coverage in the window. In `wfst/native_recipe.json`, `wf_balance.window_nights` sets the window in local calendar nights, including tonight. The prior 29 nights contribute recorded coverage to a 30-night window. `bands_per_night` sets the number of automatic filters and `bands` sets the eligible filters and tie order. Set `wf_balance` to `null` to use the fixed `wf_bands` and the four-night repeat score. Inspect the `wf_balance` entry in the generated `night-plan.json` for the decision and history availability.
+
+For a new official night, omit `--output-dir` to publish numbered period CSVs, a period index, the merged CSV, maps, and a rotation snapshot in `obs/YYMMDD/`. The dated directory uses the local observing night of the selected telescope. The profile provides the site and timezone. The native recipe selects the nightly WF/DH settings, recurring NEP and M31 programs, and the project's optional temporary-target catalog. The engine and data can live in independently named directories. [WFST recipe](wfst/native_recipe.json)
+
+Each new WFST night considers enabled entries in `optional_temp_catalog`. The catalog path is relative to the telescope project directory. Set a row's `enabled` value to `false` to suspend it or `true` to resume it. The thirteen rows restored from the notebook have open observing windows and use the night's WF filters. The scheduler applies their configured group, proximity, placement and exposure settings. A candidate can therefore receive fewer visits than the number of selected filters. To add a required visit for a particular night, provide a request in `--spec` or select a registered request with `--temp TARGET_ID`. Naming an additional target keeps the project's optional candidates in consideration. [WFST optional candidates](wfst/catalogs/extra-notebook-v1/temp_candidates.csv)
 
 | Input or state | Location relative to `wfst/` | Role |
 | --- | --- | --- |
@@ -74,7 +94,7 @@ The archived allocation ran from 03:23:17 through 07:03:35 China Standard Time (
 | [Corrected DH fields](wfst/catalogs/dh-corrected-v1/catalog.csv) and [DH groups](wfst/groups/dh-dw4-4.csv) | Groups 48–51 contain 27 fields each. The numeric IDs were matched to member names using `dh_names_DW_4.npy`, and the pointings came from `DHugr_pointing_new.txt`. The full catalog includes groups that were omitted on individual nights. |
 | [Original grid files](wfst/raw/grid/) | Archived from `WFST/data/` in the original project. These files contain the original fields, DW_4 group membership and centers, the active mask, DH names and corrections, and the field widths used for WF dithers. |
 | [Special-program catalog](wfst/catalogs/extra-notebook-v1/catalog.csv) | The full-night scheduling cell in `notebooks/WFST_daily_update_full_night.ipynb` supplied the coordinates, exposure times, placement, grouping, and required-member flags for 5 NEP members and 12 M31 members. On odd-numbered days of the month, the notebook adds 0.031 radians to the RA of 10 M31 members. The table records the base positions and odd-day offsets separately. Two M31 entries share a display name and have distinct target IDs. |
-| [Historical temporary-target candidates](wfst/catalogs/extra-notebook-v1/temp_candidates.csv) | The same notebook lists 13 candidates with no explicit validity windows. They are archived here for reference. Set an observing window before registering a live request. |
+| [Optional temporary-target candidates](wfst/catalogs/extra-notebook-v1/temp_candidates.csv) | The same notebook supplies 12 grid fields and the sky coordinates of LRD. Each row preserves its exposure duration, group, maximum separation and placement. The `enabled` column controls nightly participation. |
 | [Survey target table](wfst/targets.csv) | Contains 1,448 targets across WF, DH, EX.NEP, and EX.M31. All 17 EX members are available for reporting. Their `active=false` flag applies to the generic field planner. The native period planner reads the grouped members of NEP and M31 from the recurring catalog when their programs are enabled in the recipe. |
 | [SFD extinction map](wfst/reference/sky/EBV_SFD98_1_512.fits) and [nightly plotting reference](wfst/reference/sky/plan_map.npz) | The plotting reference stores the mask derived from the archived SFD FITS map and the geometry used for the original WFST field rectangles. The data archive retains this copy of the plotting reference. The WFST profile uses `"daily_plot_reference": "builtin:wfst"` to load the copy packaged with the strategy engine. |
 

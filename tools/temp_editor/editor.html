@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightly survey editor</title>
+<style>
+:root {color-scheme:light dark;--canvas:light-dark(#f2f5f4,#151c1e);--paper:light-dark(#fff,#1b2528);--ink:light-dark(#1c3236,#e5eff0);--sub:light-dark(#506467,#b5c8c9);--line:light-dark(#c9d5d5,#415355);--wash:light-dark(#e7f2ee,#263b36);--accent:light-dark(#13664f,#91dbc5);--action:light-dark(#175646,#a3e5cd);--on-action:light-dark(#fff,#132d25);--error:light-dark(#982c24,#ffafa3)}
+* {box-sizing:border-box}
+body {margin:0;background:var(--canvas);color:var(--ink);font:15px/1.5 "Instrument Sans",system-ui,sans-serif}
+main {max-width:1140px;margin:auto;padding:clamp(14px,3vw,38px)}
+header,.panel,footer {background:var(--paper);border:1px solid var(--line);border-radius:12px}
+header {padding:clamp(14px,2.5vw,26px);background:var(--wash)}
+h1,h2,h3,p {margin:0}
+h1 {font-size:clamp(24px,4vw,34px);font-weight:620;letter-spacing:-.025em}
+h2 {font-size:19px;font-weight:600} h3,legend {font-size:16px;font-weight:600}
+.context {color:var(--accent);font-weight:620;overflow-wrap:anywhere}
+.sub,.hint,.member {color:var(--sub);font-size:14px;overflow-wrap:anywhere}
+.layout {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start;gap:16px;margin:16px 0}
+.panel,footer {padding:clamp(13px,2.3vw,24px)}
+form {display:grid;gap:16px;margin-top:12px}
+fieldset {margin:0;padding:10px 0 0;border:0;border-top:1px solid var(--line);min-width:0}
+legend {color:var(--accent);padding-right:8px}
+.fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px 14px;align-items:end}
+.gap {margin-top:8px}
+label {display:grid;gap:3px;font-weight:500;min-width:0}
+button,input,select {border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font:inherit;padding:6px 9px;min-width:0}
+input,select {width:100%} button,summary,select {cursor:pointer}
+input[readonly] {background:var(--canvas);color:var(--sub)}
+button.primary {background:var(--action);color:var(--on-action);border-color:var(--action)}
+button:hover {border-color:var(--accent)}
+:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.actions,.group-title,.target-row {display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
+.tick {display:flex;align-items:center;gap:6px} .tick input {width:auto}
+.preview {background:var(--wash);padding:8px 10px;border-radius:6px;margin-top:8px;overflow-wrap:anywhere}
+summary {font-weight:550}
+.roster-group {padding:8px 0;border-top:1px solid var(--line)} .roster-group:first-child {margin-top:10px}
+.target-row {justify-content:space-between;padding:5px 0}.target-row>span:first-child {flex:1 1 150px;overflow-wrap:anywhere}
+.target-row button {padding:3px 8px;font-size:14px}
+footer .actions {justify-content:space-between;margin-bottom:8px}
+.message {color:var(--accent);overflow-wrap:anywhere}.error {color:var(--error)}
+[hidden],.message:empty,.error:empty {display:none!important}
+#programNav {display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+#programNav button[aria-pressed=true] {background:var(--action);color:var(--on-action);border-color:var(--action)}
+#scienceWorkspace {margin-bottom:16px}
+.group-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:5px 14px;margin-top:8px}
+.science-target {display:grid;grid-template-columns:minmax(160px,2fr) minmax(125px,1fr);align-items:center;gap:6px 16px;padding:8px 0;border-bottom:1px solid var(--line)}
+.science-target .hint {margin-left:1.4em}
+@media(max-width:520px){.science-target{grid-template-columns:1fr}}
+@media(max-width:820px){.layout{grid-template-columns:1fr}}
+@media(pointer:coarse){button,select,input:not([type=checkbox]),summary{min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="context" id="context"></p><h1>Nightly survey editor</h1>
+  <label id="nightControl" hidden>Observing night <input id="nightPicker" type="date"></label>
+  <p class="sub" id="allocation"></p><p class="sub" id="filterSource"></p><p class="error" id="warnings" role="status"></p>
+</header>
+<nav id="programNav" aria-label="Survey programs"></nav>
+<section class="panel" id="scienceWorkspace" hidden aria-labelledby="scienceTitle">
+  <h2 id="scienceTitle"></h2><p class="sub" id="scienceDescription"></p>
+  <form id="scienceForm">
+    <label class="tick"><input type="checkbox" id="scienceEnabled">Include this program tonight</label>
+    <fieldset><legend>Observation recipe</legend>
+      <div class="fields">
+        <label>Filters, in sequence<input id="scienceBands" required aria-describedby="scienceBandHint"></label>
+        <label>Default exposure (seconds)<input id="scienceSeconds" type="number" min="0" step="any" required></label>
+        <label>Exposures per filter<input id="scienceCount" type="number" min="1" step="1" required></label>
+      </div>
+      <p class="hint gap" id="scienceBandHint"></p>
+    </fieldset>
+    <fieldset id="scienceGroupSection"><legend>Grid groups</legend>
+      <p class="hint" id="scienceGridHint"></p><div id="scienceGroups" class="group-grid"></div>
+    </fieldset>
+    <fieldset id="scienceTargetSection"><legend>Recurring targets</legend>
+      <p class="hint">Select the targets to include tonight. A blank exposure uses the displayed default.</p><div id="scienceTargets"></div>
+    </fieldset>
+    <p class="error" id="scienceError" role="alert"></p>
+    <div class="actions"><button type="submit" class="primary" id="scienceCommit">Save program to draft</button>
+      <button type="button" id="scienceRevert">Reset program edits</button></div>
+    <p class="message" id="scienceStatus" role="status"></p>
+  </form>
+</section>
+<div class="layout" id="tempWorkspace">
+<section class="panel" aria-labelledby="editorTitle">
+<h2 id="editorTitle">Target editor</h2>
+<form id="editor">
+  <div class="fields"><label>Open in editor<select id="editTarget"></select></label><label id="programField">Temp program<select id="program"></select></label></div>
+  <fieldset><legend>Pointing</legend>
+    <div class="fields"><label>Target ID<input id="name" required maxlength="128"></label>
+    <label>Position source<select id="mode"><option value="coords">Sky coordinates (ICRS)</option><option value="grid">Catalog field</option></select></label></div>
+    <div class="fields gap" id="gridFields"><label>Pointing grid<select id="gridName"></select></label><label>Field ID<input id="field" type="text" aria-describedby="pointingHint"></label></div>
+    <div class="fields gap" id="coordFields"><label>Right ascension (deg)<input id="ra" type="number" min="0" max="360" step="any"></label><label>Declination (deg)<input id="dec" type="number" min="-90" max="90" step="any"></label></div>
+    <p class="hint gap" id="pointingHint" aria-live="polite"></p>
+  </fieldset>
+  <fieldset><legend>Group binding</legend>
+    <div class="fields"><label>Temp group<select id="group"></select></label><label id="newGroupField">New group ID<input id="newGroup" type="number" min="0" step="1"></label></div>
+    <p class="preview" id="groupHint" aria-live="polite"></p>
+  </fieldset>
+  <fieldset><legend>Observation recipe</legend>
+    <div class="fields">
+      <label>Nightly instruction<select id="state"><option value="default">Candidate</option><option value="require">Require tonight</option><option value="skip">Skip tonight</option></select></label>
+      <label>Filters, in sequence<input id="bands" required></label>
+      <label>Exposure (seconds)<input id="seconds" type="number" min="0.001" step="any" required></label>
+      <label>Exposures per filter<input id="count" type="number" min="1" step="1" required></label>
+    </div>
+  </fieldset>
+  <details><summary>Time window, altitude and filter sequence</summary>
+    <p id="limitHint" class="hint gap"></p>
+    <div class="fields gap">
+      <label>Earliest start (site local)<input id="start" type="datetime-local" step="1"></label>
+      <label>Latest finish (site local)<input id="end" type="datetime-local" step="1"></label>
+      <label>Minimum altitude (deg)<input id="low" type="number" step="any"></label>
+      <label>Maximum altitude (deg)<input id="high" type="number" step="any"></label>
+    </div>
+    <div id="standaloneOptions" class="gap">
+      <label class="tick"><input id="ordered" type="checkbox">Use the listed filter order</label>
+      <label class="tick"><input id="together" type="checkbox">Keep this target’s filters together</label>
+      <label>Maximum gap between filters (seconds)<input id="gap" type="number" min="0" step="any" placeholder="Optional"></label>
+    </div>
+  </details>
+  <p class="error" role="alert" id="status"></p>
+  <div class="actions"><button type="submit" class="primary" id="commit">Add to nightly draft</button><button type="button" id="cancel">Clear editor</button></div>
+  <p id="review" class="message" aria-live="polite"></p>
+</form>
+</section>
+<section class="panel" aria-labelledby="rosterTitle"><h2 id="rosterTitle">Tonight’s target groups</h2><div id="members"></div></section>
+</div>
+<footer><div class="actions"><h2>Nightly draft</h2><button id="exportDraft" type="button">Export draft JSON</button></div>
+  <div id="scienceSummary" aria-live="polite"></div><div id="summary" aria-live="polite"></div><p id="storage" class="hint gap"></p>
+</footer>
+</main>
+<script id="project-data" type="application/json">__SURVEY_EDITOR_DATA__</script>
+<script>
+"use strict";
+(() => {
+  const by = id => document.getElementById(id);
+  const payload = JSON.parse(by("project-data").textContent);
+  function calendarNight(calendar) {
+    const base = calendar.baseline;
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone:base.timezone, year:"numeric", month:"2-digit", day:"2-digit"
+    }).formatToParts(new Date());
+    const part = name => parts.find(p=>p.type===name).value;
+    const today = [part("year"),part("month"),part("day")].join("-");
+    const picker = by("nightPicker");
+    picker.value = new URLSearchParams(location.hash.slice(1)).get("night") || today;
+    if(!picker.value) picker.value=today;
+    const night = picker.value;
+    by("nightControl").hidden=false;
+    picker.addEventListener("change",()=>{
+      if(!picker.value || picker.value===night) return;
+      if(scienceDirty && !saveScience()) {picker.value=night;return;}
+      if(tempDirty && !window.confirm("Discard the unsaved temp form and switch nights?")) {picker.value=night;return;}
+      location.hash="night="+picker.value;
+    });
+    window.addEventListener("hashchange",()=>location.reload());
+    if(Object.hasOwn(calendar.nights,night))return {...base,...calendar.nights[night]};
+    const date = new Date(night+"T00:00:00Z");
+    const odd = date.getUTCDate()%2;
+    date.setUTCDate(date.getUTCDate()+1);
+    const start=night+base.window.start.slice(10), end=date.toISOString().slice(0,10)+base.window.end.slice(10);
+    const catalog=base.catalog.filter(t=>
+      (!t.firstNight || night>=t.firstNight) && (!t.lastNight || night<=t.lastNight) &&
+      (!t.start || t.start<end) && (!t.end || t.end>start)
+    ).map((t,order)=>({...t,order,start:t.start && t.start<start ? start:t.start,
+                       end:t.end && t.end>end ? end:t.end}));
+    return {...base,night,window:{...base.window,start,end},catalog,
+      sciencePrograms:odd ? calendar.oddPrograms : base.sciencePrograms,
+      storageKey:base.storageKey+":"+night,legacyStorageKey:null};
+  }
+  let tempDirty=false;
+  const P = payload.baseline ? calendarNight(payload) : payload;
+  const labels = {default:"Candidate", require:"Required", skip:"Skipped"};
+  const limits = P.limits;
+  const gridNames = Object.keys(P.grids);
+  const programs = P.tempPrograms || [...new Set(P.catalog.map(t=>t.program).filter(Boolean))];
+  const scienceById = new Map((P.sciencePrograms || []).map(p => [p.id, p]));
+  const programChanges = new Map();
+  let activeScience = null, scienceDirty = false;
+  const base = new Map();
+  const drafts = new Map();
+  const storageKey = "survey.temp.editor.v1:" + (P.storageKey || JSON.stringify([P.project,P.revision,P.night]));
+  const groupLabel = id => id === null ? "Independent" : "Group " + id;
+  const addOption = (select, title, value) => select.add(new Option(title, value));
+  const element = (tag, text, className) => {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  };
+  const formatTime = value => value.replace("T"," ");
+  function programBands(id, seen = new Set()) {
+    const program = scienceById.get(id);
+    if (!program || seen.has(id)) return [];
+    seen.add(id);
+    if (scienceById.has(program.inheritBandsFrom)) return programBands(program.inheritBandsFrom, seen);
+    return programChanges.get(id)?.bands ?? program.bands;
+  }
+  function tempWithBands(t) {
+    const driver = P.nativeTempBandProgram;
+    if (!t || t.group == null || !scienceById.has(driver) || !P.nativeTempCatalog) return t;
+    const nativeGroup = [...base.values()].some(row => row.source === P.nativeTempCatalog && row.group === t.group);
+    return nativeGroup ? {...t, bands:programBands(driver)} : t;
+  }
+  const all = () => [...new Map([...base, ...drafts]).values()].map(tempWithBands);
+  const lookup = name => tempWithBands(drafts.get(name) || base.get(name));
+  const groupMembers = (targets, group) => targets.filter(t => t.group === group).sort((a,b) => a.order - b.order);
+  const groupIds = () => [...new Set(all().map(t => t.group).filter(id => id !== null))].sort((a,b) => a-b);
+  const nextGroup = () => 1 + Math.max(0, ...groupIds(), ...P.reservedGroups);
+  const nextOrder = () => 1 + Math.max(-1, ...all().map(t => t.order));
+  const num = id => by(id).value.trim() === "" ? null : Number(by(id).value);
+  const validGroup = id => Number.isSafeInteger(id) && id >= 0 && !P.reservedGroups.includes(id);
+  const fieldCoords = (grid, id) => Object.hasOwn(P.grids,grid) && Object.hasOwn(P.grids[grid],id) ? P.grids[grid][id] : null;
+  const listedBands = () => by("bands").value.trim().split(/[\s,]+/).filter(Boolean);
+  const validBands = bands => Array.isArray(bands) && bands.length && bands.every(b => P.bands.includes(b)) && new Set(bands).size === bands.length;
+
+
+  function checkedChange(p, candidate) {
+    const change={id:p.id};
+    if("enabled" in candidate) {
+      if(typeof candidate.enabled!=="boolean")throw Error("Choose whether to include this program.");
+      if(candidate.enabled!==p.enabled)change.enabled=candidate.enabled;
+    }
+    if("bands" in candidate && !p.inheritBandsFrom) {
+      const bands=candidate.bands;
+      if(!Array.isArray(bands) || !bands.length || new Set(bands).size!==bands.length || !bands.every(b=>p.allowedBands.includes(b)))
+        throw Error("Enter distinct filters in sequence. Available filters: "+p.allowedBands.join(", ")+".");
+      if(JSON.stringify(bands)!==JSON.stringify(p.bands))change.bands=bands;
+    }
+    if("seconds" in candidate) {
+      if(!Number.isFinite(candidate.seconds) || candidate.seconds<=0)throw Error("Enter a positive exposure duration.");
+      if(candidate.seconds!==p.seconds)change.seconds=candidate.seconds;
+    }
+    if("count" in candidate) {
+      if(!Number.isSafeInteger(candidate.count) || candidate.count<1)throw Error("Enter a positive whole number of exposures per filter.");
+      if(candidate.count!==p.count)change.count=candidate.count;
+    }
+    for(const collection of ["groups","targets"]) {
+      if(!Array.isArray(candidate[collection]))continue;
+      const rows=new Map(p[collection].map(row=>[String(row.id),row])), edits=[];
+      for(const item of candidate[collection]) {
+        const row=rows.get(String(item.id));
+        if(!row)throw Error("Unknown "+collection+" entry "+item.id+".");
+        const edit={id:row.id};
+        if("enabled" in item) {
+          if(typeof item.enabled!=="boolean")throw Error("Choose whether to include "+row.id+".");
+          if(item.enabled!==row.enabled)edit.enabled=item.enabled;
+        }
+        if(collection==="targets" && item.seconds!=null) {
+          if(!Number.isFinite(item.seconds) || item.seconds<=0)throw Error("Enter a positive exposure duration for "+row.id+".");
+          if(item.seconds!==targetDefault(p,row,change.seconds ?? p.seconds))edit.seconds=item.seconds;
+        }
+        if(Object.keys(edit).length>1)edits.push(edit);
+      }
+      if(edits.length)change[collection]=edits;
+    }
+    return change;
+  }
+  function targetDefault(p, target, seconds) {
+    return target.seconds == null || target.seconds===p.seconds ? seconds : target.seconds;
+  }
+  function markScienceDirty() {
+    scienceDirty=true;
+    by("scienceStatus").textContent="Unsaved program changes.";
+    by("scienceError").textContent="";
+  }
+  function refreshTargetDefaults() {
+    const p=scienceById.get(activeScience);
+    if(!p)return;
+    const inputs=by("scienceTargets").querySelectorAll("[data-target-seconds]");
+    inputs.forEach((input,i)=>{input.placeholder=String(targetDefault(p,p.targets[i],num("scienceSeconds")??p.seconds));});
+  }
+  function renderScience() {
+    const p=scienceById.get(activeScience);
+    if(!p)return;
+    const c=programChanges.get(p.id) || {};
+    by("scienceTitle").textContent=p.id;
+    by("scienceDescription").textContent=[p.kind,p.grid && "Pointing grid "+p.grid+" · "+p.fieldCount+" fields"].filter(Boolean).join(" · ");
+    by("scienceEnabled").checked=c.enabled ?? p.enabled;
+    by("scienceBands").value=programBands(p.id).join(", ");
+    by("scienceBands").readOnly=!!p.inheritBandsFrom;
+    by("scienceBandHint").textContent=p.inheritBandsFrom ? "Follows "+p.inheritBandsFrom+" tonight. Edit the filters in that program." :
+      (c.bands?"Nightly draft. ":(p.bandSource?p.bandSource+". ":""))+"Available filters: "+p.allowedBands.join(", ")+".";
+    by("scienceSeconds").value=c.seconds ?? p.seconds;
+    by("scienceCount").value=c.count ?? p.count;
+    by("scienceGroupSection").hidden=!p.groups.length;
+    by("scienceGridHint").textContent="Checked groups are eligible tonight. Each count shows the number of fields in this program’s group.";
+    const gList=by("scienceGroups");gList.replaceChildren();
+    const groups=new Map((c.groups || []).map(g=>[g.id,g]));
+    for(const g of p.groups) {
+      const label=element("label","","tick"),input=document.createElement("input");
+      input.type="checkbox";input.dataset.group=g.id;input.checked=groups.get(g.id)?.enabled ?? g.enabled;
+      label.append(input,document.createTextNode("Group "+g.id+" · "+g.fields+" field"+(g.fields===1?"":"s")));gList.append(label);
+    }
+    by("scienceTargetSection").hidden=!p.targets.length;
+    const tList=by("scienceTargets");tList.replaceChildren();
+    const targets=new Map((c.targets || []).map(t=>[t.id,t]));
+    for(const t of p.targets) {
+      const row=element("div","","science-target"), meta=element("div",""), label=element("label","","tick");
+      const toggle=document.createElement("input");toggle.type="checkbox";toggle.dataset.target=t.id;
+      toggle.checked=targets.get(t.id)?.enabled ?? t.enabled;
+      label.append(toggle,document.createTextNode(t.name && t.name!==t.id ? t.name+" ("+t.id+")" : t.id));
+      const info=[];
+      if(Number.isFinite(t.ra) && Number.isFinite(t.dec))info.push("RA "+t.ra.toFixed(6)+"° · Dec "+t.dec.toFixed(6)+"°");
+      if(t.group!=null)info.push("Group "+t.group);
+      if(t.mandatory!=null)info.push(t.mandatory?"Required when included":"Optional");
+      meta.append(label,element("p",info.join(" · "),"hint"));
+      const secondsLabel=element("label","Exposure (seconds)"),duration=document.createElement("input");
+      duration.type="number";duration.min="0";duration.step="any";duration.dataset.targetSeconds=t.id;
+      duration.setAttribute("aria-label","Exposure in seconds for "+t.id);
+      duration.value=targets.get(t.id)?.seconds ?? "";
+      secondsLabel.append(duration);row.append(meta,secondsLabel);tList.append(row);
+    }
+    refreshTargetDefaults();
+    by("scienceRevert").disabled=!programChanges.has(p.id);
+    scienceDirty=false;by("scienceError").textContent="";by("scienceStatus").textContent="";
+  }
+  function summarizePrograms() {
+    const summary=by("scienceSummary");summary.replaceChildren();
+    for(const [id,c] of programChanges) {
+      const fields=[];
+      if("enabled" in c)fields.push(c.enabled?"included":"disabled");
+      if(c.bands)fields.push("filters "+c.bands.join(" → "));
+      if("seconds" in c)fields.push(c.seconds+" s");
+      if("count" in c)fields.push(c.count+" exposures per filter");
+      for(const row of c.groups||[])fields.push("group "+row.id+(row.enabled?" included":" excluded"));
+      for(const row of c.targets||[]) {
+        const edits=[];
+        if("enabled" in row)edits.push(row.enabled?"included":"excluded");
+        if("seconds" in row)edits.push(row.seconds+" s");
+        fields.push(row.id+" "+edits.join(", "));
+      }
+      summary.append(element("p",id+" · "+fields.join(" · ")));
+    }
+    const displayed=scienceById.get(activeScience ?? P.nativeTempBandProgram);
+    const driver=displayed?.inheritBandsFrom ?? displayed?.id;
+    const bands=displayed ? programBands(displayed.id) : P.nightBands;
+    const source=programChanges.get(driver)?.bands ? "Nightly draft" : (displayed?.bandSource ?? P.bandSource);
+    by("filterSource").textContent=(displayed ? displayed.id+" filters" : "Filters")+" · "+bands.join(", ")+" · "+source;
+  }
+  function saveScience() {
+    const p=scienceById.get(activeScience);
+    if(!p)return true;
+    try {
+      const targets=[...by("scienceTargets").querySelectorAll("[data-target]")];
+      const seconds=[...by("scienceTargets").querySelectorAll("[data-target-seconds]")];
+      const candidate={enabled:by("scienceEnabled").checked, bands:by("scienceBands").value.trim().split(/[\s,]+/).filter(Boolean),
+        seconds:num("scienceSeconds"),count:num("scienceCount"),
+        groups:[...by("scienceGroups").querySelectorAll("[data-group]")].map(input=>({id:input.dataset.group,enabled:input.checked})),
+        targets:targets.map((input,i)=>({id:input.dataset.target,enabled:input.checked,seconds:seconds[i].value===""?null:Number(seconds[i].value)}))};
+      const change=checkedChange(p,candidate);
+      if(Object.keys(change).length>1)programChanges.set(p.id,change);else programChanges.delete(p.id);
+      renderScience();summarizePrograms();sync();roster();store();
+      by("scienceStatus").textContent=p.id+" saved to the nightly draft.";
+      return true;
+    } catch(error) {by("scienceError").textContent=error.message;return false;}
+  }
+  function showProgram(id) {
+    if(scienceDirty && !saveScience())return;
+    activeScience=id;
+    by("tempWorkspace").hidden=id!==null;by("scienceWorkspace").hidden=id===null;
+    for(const button of by("programNav").querySelectorAll("button"))
+      button.setAttribute("aria-pressed", String(button.id==="tempTab" ? id===null : button.dataset.program===id));
+    if(id!==null)renderScience();else sync();
+    summarizePrograms();
+  }
+  function buildProgramNav() {
+    const nav=by("programNav");
+    for(const id of scienceById.keys()) {
+      const button=element("button",id);button.type="button";button.dataset.program=id;
+      button.addEventListener("click",()=>showProgram(id));nav.append(button);
+    }
+    const temp=element("button","Temp");temp.id="tempTab";temp.type="button";
+    temp.addEventListener("click",()=>showProgram(null));nav.append(temp);
+    by("scienceForm").addEventListener("input",()=>{markScienceDirty();by("scienceRevert").disabled=false;});
+    by("scienceSeconds").addEventListener("input",refreshTargetDefaults);
+    by("scienceForm").addEventListener("submit",event=>{event.preventDefault();saveScience();});
+    by("scienceRevert").addEventListener("click",()=>{
+      programChanges.delete(activeScience);renderScience();summarizePrograms();sync();roster();store();
+      by("scienceStatus").textContent=activeScience+" restored to its initial settings for this night.";
+    });
+  }
+
+  function blank() {
+    return {name:"",program:programs[0]??null, mode:gridNames.length?"grid":"coords", gridName:P.defaultGrid ?? gridNames[0] ?? null, field:null,
+            ra:null,dec:null,group:null,state:"require",bands:[...(P.defaultBands || P.nightBands)],seconds:P.defaultSeconds,count:P.defaultCount,
+            start:"",end:"",low:limits.low,high:limits.high,ordered:false,together:false,gap:null,order:0};
+  }
+  for (const [order, target] of P.catalog.entries()) {
+    const grid = target.gridName;
+    const field = target.field == null ? null : String(target.field);
+    base.set(target.name, {...blank(),...target,field,mode:field !== null ? "grid" : "coords",gridName:grid??P.defaultGrid,order});
+  }
+  let editing = "";
+  let rememberedBands = "";
+  let lastBinding = null;
+  let previousGroupMode = "";
+  function selectionGroup() {
+    const value = by("group").value;
+    return value === "new" ? num("newGroup") : value === "" ? null : Number(value);
+  }
+  function buildMenus() {
+    const edit = by("editTarget");
+    edit.replaceChildren();
+    addOption(edit,"Add a new target","");
+    for (const target of all()) addOption(edit,target.name,target.name);
+    edit.value=editing;
+    const select = by("group");
+    select.replaceChildren();
+    addOption(select,"Independent target","");
+    for (const g of groupIds()) {
+      const members = groupMembers(all(),g);
+      addOption(select,groupLabel(g)+" · "+members[0].name+" ("+members.filter(t=>t.state!=="skip").length+" active)",String(g));
+    }
+    addOption(select,"Create a new temp group…","new");
+  }
+  function sync() {
+    const isGrid = by("mode").value === "grid";
+    by("gridFields").hidden=!isGrid;
+    by("coordFields").hidden=isGrid;
+    for (const id of ["gridName","field"]) by(id).disabled=!isGrid;
+    for (const id of ["ra","dec"]) {by(id).disabled=isGrid;by(id).required=!isGrid;}
+    by("field").required=isGrid;
+    const coords=fieldCoords(by("gridName").value, by("field").value.trim());
+    by("pointingHint").textContent=isGrid ?
+      (coords ? "Nominal center · RA "+coords[0].toFixed(5)+"° · Dec "+coords[1].toFixed(5)+"°" : "Enter the field ID exactly as it appears in the selected grid.") :
+      "ICRS decimal degrees. RA ranges from 0° to below 360°.";
+    const value = by("group").value, g=selectionGroup(), creating=value==="new", bound=value!=="";
+    by("newGroupField").hidden=!creating;
+    by("newGroup").required=creating;by("newGroup").disabled=!creating;
+    const members = groupMembers(all(),g);
+    const inherited = !creating && bound && members.length ? members[0].bands : null;
+    if (inherited) {
+      if(lastBinding===null) rememberedBands=by("bands").value;
+      by("bands").value=inherited.join(", ");
+    } else if(lastBinding!==null) {
+      by("bands").value=rememberedBands;
+    }
+    if(creating && previousGroupMode!=="new") {
+      const defaults=P.tempProgramDefaults?.[by("program").value]?.bands || P.defaultBands || P.nightBands;
+      if(JSON.stringify(listedBands())===JSON.stringify(defaults)) by("bands").value=(scienceById.has(P.nativeTempBandProgram) ? programBands(P.nativeTempBandProgram) : P.nightBands).join(", ");
+    }
+    previousGroupMode=value;
+    lastBinding=inherited?g:null;
+    by("bands").readOnly=!!inherited;
+    by("standaloneOptions").hidden=bound;
+    for(const id of ["gap","ordered","together"])by(id).disabled=bound;
+    const hint=by("groupHint");
+    if(!bound) {
+      hint.textContent="This target is independent. Select a temp group to observe its members together in each filter.";
+      return;
+    }
+    if(!validGroup(g) || (creating && groupIds().includes(g))) {
+      hint.textContent="Choose an unused non-negative group ID."+(P.reservedGroups.length?" Reserved by the project: "+P.reservedGroups.join(", ")+".":"");
+      return;
+    }
+    const original=lookup(editing);
+    const member={name:by("name").value.trim()||"New target",group:g,state:by("state").value,order:original?.group===g?original.order:nextOrder()};
+    const active=groupMembers([...all().filter(t=>t.name!==editing),member],g).filter(t=>t.state!=="skip");
+    const order=active.map(t=>t.name).join(" → ") || "No active members";
+    hint.textContent=groupLabel(g)+" · "+active.length+" active · "+(inherited||listedBands()).join(", ")+" · "+order+
+      (creating?". Save this member, then select the same group for the next target.":". One consecutive block per filter.");
+  }
+  function openTarget(name="", clearMessage=true) {
+    tempDirty=false;
+    editing=name;buildMenus();
+    const t=lookup(name)||blank();
+    for(const id of ["name","mode","gridName","field","ra","dec","seconds","count","state","start","end","low","high","gap"]) by(id).value=t[id]??"";
+    by("program").replaceChildren();
+    for(const program of new Set([...programs,t.program].filter(Boolean))) addOption(by("program"),program,program);
+    by("program").value=t.program??"";
+    by("program").disabled=!!name;
+    by("programField").hidden=by("program").options.length===0;
+    by("newGroup").value=nextGroup();
+    by("group").value=t.group===null?"":String(t.group);
+    by("bands").value=t.bands.join(", ");
+    rememberedBands=by("bands").value;lastBinding=null;previousGroupMode="";
+    by("ordered").checked=t.ordered;by("together").checked=t.together;
+    by("name").readOnly=!!name;
+    by("commit").textContent=name?"Save nightly changes":"Add to nightly draft";
+    by("cancel").textContent=name?"Back to new target":"Clear editor";
+    by("status").textContent="";
+    if(clearMessage)by("review").textContent="";
+    sync();
+  }
+  function packet() {
+    return {schema:"survey-night-draft/v2",project:P.project,revision:P.revision,night:P.night,timezone:P.timezone,context:P.storageKey,
+            changes:[...drafts.values()].map(tempWithBands),programChanges:[...programChanges.values()]};
+  }
+  function store() {
+    try {
+      localStorage.setItem(storageKey,JSON.stringify(packet()));
+      by("storage").textContent="Draft saved in this browser. Export a copy to keep or share your changes.";
+    } catch {
+      by("storage").textContent="Browser storage is unavailable. Export the draft JSON to keep these changes.";
+    }
+  }
+  function restore() {
+    try {
+      const current=localStorage.getItem(storageKey);
+      const legacyKey=P.legacyStorageKey && "survey.temp.editor.v1:"+P.legacyStorageKey;
+      const saved=JSON.parse(current ?? (legacyKey && localStorage.getItem(legacyKey)) ?? "null");
+      if(!["survey-temp-draft/v1","survey-night-draft/v2"].includes(saved?.schema) || saved.project!==P.project || saved.revision!==P.revision ||
+         saved.night!==P.night || !Array.isArray(saved.changes))return;
+      if(current && saved.schema==="survey-night-draft/v2" && Array.isArray(saved.programChanges)) {
+        for(const c of saved.programChanges) {
+          const program=scienceById.get(c?.id);
+          if(program) {
+            try { const clean=checkedChange(program,c); if(Object.keys(clean).length>1)programChanges.set(c.id,clean); }
+            catch { by("storage").textContent="Some saved program settings no longer match the project."; }
+          }
+        }
+      }
+      for(const t of saved.changes) {
+        if(t && typeof t.name==="string" && t.name && validBands(t.bands) && Object.hasOwn(labels,t.state) &&
+           Number.isFinite(t.seconds) && Number.isSafeInteger(t.count) && (t.group===null||validGroup(t.group)) &&
+           (t.mode==="coords"||fieldCoords(t.gridName,t.field))) drafts.set(t.name,{...blank(),...t});
+      }
+    } catch {
+      by("storage").textContent="Saved changes could not be read. Export your next changes to a JSON file.";
+    }
+  }
+  function roster() {
+    const targetList=all(), container=by("members"), summary=by("summary");
+    container.replaceChildren();summary.replaceChildren();
+    if(!targetList.length)container.append(element("p","No temp targets yet. Add a target with the editor.","sub"));
+    const groups=[...groupIds(),null];
+    groups.sort((a,b)=>groupMembers(targetList,b).length-groupMembers(targetList,a).length);
+    for(const g of groups) {
+      const members=groupMembers(targetList,g);
+      if(!members.length)continue;
+      const active=members.filter(t=>t.state!=="skip");
+      const section=element("details","","roster-group");
+      section.open=g===groups[0]||members.some(t=>drafts.has(t.name));
+      section.append(element("summary",groupLabel(g)+" · "+active.length+" / "+members.length+" active"));
+      if(g!==null && active.length)section.append(element("p",members[0].bands.join(", ")+" · "+active.map(t=>t.name).join(" → "),"member"));
+      for(const t of members) {
+        const row=element("div","","target-row");
+        row.append(element("span",t.name+" · "+labels[t.state]+" · "+t.bands.join(", ")+" · "+t.seconds+" s × "+t.count));
+        const edit=element("button","Edit");edit.type="button";edit.setAttribute("aria-label","Edit "+t.name);
+        edit.addEventListener("click",()=>{openTarget(t.name);by("editTarget").focus();});row.append(edit);
+        if(drafts.has(t.name)) {
+          const remove=element("button",base.has(t.name)?"Revert":"Remove");remove.type="button";
+          remove.setAttribute("aria-label",remove.textContent+" "+t.name);
+          remove.addEventListener("click",()=>{
+            drafts.delete(t.name);openTarget(lookup(editing)?editing:"");roster();store();
+          });row.append(remove);
+        }
+        section.append(row);
+      }
+      container.append(section);
+    }
+    const skipped=targetList.filter(t=>t.state==="skip").map(t=>t.name), required=targetList.filter(t=>t.state==="require").map(t=>t.name);
+    summary.append(element("p","Skipped · "+(skipped.join(", ")||"None")),element("p","Required · "+(required.join(", ")||"None")));
+    for(const t of [...drafts.values()].map(tempWithBands)) {
+      const old=base.get(t.name);
+      const binding=old && old.group!==t.group ? groupLabel(old.group)+" → "+groupLabel(t.group) : groupLabel(t.group);
+      const position=t.mode==="grid"?t.gridName+" / "+t.field:"ICRS "+t.ra+"°, "+t.dec+"°";
+      summary.append(element("p",t.name+" · "+binding+" · "+position+" · "+t.bands.join(", ")+" · "+t.seconds+" s × "+t.count,"sub"));
+      const window=t.start||t.end?formatTime(t.start||P.window.start)+" – "+formatTime(t.end||P.window.end)+" "+P.timezone:"Full window";
+      const rules=[window,"altitude "+t.low+"°–"+t.high+"°"];
+      if(t.group!==null)rules.push("whole group per filter");
+      if(t.ordered)rules.push("listed filter order");if(t.together)rules.push("filters kept together");
+      if(t.gap!==null)rules.push("filter gap ≤ "+t.gap+" s");
+      summary.append(element("p",rules.join(" · "),"sub"));
+    }
+  }
+  function readTarget() {
+    const name=by("name").value.trim(),mode=by("mode").value;
+    if(!name)throw Error("Enter a target ID.");
+    if(!editing && all().some(t=>t.name.toLowerCase()===name.toLowerCase()))throw Error("This target exists. Select it in Open in editor.");
+    const group=selectionGroup(),bound=by("group").value!=="";
+    if(bound && !validGroup(group))throw Error("Choose a valid, unreserved integer group ID.");
+    if(by("group").value==="new" && groupIds().includes(group))throw Error("This group exists. Select it from the Temp group list.");
+    const gridName=mode==="grid"?by("gridName").value:null,field=mode==="grid"?by("field").value.trim():null;
+    const coords=mode==="grid"?fieldCoords(gridName,field):[num("ra"),num("dec")];
+    if(!coords || !coords.every(Number.isFinite) || coords[0]<0 || coords[0]>=360 || Math.abs(coords[1])>90)
+      throw Error("Enter an exact catalog field ID or valid ICRS coordinates.");
+    const bands=listedBands(),seconds=num("seconds"),count=num("count");
+    if(!validBands(bands))throw Error("Use distinct project filters. Available filters: "+P.bands.join(", ")+".");
+    if(!(seconds>=0.001 && Number.isFinite(seconds) && Number.isSafeInteger(count) && count>0))
+      throw Error("Enter a positive exposure length and a positive whole number of exposures per filter.");
+    const start=by("start").value,end=by("end").value;
+    const timestamp=t=>Date.parse((t.length===16?t+":00":t)+"Z");
+    const first=timestamp(start||P.window.start),last=timestamp(end||P.window.end);
+    if(!Number.isFinite(first)||!Number.isFinite(last)||first>=last||first<timestamp(P.window.start)||last>timestamp(P.window.end))
+      throw Error("Choose an increasing time window within the displayed observing night.");
+    const low=num("low")??limits.low,high=num("high")??limits.high;
+    if(low<limits.low || high>limits.high || low>=high)throw Error("Choose altitude limits within "+limits.low+"°–"+limits.high+"°, with the minimum below the maximum.");
+    const gap=bound?null:num("gap");
+    if(gap!==null && !(Number.isFinite(gap)&&gap>=0))throw Error("The filter gap must be zero or positive.");
+    const original=lookup(editing);
+    return {...original,name,targetId:original?.targetId??name,program:original?.program??(by("program").value||null),
+            mode,gridName,field,ra:coords[0],dec:coords[1],group,state:by("state").value,bands,seconds,count,
+            start,end,low,high,ordered:!bound&&by("ordered").checked,together:!bound&&by("together").checked,gap,
+            order:original?.group===group?original.order:nextOrder()};
+  }
+  document.title=P.project+" · Nightly survey editor";
+  by("context").textContent=P.project+" / "+P.night+" observing night";
+  by("allocation").textContent=P.window.source+" · "+formatTime(P.window.start)+" – "+formatTime(P.window.end)+" · "+P.timezone;
+  by("warnings").textContent=(P.warnings || []).join(" ");
+  by("filterSource").textContent="Filters · "+P.nightBands.join(", ")+" · "+P.bandSource;
+  by("storage").textContent="Changes stay in this nightly draft. Export a JSON copy to keep or share it.";
+  const hint=["Blank times use the displayed local window.","Project altitude range "+limits.low+"°–"+limits.high+"°."];
+  if(limits.moon!=null)hint.push("Minimum Moon separation "+limits.moon+"°.");
+  if(limits.sun!=null)hint.push("Maximum solar altitude "+limits.sun+"°.");
+  by("limitHint").textContent=hint.join(" ");
+  for(const name of gridNames)addOption(by("gridName"),name,name);
+  if(!gridNames.length)by("mode").querySelector("option[value=grid]").disabled=true;
+  for(const id of ["low","high"]){by(id).min=limits.low;by(id).max=limits.high;}
+  for(const id of ["start","end"]){by(id).min=P.window.start;by(id).max=P.window.end;}
+  by("editTarget").addEventListener("change",()=>openTarget(by("editTarget").value));
+  by("program").addEventListener("change",()=>{
+    const defaults=P.tempProgramDefaults?.[by("program").value];
+    if(!editing && defaults) {
+      if(!by("group").value) by("bands").value=defaults.bands.join(", ");
+      by("seconds").value=defaults.seconds;
+      by("count").value=defaults.count;
+      if(defaults.gridName && gridNames.includes(defaults.gridName)) by("gridName").value=defaults.gridName;
+      sync();
+    }
+  });
+  by("cancel").addEventListener("click",()=>openTarget());
+  by("editor").addEventListener("input",()=>{tempDirty=true;by("status").textContent="";by("review").textContent="";sync();});
+  by("editor").addEventListener("change",sync);
+  by("editor").addEventListener("submit",event=>{
+    event.preventDefault();
+    try {
+      const target=readTarget();drafts.set(target.name,target);openTarget(target.name,false);roster();store();
+      by("review").textContent=target.name+" saved · "+groupLabel(target.group)+".";
+    }catch(error){by("status").textContent=error.message;}
+  });
+  by("exportDraft").addEventListener("click",()=>{
+    if(scienceDirty && !saveScience())return;
+    const url=URL.createObjectURL(new Blob([JSON.stringify(packet(),null,2)+"\n"],{type:"application/json"}));
+    const link=document.createElement("a");link.href=url;link.download=P.night+"-survey-draft.json";
+    document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  restore();openTarget();roster();buildProgramNav();showProgram(scienceById.keys().next().value ?? null);
+})();
+</script>
+</body>
+</html>

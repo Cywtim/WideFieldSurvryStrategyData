@@ -1,0 +1,1592 @@
+{
+  "engine": "native_wfst",
+  "night": "2026-12-04",
+  "project": "WFST",
+  "profile_revision": "dw4-replay-20261202-v1",
+  "group_versions": {
+    "WF": "dw4-wf48-v1",
+    "DH": "dw4-dh4-v1"
+  },
+  "history_before": "2026-12-04",
+  "start_utc": "2026-12-04T12:02:53+00:00",
+  "end_utc": "2026-12-04T23:06:40+00:00",
+  "science_end_utc": "2026-12-04T23:06:40+00:00",
+  "reserved_boundary_seconds": {
+    "1": 55,
+    "2": 415,
+    "3": 325,
+    "4": 1542
+  },
+  "trailing_reserve_seconds": 0,
+  "wf_bands": [
+    "u",
+    "r"
+  ],
+  "dh_bands": [
+    "r",
+    "u",
+    "g"
+  ],
+  "seed": 261204,
+  "recipe": "native_recipe.json",
+  "overrides": {},
+  "wf_cadence": {
+    "unit": "WF field_id and band",
+    "cadence_nights": [
+      3,
+      4
+    ],
+    "history_through": "2026-12-03",
+    "history_source": "normalized exposure ledger",
+    "grid_pairs_by_status": {
+      "u": {
+        "overdue": 854,
+        "retry": 466,
+        "cooldown": 3
+      },
+      "r": {
+        "cooldown": 208,
+        "due": 48,
+        "overdue": 883,
+        "retry": 184
+      }
+    },
+    "spatial_priority": {
+      "observing_night": "2026-12-03",
+      "matched_fields_attempted_any_band": 148,
+      "same_band_rejections_eligible_for_retry": true
+    }
+  },
+  "wf_balance": {
+    "window_nights": 30,
+    "window_start": "2026-11-05",
+    "window_end": "2026-12-04",
+    "history_through": "2026-12-03",
+    "history_nights": 29,
+    "nights_in_summary": {
+      "u": 29,
+      "g": 29,
+      "r": 29
+    },
+    "missing_summary_nights": {
+      "u": 0,
+      "g": 0,
+      "r": 0
+    },
+    "confirmed_complete_nights": 0,
+    "band_mean_coverage": {
+      "u": 1.6130007558578987,
+      "g": 1.9357520786092215,
+      "r": 1.8518518518518519
+    },
+    "previous_window": {
+      "window_start": "2026-11-04",
+      "window_end": "2026-12-03",
+      "history_nights": 30,
+      "nights_in_summary": {
+        "u": 30,
+        "g": 30,
+        "r": 30
+      },
+      "missing_summary_nights": {
+        "u": 0,
+        "g": 0,
+        "r": 0
+      },
+      "confirmed_complete_nights": 0,
+      "band_mean_coverage": {
+        "u": 1.7566137566137565,
+        "g": 1.9357520786092215,
+        "r": 1.9803476946334089
+      }
+    },
+    "bands": [
+      "u",
+      "g",
+      "r"
+    ],
+    "bands_per_night": 2,
+    "selected_bands": [
+      "u",
+      "r"
+    ],
+    "selection_source": "monthly_history",
+    "group_version": "dw4-wf48-v1",
+    "field_count": 1323,
+    "coverage_unit": "Sum of nightly group coverage fractions capped at one per group and band per night. Band means are weighted by group size.",
+    "group_coverage": {
+      "0": {
+        "u": 0.0,
+        "g": 0.125,
+        "r": 0.0
+      },
+      "1": {
+        "u": 0.0,
+        "g": 0.0,
+        "r": 0.3103448275862069
+      },
+      "2": {
+        "u": 0.0,
+        "g": 0.0,
+        "r": 0.0
+      },
+      "3": {
+        "u": 2.2962962962962963,
+        "g": 5.148148148148148,
+        "r": 5.925925925925926
+      },
+      "4": {
+        "u": 3.5384615384615383,
+        "g": 4.8076923076923075,
+        "r": 4.230769230769231
+      },
+      "5": {
+        "u": 0.0,
+        "g": 0.0,
+        "r": 0.0
+      },
+      "6": {
+        "u": 5.870967741935484,
+        "g": 6.419354838709678,
+        "r": 4.483870967741936
+      },
+      "7": {
+        "u": 3.0,
+        "g": 2.0,
+        "r": 3.923076923076923
+      },
+      "8": {
+        "u": 0.0,
+        "g": 0.0,
+        "r": 0.0
+      },
+      "9": {
+        "u": 0.0,
+        "g": 0.0,
+        "r": 0.0
+      },
+      "10": {
+        "u": 3.7857142857142856,
+        "g": 4.023809523809524,
+        "r": 3.7142857142857144
+      },
+      "11": {
+        "u": 1.945945945945946,
+        "g": 0.6756756756756757,
+        "r": 1.0
+      },
+      "12": {
+        "u": 4.85,
+        "g": 7.2,
+        "r": 6.1
+      },
+      "13": {
+        "u": 3.967741935483871,
+        "g": 6.483870967741935,
+        "r": 2.870967741935484
+      },
+      "14": {
+        "u": 0.0,
+        "g": 0.0,
+        "r": 0.0
+      },
+      "15": {
+        "u": 0.0,
+        "g": 0.0,
+        "r": 0.0
+      },
+      "16": {
+        "u": 2.9642857142857144,
+        "g": 4.071428571428571,
+        "r": 4.678571428571429
+      },
+      "17": {
+        "u": 0.0,
+        "g": 0.0,
+        "r": 0.0
+      },
+      "18": {
+        "u": 0.12903225806451613,
+        "g": 0.12903225806451613,
+        "r": 0.0967741935483871
+      },
+      "19": {
+        "u": 0.0,
+        "g": 0.0,
+        "r": 0.0
+      },
+      "20": {
+        "u": 2.0,
+        "g": 1.5882352941176472,
+        "r": 0.6764705882352942
+      },
+      "21": {
+        "u": 0.0,
+        "g": 0.0,
+        "r": 0.0
+      },
+      "22": {
+        "u": 3.8636363636363638,
+        "g": 5.2272727272727275,
+        "r": 5.454545454545455
+      },
+      "23": {
+        "u": 0.0,
+        "g": 0.0,
+        "r": 0.0
+      },
+      "24": {
+        "u": 3.84375,
+        "g": 1.59375,
+        "r": 2.1875
+      },
+      "25": {
+        "u": 0.0,
+        "g": 0.0,
+        "r": 0.0
+      },
+      "26": {
+        "u": 0.7878787878787878,
+        "g": 0.6363636363636364,
+        "r": 0.4545454545454546
+      },
+      "27": {
+        "u": 0.0,
+        "g": 0.0,
+        "r": 0.0
+      },
+      "28": {
+        "u": 0.7857142857142857,
+        "g": 1.0357142857142856,
+        "r": 1.4285714285714286
+      },
+      "29": {
+        "u": 0.0,
+        "g": 0.0,
+        "r": 0.3103448275862069
+      },
+      "30": {
+        "u": 0.0,
+        "g": 0.0,
+        "r": 0.0
+      },
+      "31": {
+        "u": 4.375,
+        "g": 3.6875,
+        "r": 3.4375
+      },
+      "32": {
+        "u": 4.55,
+        "g": 6.8,
+        "r": 5.15
+      },
+      "33": {
+        "u": 0.0,
+        "g": 0.0,
+        "r": 0.0
+      },
+      "34": {
+        "u": 6.6923076923076925,
+        "g": 3.8461538461538463,
+        "r": 5.038461538461538
+      },
+      "35": {
+        "u": 3.875,
+        "g": 4.666666666666667,
+        "r": 4.458333333333333
+      },
+      "36": {
+        "u": 2.0,
+        "g": 6.285714285714286,
+        "r": 7.0
+      },
+      "37": {
+        "u": 1.4137931034482758,
+        "g": 3.7241379310344827,
+        "r": 3.0344827586206895
+      },
+      "38": {
+        "u": 0.0,
+        "g": 0.0,
+        "r": 0.0
+      },
+      "39": {
+        "u": 0.0,
+        "g": 0.0,
+        "r": 0.0
+      },
+      "40": {
+        "u": 0.034482758620689655,
+        "g": 0.13793103448275862,
+        "r": 0.06896551724137931
+      },
+      "41": {
+        "u": 2.6666666666666665,
+        "g": 1.9696969696969697,
+        "r": 2.272727272727273
+      },
+      "42": {
+        "u": 0.0,
+        "g": 0.0,
+        "r": 0.0
+      },
+      "43": {
+        "u": 0.0,
+        "g": 0.0,
+        "r": 0.0
+      },
+      "44": {
+        "u": 3.1,
+        "g": 3.7666666666666666,
+        "r": 4.7
+      },
+      "45": {
+        "u": 0.0,
+        "g": 0.0,
+        "r": 0.0
+      },
+      "46": {
+        "u": 3.6538461538461537,
+        "g": 8.73076923076923,
+        "r": 8.115384615384615
+      },
+      "47": {
+        "u": 0.0,
+        "g": 0.0,
+        "r": 0.0
+      }
+    },
+    "group_priority": {
+      "0": 0.43423704162175375,
+      "1": 0.325230113105063,
+      "2": 0.3333333333333333,
+      "3": 0.6542830769162875,
+      "4": 1.2485966265048203,
+      "5": 0.3333333333333333,
+      "6": 1.1399945056247969,
+      "7": 0.23608150902391986,
+      "8": 0.3333333333333333,
+      "9": 0.3333333333333333,
+      "10": 0.41012817917902444,
+      "11": 0.2734752127636532,
+      "12": 1.84108557573954,
+      "13": 1.9642843777415608,
+      "14": 0.3333333333333333,
+      "15": 0.3333333333333333,
+      "16": 0.6719632431646891,
+      "17": 0.3333333333333333,
+      "18": 0.33583979474497966,
+      "19": 0.3333333333333333,
+      "20": 0.7275734962632673,
+      "21": 0.3333333333333333,
+      "22": 0.6430417306941032,
+      "23": 0.3333333333333333,
+      "24": 0.2429835228350673,
+      "25": 0.3333333333333333,
+      "26": 0.3604378528954009,
+      "27": 0.3333333333333333,
+      "28": 0.3651483716701106,
+      "29": 0.325230113105063,
+      "30": 0.3333333333333333,
+      "31": 0.2958675749494724,
+      "32": 1.8788534888296406,
+      "33": 0.3333333333333333,
+      "34": 0.21130784126689325,
+      "35": 0.6580370064762469,
+      "36": 0.6364324737554576,
+      "37": 1.5356516184159568,
+      "38": 0.3333333333333333,
+      "39": 0.3333333333333333,
+      "40": 0.39512897723515045,
+      "41": 0.2472581444553154,
+      "42": 0.3333333333333333,
+      "43": 0.3333333333333333,
+      "44": 0.46708922602370107,
+      "45": 0.3333333333333333,
+      "46": 1.1752396304344894,
+      "47": 0.3333333333333333
+    },
+    "projection": {
+      "planned_wf_exposures": {
+        "u": 245,
+        "g": 0,
+        "r": 77
+      },
+      "retained_history": {
+        "field_equivalents_by_band": {
+          "u": 2134.0,
+          "g": 2561.0,
+          "r": 2450.0
+        },
+        "global_range_field_equivalents": 427.0,
+        "weighted_mean_within_group_range": 0.9508692365835223
+      },
+      "if_executed": {
+        "field_equivalents_by_band": {
+          "u": 2379.0,
+          "g": 2561.0,
+          "r": 2527.0
+        },
+        "global_range_field_equivalents": 182.0,
+        "weighted_mean_within_group_range": 0.9629629629629629
+      }
+    }
+  },
+  "optional_temp": [
+    {
+      "target_id": "LRD",
+      "field_id": null,
+      "exposure_seconds": 30.0,
+      "checks": [
+        {
+          "period": 0,
+          "wf_group": 32,
+          "utc": "2026-12-04 12:03:10.000",
+          "altitude_deg": -36.445831488664496,
+          "altitude_ok": false,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 1.930422887189572,
+          "max_separation_rad": 0.4,
+          "separation_ok": false
+        },
+        {
+          "period": 3,
+          "wf_group": 10,
+          "utc": "2026-12-04 18:10:42.000",
+          "altitude_deg": 19.01244511511645,
+          "altitude_ok": false,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 0.51694932390256,
+          "max_separation_rad": 0.4,
+          "separation_ok": false
+        },
+        {
+          "period": 4,
+          "wf_group": 3,
+          "utc": "2026-12-04 21:05:22.000",
+          "altitude_deg": 51.94915874301313,
+          "altitude_ok": true,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 0.6271558793163949,
+          "max_separation_rad": 0.4,
+          "separation_ok": false
+        }
+      ],
+      "bands": {
+        "u": {
+          "status": "scheduled",
+          "evidence": [],
+          "native_reason": "proximity_gate",
+          "placement": "auto",
+          "visits": [
+            {
+              "period": 7,
+              "row": 2,
+              "object_name": "LRD",
+              "open_utc": "2026-12-04T21:00:42.623494+00:00",
+              "boundary": 4,
+              "previous_pointing": {
+                "target_id": "LRD",
+                "band": "r",
+                "ra_deg": 156.376219952845,
+                "dec_deg": 14.0358599800054
+              },
+              "next_pointing": {
+                "target_id": "WF2180sci-1",
+                "band": "u",
+                "ra_deg": 186.87023274787498,
+                "dec_deg": 15.963333713047222
+              },
+              "incoming_deg": 0.0,
+              "outgoing_deg": 29.492450240183153,
+              "open_altitude_deg": 51.16297644945626,
+              "close_altitude_deg": 51.24758911306961,
+              "after_period": "3",
+              "before_period": "4"
+            }
+          ]
+        },
+        "r": {
+          "status": "scheduled",
+          "evidence": [],
+          "native_reason": "proximity_gate",
+          "placement": "auto",
+          "visits": [
+            {
+              "period": 7,
+              "row": 1,
+              "object_name": "LRD",
+              "open_utc": "2026-12-04T20:54:12.623494+00:00",
+              "boundary": 4,
+              "previous_pointing": {
+                "target_id": "WF2180sci",
+                "band": "r",
+                "ra_deg": 186.8702327478837,
+                "dec_deg": 15.963333713046211
+              },
+              "next_pointing": {
+                "target_id": "LRD",
+                "band": "u",
+                "ra_deg": 156.376219952845,
+                "dec_deg": 14.0358599800054
+              },
+              "incoming_deg": 29.49245024019155,
+              "outgoing_deg": 0.0,
+              "open_altitude_deg": 50.0516307278699,
+              "close_altitude_deg": 50.13784278993962,
+              "after_period": "3",
+              "before_period": "4"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "target_id": "WF1014sci",
+      "field_id": 1014,
+      "exposure_seconds": 30.0,
+      "checks": [
+        {
+          "period": 0,
+          "wf_group": 32,
+          "utc": "2026-12-04 12:03:10.000",
+          "altitude_deg": 15.180214103191357,
+          "altitude_ok": false,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 1.5980465412139893,
+          "max_separation_rad": 0.2,
+          "separation_ok": false
+        },
+        {
+          "period": 3,
+          "wf_group": 10,
+          "utc": "2026-12-04 18:10:42.000",
+          "altitude_deg": -7.954957388734019,
+          "altitude_ok": false,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 1.5963133573532104,
+          "max_separation_rad": 0.2,
+          "separation_ok": false
+        },
+        {
+          "period": 4,
+          "wf_group": 3,
+          "utc": "2026-12-04 21:05:22.000",
+          "altitude_deg": 7.889586613385234,
+          "altitude_ok": false,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 1.045458197593689,
+          "max_separation_rad": 0.2,
+          "separation_ok": false
+        }
+      ],
+      "bands": {
+        "u": {
+          "status": "omitted",
+          "reason": "altitude_and_proximity_gates",
+          "evidence": [],
+          "boundary_reason": "no_observable_interval"
+        },
+        "r": {
+          "status": "omitted",
+          "reason": "altitude_and_proximity_gates",
+          "evidence": [],
+          "boundary_reason": "no_observable_interval"
+        }
+      }
+    },
+    {
+      "target_id": "WF1817sci",
+      "field_id": 1817,
+      "exposure_seconds": 30.0,
+      "checks": [
+        {
+          "period": 0,
+          "wf_group": 32,
+          "utc": "2026-12-04 12:03:10.000",
+          "altitude_deg": 7.236975505470523,
+          "altitude_ok": false,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 1.8302092552185059,
+          "max_separation_rad": 0.2,
+          "separation_ok": false
+        },
+        {
+          "period": 3,
+          "wf_group": 10,
+          "utc": "2026-12-04 18:10:42.000",
+          "altitude_deg": -26.658502604439636,
+          "altitude_ok": false,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 1.8427982330322266,
+          "max_separation_rad": 0.2,
+          "separation_ok": false
+        },
+        {
+          "period": 4,
+          "wf_group": 3,
+          "utc": "2026-12-04 21:05:22.000",
+          "altitude_deg": -8.61001511354245,
+          "altitude_ok": false,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 1.3260430097579956,
+          "max_separation_rad": 0.2,
+          "separation_ok": false
+        }
+      ],
+      "bands": {
+        "u": {
+          "status": "omitted",
+          "reason": "altitude_and_proximity_gates",
+          "evidence": [],
+          "boundary_reason": "no_observable_interval"
+        },
+        "r": {
+          "status": "omitted",
+          "reason": "altitude_and_proximity_gates",
+          "evidence": [],
+          "boundary_reason": "no_observable_interval"
+        }
+      }
+    },
+    {
+      "target_id": "WF559sci",
+      "field_id": 559,
+      "exposure_seconds": 30.0,
+      "checks": [
+        {
+          "period": 0,
+          "wf_group": 32,
+          "utc": "2026-12-04 12:03:10.000",
+          "altitude_deg": 21.8583599334862,
+          "altitude_ok": false,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 1.41073477268219,
+          "max_separation_rad": 0.2,
+          "separation_ok": false
+        },
+        {
+          "period": 3,
+          "wf_group": 10,
+          "utc": "2026-12-04 18:10:42.000",
+          "altitude_deg": 5.016051759335753,
+          "altitude_ok": false,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 1.4486219882965088,
+          "max_separation_rad": 0.2,
+          "separation_ok": false
+        },
+        {
+          "period": 4,
+          "wf_group": 3,
+          "utc": "2026-12-04 21:05:22.000",
+          "altitude_deg": 18.142688919903545,
+          "altitude_ok": false,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 0.8849061131477356,
+          "max_separation_rad": 0.2,
+          "separation_ok": false
+        }
+      ],
+      "bands": {
+        "u": {
+          "status": "scheduled",
+          "evidence": [],
+          "native_reason": "altitude_and_proximity_gates",
+          "placement": "auto",
+          "visits": [
+            {
+              "period": 9,
+              "row": 0,
+              "object_name": "WF559sci-1",
+              "open_utc": "2026-12-04T23:03:10.999989+00:00",
+              "boundary": 5,
+              "previous_pointing": {
+                "target_id": "WF1527sci-2",
+                "band": "u",
+                "ra_deg": 112.96134271654165,
+                "dec_deg": 28.952222495388888
+              },
+              "next_pointing": null,
+              "incoming_deg": 84.64356493950021,
+              "outgoing_deg": null,
+              "open_altitude_deg": 32.42490884417066,
+              "close_altitude_deg": 32.491601194100724,
+              "after_period": "4",
+              "before_period": null
+            }
+          ]
+        },
+        "r": {
+          "status": "omitted",
+          "reason": "altitude_and_proximity_gates",
+          "evidence": [],
+          "boundary_reason": "insufficient_boundary_time,visibility"
+        }
+      }
+    },
+    {
+      "target_id": "WF2250sci",
+      "field_id": 2250,
+      "exposure_seconds": 30.0,
+      "checks": [
+        {
+          "period": 0,
+          "wf_group": 32,
+          "utc": "2026-12-04 12:03:10.000",
+          "altitude_deg": 52.56469687313787,
+          "altitude_ok": true,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 0.45965874195098877,
+          "max_separation_rad": 0.2,
+          "separation_ok": false
+        },
+        {
+          "period": 3,
+          "wf_group": 10,
+          "utc": "2026-12-04 18:10:42.000",
+          "altitude_deg": 31.17880234303846,
+          "altitude_ok": true,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 1.7482855319976809,
+          "max_separation_rad": 0.2,
+          "separation_ok": false
+        },
+        {
+          "period": 4,
+          "wf_group": 3,
+          "utc": "2026-12-04 21:05:22.000",
+          "altitude_deg": -2.5329221268745754,
+          "altitude_ok": false,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 1.819961667060852,
+          "max_separation_rad": 0.2,
+          "separation_ok": false
+        }
+      ],
+      "bands": {
+        "u": {
+          "status": "scheduled",
+          "evidence": [],
+          "native_reason": "proximity_gate",
+          "placement": "auto",
+          "visits": [
+            {
+              "period": 3,
+              "row": 0,
+              "object_name": "WF2250sci-1",
+              "open_utc": "2026-12-04T15:22:22.000013+00:00",
+              "boundary": 2,
+              "previous_pointing": {
+                "target_id": "DHugr_a36-1-27",
+                "band": "u",
+                "ra_deg": 3.980970833333333,
+                "dec_deg": 5.094444444444444
+              },
+              "next_pointing": {
+                "target_id": "WF2251sci",
+                "band": "u",
+                "ra_deg": 21.818182114864896,
+                "dec_deg": 13.36555578582284
+              },
+              "incoming_deg": 17.041028923881917,
+              "outgoing_deg": 2.6533908353136066,
+              "open_altitude_deg": 60.038605681421544,
+              "close_altitude_deg": 59.978090452269946,
+              "after_period": "1",
+              "before_period": "2"
+            }
+          ]
+        },
+        "r": {
+          "status": "scheduled",
+          "evidence": [],
+          "native_reason": "proximity_gate",
+          "placement": "auto",
+          "visits": [
+            {
+              "period": 1,
+              "row": 0,
+              "object_name": "WF2250sci-1",
+              "open_utc": "2026-12-04T12:45:38.000003+00:00",
+              "boundary": 1,
+              "previous_pointing": {
+                "target_id": "NEP-8",
+                "band": "r",
+                "ra_deg": 269.01033341616665,
+                "dec_deg": 65.76070839863056
+              },
+              "next_pointing": {
+                "target_id": "DHugr_a36-1-21",
+                "band": "r",
+                "ra_deg": 358.67300833333326,
+                "dec_deg": 5.094444444444444
+              },
+              "incoming_deg": 85.77674043461107,
+              "outgoing_deg": 21.764674530307058,
+              "open_altitude_deg": 58.88017132237108,
+              "close_altitude_deg": 58.94546640506246,
+              "after_period": "0",
+              "before_period": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "target_id": "WF2251sci",
+      "field_id": 2251,
+      "exposure_seconds": 30.0,
+      "checks": [
+        {
+          "period": 0,
+          "wf_group": 32,
+          "utc": "2026-12-04 12:03:10.000",
+          "altitude_deg": 50.75209004336382,
+          "altitude_ok": true,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 0.45464149117469793,
+          "max_separation_rad": 0.2,
+          "separation_ok": false
+        },
+        {
+          "period": 3,
+          "wf_group": 10,
+          "utc": "2026-12-04 18:10:42.000",
+          "altitude_deg": 33.28554827110144,
+          "altitude_ok": true,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 1.7070906162261963,
+          "max_separation_rad": 0.2,
+          "separation_ok": false
+        },
+        {
+          "period": 4,
+          "wf_group": 3,
+          "utc": "2026-12-04 21:05:22.000",
+          "altitude_deg": -0.514482406286313,
+          "altitude_ok": false,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 1.7966887950897217,
+          "max_separation_rad": 0.2,
+          "separation_ok": false
+        }
+      ],
+      "bands": {
+        "u": {
+          "status": "scheduled",
+          "evidence": [],
+          "native_reason": "proximity_gate",
+          "placement": "auto",
+          "visits": [
+            {
+              "period": 3,
+              "row": 1,
+              "object_name": "WF2251sci-1",
+              "open_utc": "2026-12-04T15:23:52.000013+00:00",
+              "boundary": 2,
+              "previous_pointing": {
+                "target_id": "WF2250sci",
+                "band": "u",
+                "ra_deg": 19.09090977739361,
+                "dec_deg": 13.36555578582284
+              },
+              "next_pointing": {
+                "target_id": "WF2252sci",
+                "band": "u",
+                "ra_deg": 24.545454452336184,
+                "dec_deg": 13.36555578582284
+              },
+              "incoming_deg": 2.6533908353136066,
+              "outgoing_deg": 2.6533908353136066,
+              "open_altitude_deg": 61.119862627691354,
+              "close_altitude_deg": 61.06475948110016,
+              "after_period": "1",
+              "before_period": "2"
+            }
+          ]
+        },
+        "r": {
+          "status": "scheduled",
+          "evidence": [],
+          "native_reason": "proximity_gate",
+          "placement": "auto",
+          "visits": [
+            {
+              "period": 5,
+              "row": 2,
+              "object_name": "WF2251sci-1",
+              "open_utc": "2026-12-04T18:08:05.999999+00:00",
+              "boundary": 3,
+              "previous_pointing": {
+                "target_id": "WF2383sci",
+                "band": "r",
+                "ra_deg": 21.492537478258907,
+                "dec_deg": 10.76777785859947
+              },
+              "next_pointing": {
+                "target_id": "WF2252sci",
+                "band": "r",
+                "ra_deg": 24.545454452336184,
+                "dec_deg": 13.36555578582284
+              },
+              "incoming_deg": 2.6172199931317888,
+              "outgoing_deg": 2.6533908353136066,
+              "open_altitude_deg": 33.787846002582086,
+              "close_altitude_deg": 33.691393395813854,
+              "after_period": "2",
+              "before_period": "3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "target_id": "WF2252sci",
+      "field_id": 2252,
+      "exposure_seconds": 30.0,
+      "checks": [
+        {
+          "period": 0,
+          "wf_group": 32,
+          "utc": "2026-12-04 12:03:10.000",
+          "altitude_deg": 48.882512834118195,
+          "altitude_ok": true,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 0.45347559452056885,
+          "max_separation_rad": 0.2,
+          "separation_ok": false
+        },
+        {
+          "period": 3,
+          "wf_group": 10,
+          "utc": "2026-12-04 18:10:42.000",
+          "altitude_deg": 35.38001042750323,
+          "altitude_ok": true,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 1.665606141090393,
+          "max_separation_rad": 0.2,
+          "separation_ok": false
+        },
+        {
+          "period": 4,
+          "wf_group": 3,
+          "utc": "2026-12-04 21:05:22.000",
+          "altitude_deg": 1.5232427971093823,
+          "altitude_ok": false,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 1.772613763809204,
+          "max_separation_rad": 0.2,
+          "separation_ok": false
+        }
+      ],
+      "bands": {
+        "u": {
+          "status": "scheduled",
+          "evidence": [],
+          "native_reason": "proximity_gate",
+          "placement": "auto",
+          "visits": [
+            {
+              "period": 3,
+              "row": 2,
+              "object_name": "WF2252sci-1",
+              "open_utc": "2026-12-04T15:25:22.000013+00:00",
+              "boundary": 2,
+              "previous_pointing": {
+                "target_id": "WF2251sci",
+                "band": "u",
+                "ra_deg": 21.818182114864896,
+                "dec_deg": 13.36555578582284
+              },
+              "next_pointing": {
+                "target_id": "WF2384sci",
+                "band": "u",
+                "ra_deg": 24.179105303371504,
+                "dec_deg": 10.76777785859947
+              },
+              "incoming_deg": 2.6533908353136066,
+              "outgoing_deg": 2.6223599196297287,
+              "open_altitude_deg": 62.08786455929683,
+              "close_altitude_deg": 62.039344147132134,
+              "after_period": "1",
+              "before_period": "2"
+            }
+          ]
+        },
+        "r": {
+          "status": "scheduled",
+          "evidence": [],
+          "native_reason": "proximity_gate",
+          "placement": "auto",
+          "visits": [
+            {
+              "period": 5,
+              "row": 3,
+              "object_name": "WF2252sci-1",
+              "open_utc": "2026-12-04T18:09:35.999999+00:00",
+              "boundary": 3,
+              "previous_pointing": {
+                "target_id": "WF2251sci",
+                "band": "r",
+                "ra_deg": 21.818182114864896,
+                "dec_deg": 13.36555578582284
+              },
+              "next_pointing": {
+                "target_id": "WF1188sci-2",
+                "band": "r",
+                "ra_deg": 120.02202190795832,
+                "dec_deg": 36.74555713083333
+              },
+              "incoming_deg": 2.6533908353136066,
+              "outgoing_deg": 86.33673431238138,
+              "open_altitude_deg": 35.591625351101335,
+              "close_altitude_deg": 35.495714113410436,
+              "after_period": "2",
+              "before_period": "3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "target_id": "WF2384sci",
+      "field_id": 2384,
+      "exposure_seconds": 30.0,
+      "checks": [
+        {
+          "period": 0,
+          "wf_group": 32,
+          "utc": "2026-12-04 12:03:10.000",
+          "altitude_deg": 47.27904725751526,
+          "altitude_ok": true,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 0.49874526262283325,
+          "max_separation_rad": 0.2,
+          "separation_ok": false
+        },
+        {
+          "period": 3,
+          "wf_group": 10,
+          "utc": "2026-12-04 18:10:42.000",
+          "altitude_deg": 33.47347280303951,
+          "altitude_ok": true,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 1.6910593509674072,
+          "max_separation_rad": 0.2,
+          "separation_ok": false
+        },
+        {
+          "period": 4,
+          "wf_group": 3,
+          "utc": "2026-12-04 21:05:22.000",
+          "altitude_deg": -0.40789926906359075,
+          "altitude_ok": false,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 1.8143913745880127,
+          "max_separation_rad": 0.2,
+          "separation_ok": false
+        }
+      ],
+      "bands": {
+        "u": {
+          "status": "scheduled",
+          "evidence": [],
+          "native_reason": "proximity_gate",
+          "placement": "auto",
+          "visits": [
+            {
+              "period": 3,
+              "row": 3,
+              "object_name": "WF2384sci-1",
+              "open_utc": "2026-12-04T15:26:52.000013+00:00",
+              "boundary": 2,
+              "previous_pointing": {
+                "target_id": "WF2252sci",
+                "band": "u",
+                "ra_deg": 24.545454452336184,
+                "dec_deg": 13.36555578582284
+              },
+              "next_pointing": {
+                "target_id": "WF2383sci",
+                "band": "u",
+                "ra_deg": 21.492537478258907,
+                "dec_deg": 10.76777785859947
+              },
+              "incoming_deg": 2.6223599196297287,
+              "outgoing_deg": 2.639255574762241,
+              "open_altitude_deg": 59.412508914665494,
+              "close_altitude_deg": 59.364781042588376,
+              "after_period": "1",
+              "before_period": "2"
+            }
+          ]
+        },
+        "r": {
+          "status": "scheduled",
+          "evidence": [],
+          "native_reason": "proximity_gate",
+          "placement": "auto",
+          "visits": [
+            {
+              "period": 5,
+              "row": 0,
+              "object_name": "WF2384sci-1",
+              "open_utc": "2026-12-04T18:05:05.999999+00:00",
+              "boundary": 3,
+              "previous_pointing": {
+                "target_id": "DHugr_a36-2-27",
+                "band": "r",
+                "ra_deg": 36.67300833333333,
+                "dec_deg": 5.094444444444444
+              },
+              "next_pointing": {
+                "target_id": "WF2383sci",
+                "band": "r",
+                "ra_deg": 21.492537478258907,
+                "dec_deg": 10.76777785859947
+              },
+              "incoming_deg": 13.607652888483733,
+              "outgoing_deg": 2.639255574762241,
+              "open_altitude_deg": 34.53692109703989,
+              "close_altitude_deg": 34.44221147192567,
+              "after_period": "2",
+              "before_period": "3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "target_id": "WF2383sci",
+      "field_id": 2383,
+      "exposure_seconds": 30.0,
+      "checks": [
+        {
+          "period": 0,
+          "wf_group": 32,
+          "utc": "2026-12-04 12:03:10.000",
+          "altitude_deg": 49.0629291773438,
+          "altitude_ok": true,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 0.5002562403678894,
+          "max_separation_rad": 0.2,
+          "separation_ok": false
+        },
+        {
+          "period": 3,
+          "wf_group": 10,
+          "utc": "2026-12-04 18:10:42.000",
+          "altitude_deg": 31.42669783505253,
+          "altitude_ok": true,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 1.7323970794677737,
+          "max_separation_rad": 0.2,
+          "separation_ok": false
+        },
+        {
+          "period": 4,
+          "wf_group": 3,
+          "utc": "2026-12-04 21:05:22.000",
+          "altitude_deg": -2.433057778822771,
+          "altitude_ok": false,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 1.8384631872177124,
+          "max_separation_rad": 0.2,
+          "separation_ok": false
+        }
+      ],
+      "bands": {
+        "u": {
+          "status": "scheduled",
+          "evidence": [],
+          "native_reason": "proximity_gate",
+          "placement": "auto",
+          "visits": [
+            {
+              "period": 3,
+              "row": 4,
+              "object_name": "WF2383sci-1",
+              "open_utc": "2026-12-04T15:28:22.000013+00:00",
+              "boundary": 2,
+              "previous_pointing": {
+                "target_id": "WF2384sci",
+                "band": "u",
+                "ra_deg": 24.179105303371504,
+                "dec_deg": 10.76777785859947
+              },
+              "next_pointing": {
+                "target_id": "DHugr_a36-2-01",
+                "band": "u",
+                "ra_deg": 15.441154166666665,
+                "dec_deg": -0.10111111111111111
+              },
+              "incoming_deg": 2.639255574762241,
+              "outgoing_deg": 12.422701442548847,
+              "open_altitude_deg": 58.15955629416623,
+              "close_altitude_deg": 58.104412462012085,
+              "after_period": "1",
+              "before_period": "2"
+            }
+          ]
+        },
+        "r": {
+          "status": "scheduled",
+          "evidence": [],
+          "native_reason": "proximity_gate",
+          "placement": "auto",
+          "visits": [
+            {
+              "period": 5,
+              "row": 1,
+              "object_name": "WF2383sci-1",
+              "open_utc": "2026-12-04T18:06:35.999999+00:00",
+              "boundary": 3,
+              "previous_pointing": {
+                "target_id": "WF2384sci",
+                "band": "r",
+                "ra_deg": 24.179105303371504,
+                "dec_deg": 10.76777785859947
+              },
+              "next_pointing": {
+                "target_id": "WF2251sci",
+                "band": "r",
+                "ra_deg": 21.818182114864896,
+                "dec_deg": 13.36555578582284
+              },
+              "incoming_deg": 2.639255574762241,
+              "outgoing_deg": 2.6172199931317888,
+              "open_altitude_deg": 32.21208073878535,
+              "close_altitude_deg": 32.116438611304616,
+              "after_period": "2",
+              "before_period": "3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "target_id": "WF1088sci",
+      "field_id": 1088,
+      "exposure_seconds": 30.0,
+      "checks": [
+        {
+          "period": 0,
+          "wf_group": 32,
+          "utc": "2026-12-04 12:03:10.000",
+          "altitude_deg": -8.32048258621984,
+          "altitude_ok": false,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 1.4360079765319824,
+          "max_separation_rad": 0.1,
+          "separation_ok": false
+        },
+        {
+          "period": 3,
+          "wf_group": 10,
+          "utc": "2026-12-04 18:10:42.000",
+          "altitude_deg": 43.58541016350641,
+          "altitude_ok": true,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 0.340339869260788,
+          "max_separation_rad": 0.1,
+          "separation_ok": false
+        },
+        {
+          "period": 4,
+          "wf_group": 3,
+          "utc": "2026-12-04 21:05:22.000",
+          "altitude_deg": 76.72652733147058,
+          "altitude_ok": true,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 0.22515940666198733,
+          "max_separation_rad": 0.1,
+          "separation_ok": false
+        }
+      ],
+      "bands": {
+        "u": {
+          "status": "covered_by_science",
+          "evidence": [],
+          "native_reason": "proximity_gate",
+          "boundary_reason": "matching_WF_command",
+          "science_object": "WF1088sci-1",
+          "science_open_utc": "2026-12-04T19:33:45.999981+00:00"
+        },
+        "r": {
+          "status": "covered_by_science",
+          "evidence": [],
+          "native_reason": "proximity_gate",
+          "boundary_reason": "matching_WF_command",
+          "science_object": "WF1088sci-1",
+          "science_open_utc": "2026-12-04T19:05:02.999993+00:00"
+        }
+      }
+    },
+    {
+      "target_id": "WF2180sci",
+      "field_id": 2180,
+      "exposure_seconds": 30.0,
+      "checks": [
+        {
+          "period": 0,
+          "wf_group": 32,
+          "utc": "2026-12-04 12:03:10.000",
+          "altitude_deg": -32.685411461803106,
+          "altitude_ok": false,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 2.136725902557373,
+          "max_separation_rad": 1.0,
+          "separation_ok": false
+        },
+        {
+          "period": 3,
+          "wf_group": 10,
+          "utc": "2026-12-04 18:10:42.000",
+          "altitude_deg": -2.9019879447223627,
+          "altitude_ok": false,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 0.989893674850464,
+          "max_separation_rad": 1.0,
+          "separation_ok": true
+        },
+        {
+          "period": 4,
+          "wf_group": 3,
+          "utc": "2026-12-04 21:05:22.000",
+          "altitude_deg": 30.537273006250135,
+          "altitude_ok": true,
+          "altitude_limits_deg": [
+            28.0,
+            80.0
+          ],
+          "separation_rad": 0.7731514573097229,
+          "max_separation_rad": 1.0,
+          "separation_ok": true,
+          "selected": true
+        }
+      ],
+      "bands": {
+        "u": {
+          "status": "scheduled",
+          "visits": [
+            {
+              "period": 8,
+              "row": 0,
+              "object_name": "WF2180sci-1",
+              "jd": 2461379.378784722,
+              "exposure_seconds": 30.0
+            }
+          ]
+        },
+        "r": {
+          "status": "scheduled",
+          "evidence": [
+            {
+              "period": 4,
+              "band": "r",
+              "group": 10,
+              "targets": [
+                "WF2180sci"
+              ],
+              "limits_deg": [
+                28.0,
+                80.0
+              ],
+              "mandatory": false,
+              "reason": "window",
+              "violating_target": "WF2180sci",
+              "utc": "2026-12-04 23:08:35.000",
+              "stop_utc": "2026-12-04 23:06:40.000"
+            }
+          ],
+          "native_reason": "window",
+          "placement": "auto",
+          "visits": [
+            {
+              "period": 7,
+              "row": 0,
+              "object_name": "WF2180sci-1",
+              "open_utc": "2026-12-04T20:52:42.623494+00:00",
+              "boundary": 4,
+              "previous_pointing": {
+                "target_id": "WF2159sci-1",
+                "band": "u",
+                "ra_deg": 129.16031154466663,
+                "dec_deg": 15.963333713047222
+              },
+              "next_pointing": {
+                "target_id": "LRD",
+                "band": "r",
+                "ra_deg": 156.376219952845,
+                "dec_deg": 14.0358599800054
+              },
+              "incoming_deg": 55.28900206906393,
+              "outgoing_deg": 29.49245024019155,
+              "open_altitude_deg": 28.06090029629882,
+              "close_altitude_deg": 28.158799257599377,
+              "after_period": "3",
+              "before_period": "4"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "ex_omissions": [
+    {
+      "period": 0,
+      "band": "r",
+      "group": 2,
+      "targets": [
+        "WF851sci-M31",
+        "WF947sci-M31",
+        "WF948sci-M31",
+        "WF1049sci-M31",
+        "WF1050sci-M31",
+        "WF949sci-M31",
+        "M31",
+        "M31",
+        "WF852sci-M31",
+        "WF853sci-M31",
+        "WF950sci-M31",
+        "WF1051sci-M31"
+      ],
+      "limits_deg": [
+        28.0,
+        80.0
+      ],
+      "mandatory": false,
+      "reason": "altitude",
+      "violating_target": "WF947sci-M31",
+      "altitude_deg": 85.04971784372306,
+      "utc": "2026-12-04 12:48:15.000"
+    }
+  ],
+  "wf_omissions": [
+    {
+      "period": 4,
+      "group": 20,
+      "band": "u",
+      "target": "WF1541sci-1",
+      "command_ra": "10h17m08.57011721s",
+      "command_dec": "+28d57m08.0009834s",
+      "shutter_open_utc": "2026-12-04 22:26:43.000",
+      "exposure_seconds": 30.0,
+      "reason": "altitude",
+      "limits_deg": [
+        33.0,
+        77.0
+      ],
+      "shutter_phase": "end",
+      "altitude_deg": 77.05003413744078,
+      "utc": "2026-12-04 22:27:13.000"
+    }
+  ],
+  "nightly_temp_selection": {
+    "night": "2026-12-04",
+    "excluded_target_ids": [
+      "WF1370sci",
+      "WF2382sci"
+    ],
+    "scope": "project optional temp for this observing night",
+    "catalog": "catalogs/extra-notebook-v1/temp_candidates.csv",
+    "catalog_sha256": "5418ff1d38c7aa1899d34cb63ad560b16e87a25641baddcdb876b1e89b492ea0"
+  }
+}

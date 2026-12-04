@@ -7,6 +7,15 @@
 !**/logs/**/.gitkeep
 **/logs-rebuilt/**
 
+# Keep trial schedules local for every telescope.
+trial/
+trials/
+trail/
+trails/
+
+# Generated offline telescope editor with local nightly plan data.
+/*/survey-editor.html
+
 # Local interpreter, operating system, and request database files.
 .DS_Store
 __pycache__/
