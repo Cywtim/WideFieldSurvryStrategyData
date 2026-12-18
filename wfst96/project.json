@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "project": "WFST",
+  "revision": "dw4-replay-20261202-v1-wf96",
+  "facility": "Lenghu",
+  "instrument_id": "WFST",
+  "timezone": "Asia/Shanghai",
+  "night_boundary_hour": 12,
+  "nightly_log_adapter": "tools/rebuild_logs.py",
+  "nightly_log_filename_pattern": "^WFST_(?P<night>[0-9]{6})\\.(?:xlsx|csv|txt)$",
+  "nightly_log_date_format": "%y%m%d",
+  "daily_plot_reference": "builtin:wfst",
+  "targets": "targets.csv",
+  "exposures": "logs/exposures.csv",
+  "complete_nights": [],
+  "site": {
+    "latitude_deg": 38.60638,
+    "longitude_deg": 93.8972,
+    "elevation_m": 4163
+  },
+  "instrument": {
+    "readout_seconds": 8,
+    "filter_change_seconds": 40,
+    "slew_seconds": 15,
+    "min_altitude_deg": 28,
+    "max_sun_altitude_deg": -16,
+    "min_moon_separation_deg": 25
+  },
+  "period_planning": {
+    "instrument": {
+      "filter_change_seconds": 300,
+      "temp_overhead_seconds": 60,
+      "max_altitude_deg": 80
+    },
+    "period_limits": {
+      "DH": {
+        "min_altitude_deg": 20,
+        "max_altitude_deg": 80
+      },
+      "WF": {
+        "min_altitude_deg": 33,
+        "max_altitude_deg": 77
+      }
+    }
+  },
+  "grids": {
+    "wide": {
+      "version": "wf-grid-v1",
+      "catalog": "catalogs/wf-grid-v1/catalog.csv",
+      "groups": "groups/wf-dw4-96.csv",
+      "group_version": "dw4-wf96-v1"
+    },
+    "deep": {
+      "version": "dh-corrected-v1",
+      "catalog": "catalogs/dh-corrected-v1/catalog.csv",
+      "groups": "groups/dh-after-wf96.csv",
+      "group_version": "dw4-dh4-after-wf96-v1"
+    }
+  },
+  "programs": {
+    "WF": {
+      "kind": "wide",
+      "bands": [
+        "u",
+        "g",
+        "r"
+      ],
+      "cadence_nights": [
+        4,
+        7
+      ],
+      "freshness_nights": 7,
+      "exposures_per_band": 1,
+      "visit_rule": "any",
+      "exposure_seconds": 30,
+      "priority": 10,
+      "grid": "wide"
+    },
+    "DH": {
+      "kind": "deep",
+      "bands": [
+        "u",
+        "g",
+        "r"
+      ],
+      "cadence_nights": [
+        1,
+        2
+      ],
+      "freshness_nights": null,
+      "exposures_per_band": 1,
+      "visit_rule": "sequence",
+      "exposure_seconds": 90,
+      "priority": 20,
+      "grid": "deep"
+    },
+    "EX.NEP": {
+      "kind": "recurring",
+      "bands": [
+        "u",
+        "g",
+        "r",
+        "i",
+        "z"
+      ],
+      "cadence_nights": null,
+      "freshness_nights": null,
+      "exposures_per_band": 1,
+      "visit_rule": "any",
+      "exposure_seconds": 60,
+      "priority": 15
+    },
+    "EX.M31": {
+      "kind": "recurring",
+      "bands": [
+        "u",
+        "g",
+        "r",
+        "i"
+      ],
+      "cadence_nights": null,
+      "freshness_nights": null,
+      "exposures_per_band": 1,
+      "visit_rule": "any",
+      "exposure_seconds": 30,
+      "priority": 15
+    },
+    "temp": {
+      "kind": "temp",
+      "placement": "auto",
+      "bands": [
+        "r"
+      ],
+      "cadence_nights": null,
+      "freshness_nights": null,
+      "exposures_per_band": 1,
+      "visit_rule": "sequence",
+      "exposure_seconds": 60,
+      "priority": 30
+    }
+  },
+  "request_store": "state/requests.sqlite3",
+  "native": {
+    "recipe": "native_recipe.json",
+    "geometry": {
+      "grid_dict.npy": "../wfst/raw/grid/grid_dict.npy",
+      "idset_galaxymask_DW_4.npy": "../wfst/raw/grid/archived-dw2/idset_galaxymask_DW.npy",
+      "set_2layer_DW_4.npy": "raw/grid/set_2layer_DW_4.npy",
+      "id_centers_2layer_DW_4.npy": "raw/grid/id_centers_2layer_DW_4.npy",
+      "id_starts_2layer_DW_4.npy": "raw/grid/id_starts_2layer_DW_4.npy",
+      "dh_names_DW_4.npy": "raw/grid/dh_names_DW_4.npy",
+      "DHugr_pointing_new.txt": "../wfst/raw/grid/DHugr_pointing_new.txt",
+      "w_fov_changed.npy": "raw/grid/w_fov_changed.npy",
+      "EBV_SFD98_1_512.fits": "../wfst/reference/sky/EBV_SFD98_1_512.fits"
+    },
+    "group_versions": {
+      "WF": "dw4-wf96-v1",
+      "DH": "dw4-dh4-after-wf96-v1"
+    },
+    "dh_history_seed": {
+      "directory": "logs/legacy/sci_list",
+      "through": "2026-12-02",
+      "bands": [
+        "u",
+        "g",
+        "r"
+      ],
+      "group_version": "dw4-dh4-after-wf96-v1"
+    },
+    "rotation_seed": null
+  },
+  "wf_dither": {
+    "ra_fraction": 0.5,
+    "dec_fraction": 0.03
+  },
+  "wf_dither_history": [
+    {
+      "ra_fraction": 0.34,
+      "dec_fraction": 0.0,
+      "dec_height_deg": 2.6
+    }
+  ]
+}

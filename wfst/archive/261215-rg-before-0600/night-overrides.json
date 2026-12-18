@@ -1,0 +1,49 @@
+{
+  "selected": "arg",
+  "wf_bands": [
+    "r",
+    "g"
+  ],
+  "excluded_DH50_ids": [
+    2773,
+    2774,
+    2775,
+    2776,
+    2777,
+    2909,
+    2910,
+    2911,
+    2912,
+    2913,
+    2914,
+    3045,
+    3046,
+    3047,
+    3048,
+    3049,
+    3050
+  ],
+  "minimum_moon_distance_deg": 25,
+  "pair_retry_margin": 0,
+  "fixed_reservations": {
+    "a": {
+      "boundary_seconds": {
+        "1": 55,
+        "2": 595,
+        "3": 505,
+        "5": 251
+      },
+      "tail_seconds": 90
+    },
+    "b": {
+      "boundary_seconds": {
+        "1": 55,
+        "2": 1740,
+        "3": 510,
+        "4": 100,
+        "5": 1000
+      },
+      "tail_seconds": 180
+    }
+  }
+}

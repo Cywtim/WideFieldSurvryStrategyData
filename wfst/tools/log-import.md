@@ -59,3 +59,7 @@ The observer comment for exposure `SCI260720_22_15_23` on 2026-07-20 reports hea
 - `logs/import_summary.json` records the thresholds, target matching method, derived sources replaced during import, and totals.
 
 The matched-exposure totals cover observations that can be verified against this catalog version. Use the original nightly logs to investigate other programs, previous DH layouts, or additional historical filters.
+
+## Configurable two-position WF offsets
+
+The profile `wf_dither` object sets `ra_fraction` (default 0.34), `dec_fraction` (default 0), and `dec_height_deg` (default 2.6). The reader shares the coordinate formula with Strategy. Nominal `-1` names keep the original position; shifted `-2` names accept the legacy position, the active configuration and configurations retained in `wf_dither_history`. Preserve each previously used nondefault object in that list when changing the active values. No update to an old cumulative ledger is required when keeping the default configuration. Use the matching Strategy release with `dither_policy` installed, or the Strategy CLI which supplies its package path.

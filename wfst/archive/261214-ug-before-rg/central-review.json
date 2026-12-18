@@ -1,0 +1,215 @@
+{
+  "project": "WFST",
+  "night": "2026-12-14",
+  "group": "31",
+  "group_version": "dw4-wf48-v1",
+  "history_through": "2026-12-13",
+  "window": [
+    "2026-12-14T21:10:00+00:00",
+    "2026-12-14T21:40:00+00:00"
+  ],
+  "baseline": null,
+  "window_occupancy": null,
+  "active_fields": 32,
+  "visible_field_ids": [
+    975,
+    976,
+    977,
+    1076,
+    1077,
+    1078,
+    1079,
+    1080,
+    1182,
+    1183,
+    1184,
+    1185,
+    1186,
+    1187,
+    1292,
+    1293,
+    1294,
+    1295,
+    1296,
+    1297,
+    1406,
+    1407,
+    1408,
+    1409,
+    1410,
+    1411,
+    1523,
+    1524,
+    1525,
+    1526,
+    1527,
+    1643
+  ],
+  "scope": "Nominal-center visibility and measured gaps. Each alternative uses one filter. Capacity, commanded dithers and displaced visits require a full schedule trial.",
+  "max_gap_nights": 7,
+  "measured_overdue_field_ids": [
+    975,
+    976,
+    1077,
+    1078,
+    1182,
+    1183,
+    1184,
+    1293
+  ],
+  "unknown_history_field_ids": [],
+  "already_planned_overdue_field_ids": [],
+  "preferred_band": "g",
+  "alternatives": {
+    "u": [
+      {
+        "field_id": 1182,
+        "last_accepted": "2026-11-21",
+        "gap_nights": 23,
+        "last_accepted_in_band": "2026-11-15"
+      },
+      {
+        "field_id": 975,
+        "last_accepted": "2026-11-29",
+        "gap_nights": 15,
+        "last_accepted_in_band": "2026-11-15"
+      },
+      {
+        "field_id": 1077,
+        "last_accepted": "2026-11-29",
+        "gap_nights": 15,
+        "last_accepted_in_band": "2026-11-15"
+      },
+      {
+        "field_id": 1183,
+        "last_accepted": "2026-11-29",
+        "gap_nights": 15,
+        "last_accepted_in_band": "2026-11-15"
+      },
+      {
+        "field_id": 1293,
+        "last_accepted": "2026-11-29",
+        "gap_nights": 15,
+        "last_accepted_in_band": "2026-11-15"
+      },
+      {
+        "field_id": 976,
+        "last_accepted": "2026-11-29",
+        "gap_nights": 15,
+        "last_accepted_in_band": "2026-11-17"
+      },
+      {
+        "field_id": 1078,
+        "last_accepted": "2026-11-29",
+        "gap_nights": 15,
+        "last_accepted_in_band": "2026-11-17"
+      },
+      {
+        "field_id": 1184,
+        "last_accepted": "2026-11-29",
+        "gap_nights": 15,
+        "last_accepted_in_band": "2026-11-17"
+      }
+    ],
+    "g": [
+      {
+        "field_id": 1182,
+        "last_accepted": "2026-11-21",
+        "gap_nights": 23,
+        "last_accepted_in_band": "2026-11-11"
+      },
+      {
+        "field_id": 975,
+        "last_accepted": "2026-11-29",
+        "gap_nights": 15,
+        "last_accepted_in_band": "2026-11-29"
+      },
+      {
+        "field_id": 976,
+        "last_accepted": "2026-11-29",
+        "gap_nights": 15,
+        "last_accepted_in_band": "2026-11-29"
+      },
+      {
+        "field_id": 1077,
+        "last_accepted": "2026-11-29",
+        "gap_nights": 15,
+        "last_accepted_in_band": "2026-11-29"
+      },
+      {
+        "field_id": 1078,
+        "last_accepted": "2026-11-29",
+        "gap_nights": 15,
+        "last_accepted_in_band": "2026-11-29"
+      },
+      {
+        "field_id": 1183,
+        "last_accepted": "2026-11-29",
+        "gap_nights": 15,
+        "last_accepted_in_band": "2026-11-29"
+      },
+      {
+        "field_id": 1184,
+        "last_accepted": "2026-11-29",
+        "gap_nights": 15,
+        "last_accepted_in_band": "2026-11-29"
+      },
+      {
+        "field_id": 1293,
+        "last_accepted": "2026-11-29",
+        "gap_nights": 15,
+        "last_accepted_in_band": "2026-11-29"
+      }
+    ],
+    "r": [
+      {
+        "field_id": 1182,
+        "last_accepted": "2026-11-21",
+        "gap_nights": 23,
+        "last_accepted_in_band": "2026-11-21"
+      },
+      {
+        "field_id": 975,
+        "last_accepted": "2026-11-29",
+        "gap_nights": 15,
+        "last_accepted_in_band": "2026-11-21"
+      },
+      {
+        "field_id": 976,
+        "last_accepted": "2026-11-29",
+        "gap_nights": 15,
+        "last_accepted_in_band": "2026-11-21"
+      },
+      {
+        "field_id": 1077,
+        "last_accepted": "2026-11-29",
+        "gap_nights": 15,
+        "last_accepted_in_band": "2026-11-21"
+      },
+      {
+        "field_id": 1078,
+        "last_accepted": "2026-11-29",
+        "gap_nights": 15,
+        "last_accepted_in_band": "2026-11-21"
+      },
+      {
+        "field_id": 1183,
+        "last_accepted": "2026-11-29",
+        "gap_nights": 15,
+        "last_accepted_in_band": "2026-11-21"
+      },
+      {
+        "field_id": 1184,
+        "last_accepted": "2026-11-29",
+        "gap_nights": 15,
+        "last_accepted_in_band": "2026-11-21"
+      },
+      {
+        "field_id": 1293,
+        "last_accepted": "2026-11-29",
+        "gap_nights": 15,
+        "last_accepted_in_band": "2026-11-21"
+      }
+    ]
+  }
+}

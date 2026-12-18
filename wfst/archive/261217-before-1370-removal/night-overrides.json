@@ -1,0 +1,7 @@
+{
+  "excluded_dh_groups": [
+    49,
+    50,
+    51
+  ]
+}

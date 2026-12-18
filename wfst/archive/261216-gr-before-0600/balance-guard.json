@@ -1,0 +1,80 @@
+{
+  "monthly_constraint_mode": "soft",
+  "operator_fixed_bands": true,
+  "candidates": [
+    {
+      "bands": [
+        "g",
+        "r"
+      ],
+      "gap_visits": {
+        "8_14": 41,
+        "15_21": 18,
+        "over_21": 58
+      },
+      "monthly_range": {
+        "mode": "soft",
+        "enforced": false,
+        "excess_over_reference": 264,
+        "metric": "max_minus_min_accepted_field_nights",
+        "retained_range": 1209,
+        "previous_30_night_range": 1230,
+        "maximum_allowed_range": 1209,
+        "projected_range": 1473,
+        "passed": false,
+        "assumption": "All scheduled ordinary WF exposures pass quality checks. The reference cap is enforced only in hard mode."
+      },
+      "feasible": true,
+      "valid_schedule": true,
+      "nightly_balance": {
+        "enabled": true,
+        "unit": "distinct ordinary WF field/filter/night visits",
+        "selected_bands": [
+          "g",
+          "r"
+        ],
+        "visits_by_band": {
+          "g": 259,
+          "r": 264
+        },
+        "range": 5,
+        "monthly_necessary_range_lower_bound": 0,
+        "hypothetical_hard_monthly_lower_bound": 0,
+        "excess_over_monthly_lower_bound": 5,
+        "note": "The lower bound omits visibility, route and cadence restrictions; attainment is not guaranteed."
+      },
+      "deadline_visits_served": 1,
+      "recent_overdue_visits_served": 435,
+      "critical_visits_served": 436,
+      "due_visits_served": 2,
+      "same_night_pair_fields": 0,
+      "planned_wf_exposures": {
+        "u": 0,
+        "g": 259,
+        "r": 264
+      },
+      "projected_field_nights": {
+        "u": 807,
+        "g": 2243,
+        "r": 2280
+      }
+    }
+  ],
+  "chosen_index": 0,
+  "chosen_bands": [
+    "g",
+    "r"
+  ],
+  "passed": true,
+  "ranking": [
+    "visibility_timing_and_cooldown",
+    "deadline_plus_recent_overdue_served",
+    "due_served",
+    "gap_visits_longest_tier_first",
+    "smaller_nightly_selected_band_range",
+    "same_night_pair_fields",
+    "more_wf_exposures",
+    "smaller_monthly_gap"
+  ],
+  "note": "Schedules are compared at the configured band count. No cadence guarantee is implied."
+}

@@ -1,15 +1,25 @@
 # Generate a survey project
 
+For a guided WFST-based example and a configuration worksheet, start with the [telescope configuration tutorial](telescope-configuration.md). It explains generic versus native scheduling capabilities before adapting the inputs to another telescope.
+
 Describe your survey in a JSON file and supply target coordinates, a grid catalog, or exposure records. The generator writes the project profile, target list, grid catalogs, group assignments, and exposure log in a format that `WideFieldSurvryStrategy` can read. Install the engine once in the Python environment used by the generator. From the engine checkout, run `python -m pip install '.[full]'`. For source development, you can instead put your chosen engine checkout on Python's `PYTHONPATH`. The data tools use the importable package first. An adjacent checkout named `WideFieldSurvryStrategy` is a fallback when the package is unavailable.
 
 ## Run the example
 
-From the root of this data checkout, check the example inputs and create the synthetic project in `demo_survey/`. The output directory must be new or empty. For your own project, pass your requirements file to `--spec` and choose an output directory such as an empty `your_telescope/`.
+From the root of this data checkout, check the example inputs and create the synthetic project in `demo_survey/`. The output directory must be new or empty. For your own project, pass your requirements file to `--spec` and choose an output directory such as a new `your_telescope/` directory. The repository does not maintain an empty telescope placeholder.
 
 ```sh
 python3 gen/create_project.py --spec gen/example/requirements.json --dry-run
 python3 gen/create_project.py --spec gen/example/requirements.json --output demo_survey
 ```
+
+Open `demo_survey/survey-editor.html` directly in a browser. The generator prints its path under `editor` and builds it from the new telescope's programs, fields, groups, filters and time zone. The date picker starts on the telescope's local date. You can switch nights and save a separate draft for each. After editing a catalog or adding a saved night plan, refresh the same entry from the Data checkout:
+
+```sh
+python3 tools/temp_editor --profile demo_survey/project.json --no-open
+```
+
+For temporary targets, define a program with `kind: "temp"`. In its targets CSV, give members of a bound group the same nonnegative integer in `legacy_group` and leave independent targets blank. Rows supply the member order. To use your own column name, map it in the requirements, for example `"target_columns": {"legacy_group": "bundle_id"}`. The editor shows these bindings in the nightly draft.
 
 From the same data repository root, validate the generated profile and run reports, maps, and schedules with the installed engine. Plotting and scheduling use the engine's full dependencies.
 
@@ -57,9 +67,9 @@ By default, the nightly PNG plots commanded pointing centers by filter. Set `"da
 
 Each output project contains `project.json`, `targets.csv`, `logs/exposures.csv`, and an `obs/` directory. A subsequent `plan` run fills `obs/YYMMDD/YYMMDD_daily_update.csv` and `obs/YYMMDD/YYMMDD_daily_update.png` with the exposure list and pointing map for the local observing night. Grid catalogs are written under `catalogs/`, and group assignments under `groups/` when configured. The original requirements are saved in `raw/requirements.json`, with input CSVs and mapping files under `raw/inputs/`. Pass `raw/replay.json` to `--spec` to rebuild the project in a new directory.
 
-In a Git clone of this data repository, each generated project retains the log directories. Restore `logs/exposures.csv` from your data archive before running the survey. To rebuild instead, restore the original exposure inputs at the paths listed in `raw/replay.json` (relative to `raw/`) and run the generator with that replay file. The project checksum list covers the restored files as well.
+Each generated project includes Git ignore rules for the offline editor, trial outputs, and local observing logs. Directory markers preserve the log directories in a clone. Restore `logs/exposures.csv` from your data archive before running the survey. To rebuild instead, restore the original exposure inputs at the paths listed in `raw/replay.json` (relative to `raw/`) and run the generator with that replay file. The project checksum list covers the restored files as well.
 
-The project’s `SHA256SUMS` records the checksums of the generated files. To verify them, run `sha256sum -c SHA256SUMS` from the output project's root directory. On macOS, use `shasum -a 256 -c SHA256SUMS`.
+The project’s `SHA256SUMS` covers the snapshot inputs, generated science tables and configuration. The refreshable editor is excluded. To verify them, run `sha256sum -c SHA256SUMS` from the output project's root directory. On macOS, use `shasum -a 256 -c SHA256SUMS`.
 
 The generator preserves extra columns in standard-format exposure logs, including provenance fields such as `source_path`. To archive an external observing log, list it explicitly in the requirements file. When changing grids, check how historical exposures correspond to the new fields. The same field ID can represent different coordinates in different grids.
 

@@ -66,10 +66,10 @@
         "r"
       ],
       "cadence_nights": [
-        3,
-        4
+        4,
+        7
       ],
-      "freshness_nights": 4,
+      "freshness_nights": 7,
       "exposures_per_band": 1,
       "visit_rule": "any",
       "exposure_seconds": 30,
@@ -168,5 +168,16 @@
       "group_version": "dw4-dh4-v1"
     },
     "rotation_seed": "logs/native/rotation_seed.json"
-  }
+  },
+  "wf_dither": {
+    "ra_fraction": 0.5,
+    "dec_fraction": 0.03
+  },
+  "wf_dither_history": [
+    {
+      "ra_fraction": 0.34,
+      "dec_fraction": 0.0,
+      "dec_height_deg": 2.6
+    }
+  ]
 }

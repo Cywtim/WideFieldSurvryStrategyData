@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "facility": "Lenghu",
+  "instrument_id": "WFST",
+  "timezone": "Asia/Shanghai",
+  "night_boundary_hour": 12,
+  "site": {
+    "latitude_deg": 38.60638,
+    "longitude_deg": 93.8972,
+    "elevation_m": 4163
+  },
+  "instrument": {
+    "readout_seconds": 8,
+    "filter_change_seconds": 40,
+    "slew_seconds": 15,
+    "min_altitude_deg": 28,
+    "max_sun_altitude_deg": -16,
+    "min_moon_separation_deg": 25
+  },
+  "project": "WFST-Configuration-Tutorial",
+  "revision": "tutorial-v1",
+  "night_sun_altitude_deg": -19,
+  "complete_nights": [],
+  "daily_plot_reference": "builtin:wfst",
+  "programs": {
+    "WF": {
+      "kind": "wide",
+      "bands": [
+        "u",
+        "g",
+        "r"
+      ],
+      "cadence_nights": [
+        4,
+        7
+      ],
+      "freshness_nights": 7,
+      "exposures_per_band": 1,
+      "visit_rule": "any",
+      "exposure_seconds": 30,
+      "priority": 10,
+      "grid": "wide"
+    },
+    "DH": {
+      "kind": "deep",
+      "bands": [
+        "u",
+        "g",
+        "r"
+      ],
+      "cadence_nights": [
+        1,
+        2
+      ],
+      "freshness_nights": null,
+      "exposures_per_band": 1,
+      "visit_rule": "sequence",
+      "exposure_seconds": 90,
+      "priority": 20,
+      "grid": "deep"
+    },
+    "EX.NEP": {
+      "kind": "recurring",
+      "bands": [
+        "u",
+        "g",
+        "r",
+        "i",
+        "z"
+      ],
+      "cadence_nights": null,
+      "freshness_nights": null,
+      "exposures_per_band": 1,
+      "visit_rule": "any",
+      "exposure_seconds": 60,
+      "priority": 15
+    },
+    "EX.M31": {
+      "kind": "recurring",
+      "bands": [
+        "u",
+        "g",
+        "r",
+        "i"
+      ],
+      "cadence_nights": null,
+      "freshness_nights": null,
+      "exposures_per_band": 1,
+      "visit_rule": "any",
+      "exposure_seconds": 30,
+      "priority": 15
+    },
+    "temp": {
+      "kind": "temp",
+      "bands": [
+        "u",
+        "g"
+      ],
+      "cadence_nights": null,
+      "freshness_nights": null,
+      "exposures_per_band": 1,
+      "visit_rule": "sequence",
+      "exposure_seconds": 30,
+      "priority": 30
+    }
+  },
+  "grids": {
+    "wide": {
+      "version": "wf-grid-v1",
+      "catalog": "../../wfst/catalogs/wf-grid-v1/catalog.csv",
+      "groups": "../../wfst/groups/wf-dw4-48.csv",
+      "group_version": "dw4-wf48-v1"
+    },
+    "deep": {
+      "version": "dh-corrected-v1",
+      "catalog": "../../wfst/catalogs/dh-corrected-v1/catalog.csv",
+      "groups": "../../wfst/groups/dh-dw4-4.csv",
+      "group_version": "dw4-dh4-v1"
+    }
+  },
+  "all_grid_targets": [
+    "WF",
+    "DH"
+  ],
+  "targets": "targets.csv"
+}

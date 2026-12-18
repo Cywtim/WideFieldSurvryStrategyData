@@ -16,6 +16,10 @@ from engine_support import config, history
 from grid_inputs import build_grids
 from log_inputs import write_logs
 
+DATA_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(DATA_ROOT / "tools" / "temp_editor"))
+from editor_page import EDITOR_FILENAME, render as render_editor
+
 BUILTIN_WFST_REFERENCE = "builtin:wfst"
 PROFILE = ("project", "revision", "facility", "instrument_id", "timezone", "programs")
 INPUT_OPTIONS = {"schema_version", "site", "instrument", "night_boundary_hour", "complete_nights",
@@ -25,7 +29,7 @@ INPUT_OPTIONS = {"schema_version", "site", "instrument", "night_boundary_hour", 
 POLICY = {"kind", "bands", "exposure_seconds", "exposures_per_band", "cadence_nights",
           "freshness_nights", "visit_rule", "priority", "grid"}
 TARGET = ("program", "target_id", "field_id", "grid", "ra_deg", "dec_deg", "log_name", "active",
-          "window_start", "window_end", "dither_east_arcsec", "dither_north_arcsec")
+          "window_start", "window_end", "dither_east_arcsec", "dither_north_arcsec", "legacy_group")
 PLANNING = {
     "site": {"latitude_deg": (-90, 90), "longitude_deg": (-360, 360), "elevation_m": (-1000, 10000)},
     "instrument": {"readout_seconds": (0, 86400), "filter_change_seconds": (0, 86400),
@@ -182,7 +186,12 @@ def write_targets(spec, fields, dest, resolve):
             for row in reader:
                 if None in row or None in row.values():
                     raise ValueError(f"{path}:{reader.line_num}: unexpected number of columns")
-                writer.writerow({key: row[value] for key, value in cols.items()})
+                target = {key: row[value] for key, value in cols.items()}
+                group = target.get("legacy_group", "").strip()
+                if group and (not group.isascii() or not group.isdecimal() or int(group) > 2**53 - 1):
+                    raise ValueError(f"{path}:{reader.line_num}: expected a nonnegative integer legacy_group")
+                target["legacy_group"] = group
+                writer.writerow(target)
 
 
 def write_manifest(root):
@@ -197,7 +206,7 @@ def write_manifest(root):
             manifest.write(f"{digest.hexdigest()}  {path.relative_to(root).as_posix()}\n")
 
 
-def generate(source, stage):
+def generate(source, stage, *, published_profile=None):
     source = Path(source).resolve(strict=True)
     raw = stage / "raw"
     raw.mkdir()
@@ -233,7 +242,10 @@ def generate(source, stage):
     checked, targets = config.load(stage / "project.json")
     history.validate_exposures(checked, targets, stage / profile["exposures"])
     store = stage / profile["request_store"]
+    shutil.copyfile(DATA_ROOT / ".gitignore", stage / ".gitignore")
+    # The editor is regenerated as local catalogs and night plans change.
     write_manifest(stage)
+    render_editor(stage / "project.json", published_profile=published_profile)
     if store.exists() or any(p.is_file() for p in store.parents):
         raise ValueError("request_store collides with a generated project input")
     return {"project": profile["project"], "revision": profile["revision"],
@@ -257,7 +269,7 @@ def build(spec, output=None, *, dry_run=False):
     with TemporaryDirectory(dir=parent) as scratch:
         stage = Path(scratch) / "project"
         stage.mkdir()
-        result = generate(spec, stage)
+        result = generate(spec, stage, published_profile=None if dry_run else output / "project.json")
         if not dry_run:
             # POSIX rename publishes the entire validated tree, even over an empty dir,
             # and fails if a concurrent builder has already filled the destination.
@@ -265,6 +277,7 @@ def build(spec, output=None, *, dry_run=False):
     result.update(status="checked" if dry_run else "created")
     if not dry_run:
         result["profile"] = str(output / "project.json")
+        result["editor"] = str(output / EDITOR_FILENAME)
     return result
 
 

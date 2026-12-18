@@ -1,11 +1,37 @@
 {
-  "wf_bands": ["r", "g"],
-  "wf_balance": {"window_nights": 30, "bands": ["u", "g", "r"], "bands_per_night": 2},
-  "dh_bands": ["r", "u", "g"],
+  "wf_bands": [
+    "r",
+    "g"
+  ],
+  "wf_balance": {
+    "window_nights": 30,
+    "bands": [
+      "u",
+      "g",
+      "r"
+    ],
+    "bands_per_night": 2,
+    "same_night_pair_bands": [
+      "u",
+      "g"
+    ],
+    "monthly_constraint_mode": "soft"
+  },
+  "dh_bands": [
+    "r",
+    "u",
+    "g"
+  ],
   "recurring_catalog": "catalogs/extra-notebook-v1/catalog.csv",
   "optional_temp_catalog": "catalogs/extra-notebook-v1/temp_candidates.csv",
-  "recurring_programs": ["EX.NEP", "EX.M31"],
-  "excluded_dh_groups": [48, 49],
+  "recurring_programs": [
+    "EX.NEP",
+    "EX.M31"
+  ],
+  "excluded_dh_groups": [
+    48,
+    49
+  ],
   "options": {
     "extra_first_segment": true,
     "period_hours": 2.0,

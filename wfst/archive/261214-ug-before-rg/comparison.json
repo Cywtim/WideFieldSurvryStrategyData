@@ -1,0 +1,622 @@
+{
+  "timezone": "Asia/Shanghai",
+  "allocation_start_local": "2026-12-14T20:04:28.000+08:00",
+  "allocation_end_local": "2026-12-15T07:13:56.000+08:00",
+  "baseline": {
+    "exposures": 520,
+    "bands": {
+      "u": 162,
+      "g": 306,
+      "r": 52
+    },
+    "exposures_by_kind_and_band": {
+      "EX": {
+        "u": 5,
+        "g": 5
+      },
+      "DH": {
+        "g": 52,
+        "r": 52,
+        "u": 52
+      },
+      "WF": {
+        "g": 248,
+        "u": 104
+      },
+      "temp": {
+        "u": 1,
+        "g": 1
+      }
+    },
+    "periods": [
+      {
+        "id": "0",
+        "period_number": 0,
+        "kind": "EX",
+        "exposures": 10,
+        "bands": {
+          "u": 5,
+          "g": 5
+        }
+      },
+      {
+        "id": "1",
+        "period_number": 1,
+        "kind": "DH",
+        "exposures": 75,
+        "bands": {
+          "g": 25,
+          "r": 25,
+          "u": 25
+        }
+      },
+      {
+        "id": "2",
+        "period_number": 2,
+        "kind": "DH",
+        "exposures": 81,
+        "bands": {
+          "u": 27,
+          "r": 27,
+          "g": 27
+        }
+      },
+      {
+        "id": "3",
+        "period_number": 3,
+        "kind": "WF",
+        "exposures": 121,
+        "bands": {
+          "g": 109,
+          "u": 12
+        }
+      },
+      {
+        "id": "4",
+        "period_number": 4,
+        "kind": "WF",
+        "exposures": 157,
+        "bands": {
+          "u": 57,
+          "g": 100
+        }
+      },
+      {
+        "id": "5",
+        "period_number": 5,
+        "kind": "WF",
+        "exposures": 76,
+        "bands": {
+          "g": 40,
+          "u": 36
+        }
+      }
+    ],
+    "temp": [
+      {
+        "target_id": "WF1088sci",
+        "object_name": "WF1088sci-1",
+        "band": "u",
+        "seconds": 30.0,
+        "period": "4",
+        "period_number": 4,
+        "host_kind": "WF",
+        "row_in_period": 0,
+        "origin": "project_optional",
+        "open_local": "2026-12-15T03:39:39.000+08:00",
+        "close_local": "2026-12-15T03:40:09.000+08:00",
+        "open_altitude_deg": 67.752,
+        "close_altitude_deg": 67.848
+      },
+      {
+        "target_id": "WF1088sci",
+        "object_name": "WF1088sci-1",
+        "band": "g",
+        "seconds": 30.0,
+        "period": "4",
+        "period_number": 4,
+        "host_kind": "WF",
+        "row_in_period": 57,
+        "origin": "project_optional",
+        "open_local": "2026-12-15T04:34:41.000+08:00",
+        "close_local": "2026-12-15T04:35:11.000+08:00",
+        "open_altitude_deg": 78.398,
+        "close_altitude_deg": 78.495
+      }
+    ],
+    "filter_changes": 8,
+    "minimum_changed_filter_gap_seconds": 337.0,
+    "short_filter_changes": 0,
+    "overlapping_exposures": 0,
+    "summed_pointing_separation_deg": 3600.897,
+    "first_open_local": "2026-12-14T20:04:50.000+08:00",
+    "last_close_local": "2026-12-15T07:10:42.000+08:00",
+    "seconds_before_allocation_end": 194.0,
+    "outside_allocation": 0
+  },
+  "trial": {
+    "exposures": 533,
+    "bands": {
+      "u": 171,
+      "g": 310,
+      "r": 52
+    },
+    "exposures_by_kind_and_band": {
+      "EX": {
+        "u": 5,
+        "g": 5
+      },
+      "temp": {
+        "g": 5,
+        "u": 10
+      },
+      "DH": {
+        "g": 52,
+        "r": 52,
+        "u": 52
+      },
+      "WF": {
+        "g": 248,
+        "u": 104
+      }
+    },
+    "periods": [
+      {
+        "id": "0",
+        "period_number": 0,
+        "kind": "EX",
+        "exposures": 10,
+        "bands": {
+          "u": 5,
+          "g": 5
+        }
+      },
+      {
+        "id": "temp/project/1",
+        "period_number": 1,
+        "kind": "temp",
+        "exposures": 1,
+        "bands": {
+          "g": 1
+        }
+      },
+      {
+        "id": "1",
+        "period_number": 2,
+        "kind": "DH",
+        "exposures": 75,
+        "bands": {
+          "g": 25,
+          "r": 25,
+          "u": 25
+        }
+      },
+      {
+        "id": "temp/project/2",
+        "period_number": 3,
+        "kind": "temp",
+        "exposures": 7,
+        "bands": {
+          "u": 7
+        }
+      },
+      {
+        "id": "2",
+        "period_number": 4,
+        "kind": "DH",
+        "exposures": 81,
+        "bands": {
+          "u": 27,
+          "r": 27,
+          "g": 27
+        }
+      },
+      {
+        "id": "3",
+        "period_number": 5,
+        "kind": "WF",
+        "exposures": 121,
+        "bands": {
+          "g": 109,
+          "u": 12
+        }
+      },
+      {
+        "id": "4",
+        "period_number": 6,
+        "kind": "WF",
+        "exposures": 157,
+        "bands": {
+          "u": 57,
+          "g": 100
+        }
+      },
+      {
+        "id": "temp/project/5",
+        "period_number": 7,
+        "kind": "temp",
+        "exposures": 3,
+        "bands": {
+          "g": 3
+        }
+      },
+      {
+        "id": "5",
+        "period_number": 8,
+        "kind": "WF",
+        "exposures": 76,
+        "bands": {
+          "g": 40,
+          "u": 36
+        }
+      },
+      {
+        "id": "temp/project/6",
+        "period_number": 9,
+        "kind": "temp",
+        "exposures": 2,
+        "bands": {
+          "u": 2
+        }
+      }
+    ],
+    "temp": [
+      {
+        "target_id": "WF1370sci",
+        "object_name": "WF1370sci-1",
+        "band": "g",
+        "seconds": 30.0,
+        "period": "temp/project/1",
+        "period_number": 1,
+        "host_kind": "temp",
+        "row_in_period": 0,
+        "origin": "project_optional",
+        "open_local": "2026-12-14T20:29:13.000+08:00",
+        "close_local": "2026-12-14T20:29:43.000+08:00",
+        "open_altitude_deg": 75.829,
+        "close_altitude_deg": 75.733
+      },
+      {
+        "target_id": "WF1370sci",
+        "object_name": "WF1370sci-1",
+        "band": "u",
+        "seconds": 30.0,
+        "period": "temp/project/2",
+        "period_number": 3,
+        "host_kind": "temp",
+        "row_in_period": 0,
+        "origin": "project_optional",
+        "open_local": "2026-12-14T22:55:15.000+08:00",
+        "close_local": "2026-12-14T22:55:45.000+08:00",
+        "open_altitude_deg": 47.416,
+        "close_altitude_deg": 47.32
+      },
+      {
+        "target_id": "WF2250sci",
+        "object_name": "WF2250sci-1",
+        "band": "u",
+        "seconds": 30.0,
+        "period": "temp/project/2",
+        "period_number": 3,
+        "host_kind": "temp",
+        "row_in_period": 1,
+        "origin": "project_optional",
+        "open_local": "2026-12-14T22:56:45.000+08:00",
+        "close_local": "2026-12-14T22:57:15.000+08:00",
+        "open_altitude_deg": 58.28,
+        "close_altitude_deg": 58.212
+      },
+      {
+        "target_id": "WF2251sci",
+        "object_name": "WF2251sci-1",
+        "band": "u",
+        "seconds": 30.0,
+        "period": "temp/project/2",
+        "period_number": 3,
+        "host_kind": "temp",
+        "row_in_period": 2,
+        "origin": "project_optional",
+        "open_local": "2026-12-14T22:58:15.000+08:00",
+        "close_local": "2026-12-14T22:58:45.000+08:00",
+        "open_altitude_deg": 59.504,
+        "close_altitude_deg": 59.441
+      },
+      {
+        "target_id": "WF2252sci",
+        "object_name": "WF2252sci-1",
+        "band": "u",
+        "seconds": 30.0,
+        "period": "temp/project/2",
+        "period_number": 3,
+        "host_kind": "temp",
+        "row_in_period": 3,
+        "origin": "project_optional",
+        "open_local": "2026-12-14T22:59:45.000+08:00",
+        "close_local": "2026-12-14T23:00:15.000+08:00",
+        "open_altitude_deg": 60.632,
+        "close_altitude_deg": 60.575
+      },
+      {
+        "target_id": "WF2384sci",
+        "object_name": "WF2384sci-1",
+        "band": "u",
+        "seconds": 30.0,
+        "period": "temp/project/2",
+        "period_number": 3,
+        "host_kind": "temp",
+        "row_in_period": 4,
+        "origin": "project_optional",
+        "open_local": "2026-12-14T23:01:15.000+08:00",
+        "close_local": "2026-12-14T23:01:45.000+08:00",
+        "open_altitude_deg": 57.993,
+        "close_altitude_deg": 57.937
+      },
+      {
+        "target_id": "WF2383sci",
+        "object_name": "WF2383sci-1",
+        "band": "u",
+        "seconds": 30.0,
+        "period": "temp/project/2",
+        "period_number": 3,
+        "host_kind": "temp",
+        "row_in_period": 5,
+        "origin": "project_optional",
+        "open_local": "2026-12-14T23:02:45.000+08:00",
+        "close_local": "2026-12-14T23:03:15.000+08:00",
+        "open_altitude_deg": 56.544,
+        "close_altitude_deg": 56.481
+      },
+      {
+        "target_id": "WF2382sci",
+        "object_name": "WF2382sci-1",
+        "band": "u",
+        "seconds": 30.0,
+        "period": "temp/project/2",
+        "period_number": 3,
+        "host_kind": "temp",
+        "row_in_period": 6,
+        "origin": "project_optional",
+        "open_local": "2026-12-14T23:04:15.000+08:00",
+        "close_local": "2026-12-14T23:04:45.000+08:00",
+        "open_altitude_deg": 54.943,
+        "close_altitude_deg": 54.875
+      },
+      {
+        "target_id": "WF1088sci",
+        "object_name": "WF1088sci-1",
+        "band": "u",
+        "seconds": 30.0,
+        "period": "4",
+        "period_number": 6,
+        "host_kind": "WF",
+        "row_in_period": 0,
+        "origin": "project_optional",
+        "open_local": "2026-12-15T03:39:39.000+08:00",
+        "close_local": "2026-12-15T03:40:09.000+08:00",
+        "open_altitude_deg": 67.752,
+        "close_altitude_deg": 67.848
+      },
+      {
+        "target_id": "WF1088sci",
+        "object_name": "WF1088sci-1",
+        "band": "g",
+        "seconds": 30.0,
+        "period": "4",
+        "period_number": 6,
+        "host_kind": "WF",
+        "row_in_period": 57,
+        "origin": "project_optional",
+        "open_local": "2026-12-15T04:34:41.000+08:00",
+        "close_local": "2026-12-15T04:35:11.000+08:00",
+        "open_altitude_deg": 78.398,
+        "close_altitude_deg": 78.495
+      },
+      {
+        "target_id": "LRD",
+        "object_name": "LRD",
+        "band": "g",
+        "seconds": 30.0,
+        "period": "temp/project/5",
+        "period_number": 7,
+        "host_kind": "temp",
+        "row_in_period": 0,
+        "origin": "project_optional",
+        "open_local": "2026-12-15T05:56:50.000+08:00",
+        "close_local": "2026-12-15T05:57:20.000+08:00",
+        "open_altitude_deg": 63.74,
+        "close_altitude_deg": 63.777
+      },
+      {
+        "target_id": "WF2180sci",
+        "object_name": "WF2180sci-1",
+        "band": "g",
+        "seconds": 30.0,
+        "period": "temp/project/5",
+        "period_number": 7,
+        "host_kind": "temp",
+        "row_in_period": 1,
+        "origin": "project_optional",
+        "open_local": "2026-12-15T05:58:20.000+08:00",
+        "close_local": "2026-12-15T05:58:50.000+08:00",
+        "open_altitude_deg": 48.138,
+        "close_altitude_deg": 48.229
+      },
+      {
+        "target_id": "WF559sci",
+        "object_name": "WF559sci-1",
+        "band": "g",
+        "seconds": 30.0,
+        "period": "temp/project/5",
+        "period_number": 7,
+        "host_kind": "temp",
+        "row_in_period": 2,
+        "origin": "project_optional",
+        "open_local": "2026-12-15T05:59:50.000+08:00",
+        "close_local": "2026-12-15T06:00:20.000+08:00",
+        "open_altitude_deg": 29.268,
+        "close_altitude_deg": 29.333
+      },
+      {
+        "target_id": "LRD",
+        "object_name": "LRD",
+        "band": "u",
+        "seconds": 30.0,
+        "period": "temp/project/6",
+        "period_number": 9,
+        "host_kind": "temp",
+        "row_in_period": 0,
+        "origin": "project_optional",
+        "open_local": "2026-12-15T07:11:05.000+08:00",
+        "close_local": "2026-12-15T07:11:35.000+08:00",
+        "open_altitude_deg": 64.156,
+        "close_altitude_deg": 64.124
+      },
+      {
+        "target_id": "WF1014sci",
+        "object_name": "WF1014sci-1",
+        "band": "u",
+        "seconds": 30.0,
+        "period": "temp/project/6",
+        "period_number": 9,
+        "host_kind": "temp",
+        "row_in_period": 1,
+        "origin": "project_optional",
+        "open_local": "2026-12-15T07:12:35.000+08:00",
+        "close_local": "2026-12-15T07:13:05.000+08:00",
+        "open_altitude_deg": 33.241,
+        "close_altitude_deg": 33.326
+      }
+    ],
+    "filter_changes": 8,
+    "minimum_changed_filter_gap_seconds": 337.0,
+    "short_filter_changes": 0,
+    "overlapping_exposures": 0,
+    "summed_pointing_separation_deg": 3932.513,
+    "first_open_local": "2026-12-14T20:04:50.000+08:00",
+    "last_close_local": "2026-12-15T07:13:05.000+08:00",
+    "seconds_before_allocation_end": 51.0,
+    "outside_allocation": 0
+  },
+  "trial_minus_baseline": {
+    "exposures": 13.0,
+    "filter_changes": 0.0,
+    "summed_pointing_separation_deg": 331.616,
+    "overlapping_exposures": 0.0,
+    "last_close_seconds": 143.0
+  },
+  "matched_temp_changes": [
+    {
+      "object_name": "WF1088sci-1",
+      "band": "u",
+      "occurrence": 1,
+      "start_shift_seconds": 0.0,
+      "open_altitude_change_deg": 0.0
+    },
+    {
+      "object_name": "WF1088sci-1",
+      "band": "g",
+      "occurrence": 1,
+      "start_shift_seconds": 0.0,
+      "open_altitude_change_deg": 0.0
+    }
+  ],
+  "retained_science": {
+    "expected": 520,
+    "actual": 520,
+    "same_order_and_count": true,
+    "missing_source_rows": [],
+    "extra_source_rows": [],
+    "changed_command_source_rows": [],
+    "per_period": [
+      {
+        "source_period": "0",
+        "kind": "EX",
+        "retained": 10,
+        "shifted": 0,
+        "first_shift_seconds": 0.0,
+        "last_shift_seconds": 0.0,
+        "min_shift_seconds": 0.0,
+        "median_shift_seconds": 0.0,
+        "max_shift_seconds": 0.0,
+        "max_absolute_shift_seconds": 0.0
+      },
+      {
+        "source_period": "1",
+        "kind": "DH",
+        "retained": 75,
+        "shifted": 0,
+        "first_shift_seconds": 0.0,
+        "last_shift_seconds": 0.0,
+        "min_shift_seconds": 0.0,
+        "median_shift_seconds": 0.0,
+        "max_shift_seconds": 0.0,
+        "max_absolute_shift_seconds": 0.0
+      },
+      {
+        "source_period": "2",
+        "kind": "DH",
+        "retained": 81,
+        "shifted": 0,
+        "first_shift_seconds": 0.0,
+        "last_shift_seconds": 0.0,
+        "min_shift_seconds": 0.0,
+        "median_shift_seconds": 0.0,
+        "max_shift_seconds": 0.0,
+        "max_absolute_shift_seconds": 0.0
+      },
+      {
+        "source_period": "3",
+        "kind": "WF",
+        "retained": 121,
+        "shifted": 0,
+        "first_shift_seconds": 0.0,
+        "last_shift_seconds": 0.0,
+        "min_shift_seconds": 0.0,
+        "median_shift_seconds": 0.0,
+        "max_shift_seconds": 0.0,
+        "max_absolute_shift_seconds": 0.0
+      },
+      {
+        "source_period": "4",
+        "kind": "WF",
+        "retained": 157,
+        "shifted": 0,
+        "first_shift_seconds": 0.0,
+        "last_shift_seconds": 0.0,
+        "min_shift_seconds": 0.0,
+        "median_shift_seconds": 0.0,
+        "max_shift_seconds": 0.0,
+        "max_absolute_shift_seconds": 0.0
+      },
+      {
+        "source_period": "5",
+        "kind": "WF",
+        "retained": 76,
+        "shifted": 0,
+        "first_shift_seconds": 0.0,
+        "last_shift_seconds": 0.0,
+        "min_shift_seconds": 0.0,
+        "median_shift_seconds": 0.0,
+        "max_shift_seconds": 0.0,
+        "max_absolute_shift_seconds": 0.0
+      }
+    ]
+  },
+  "status": "complete",
+  "project": "WFST",
+  "revision": "dw4-replay-20261202-v1",
+  "night": "2026-12-14",
+  "source": {
+    "generated_by": "native_wfst",
+    "history_before": "2026-12-14",
+    "full_night_sha256": "4b5660fcf012fe98dce9aa8546116c9050ad798ca35eb7e75541856261dedb7d",
+    "index_sha256": "4923e38af10db05843741529f8ca8568cf1289225d564c00cf05adee438e10b6"
+  },
+  "start_utc": "2026-12-14T12:04:28+00:00",
+  "end_utc": "2026-12-14T23:13:56+00:00",
+  "placements": [],
+  "unplaced": [],
+  "diagnostics": [],
+  "visibility_violations": [],
+  "optional_reservation_limit": "First reservation retained to cover 19 central pointings before dawn."
+}

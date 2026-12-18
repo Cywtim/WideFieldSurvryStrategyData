@@ -1,0 +1,134 @@
+{
+  "arg": {
+    "wf_bands": [
+      "r",
+      "g"
+    ],
+    "total": 611,
+    "central": 19,
+    "r_recovery": 10,
+    "temp": 18,
+    "critical_visits_served": 35,
+    "due_visits_served": 383,
+    "planned_wf_exposures": {
+      "u": 0,
+      "g": 217,
+      "r": 255
+    },
+    "projected_field_nights": {
+      "u": 939,
+      "g": 2205,
+      "r": 2424
+    }
+  },
+  "agr": {
+    "wf_bands": [
+      "g",
+      "r"
+    ],
+    "total": 605,
+    "central": 19,
+    "r_recovery": 10,
+    "temp": 19,
+    "critical_visits_served": 28,
+    "due_visits_served": 407,
+    "planned_wf_exposures": {
+      "u": 0,
+      "g": 222,
+      "r": 243
+    },
+    "projected_field_nights": {
+      "u": 939,
+      "g": 2210,
+      "r": 2412
+    }
+  },
+  "aug": {
+    "wf_bands": [
+      "u",
+      "g"
+    ],
+    "total": 595,
+    "central": 19,
+    "r_recovery": 0,
+    "temp": 18,
+    "critical_visits_served": 72,
+    "due_visits_served": 276,
+    "planned_wf_exposures": {
+      "u": 202,
+      "g": 254,
+      "r": 0
+    },
+    "projected_field_nights": {
+      "u": 1141,
+      "g": 2242,
+      "r": 2169
+    }
+  },
+  "aur": {
+    "wf_bands": [
+      "u",
+      "r"
+    ],
+    "total": 604,
+    "central": 19,
+    "r_recovery": 1,
+    "temp": 18,
+    "critical_visits_served": 31,
+    "due_visits_served": 345,
+    "planned_wf_exposures": {
+      "u": 173,
+      "g": 0,
+      "r": 292
+    },
+    "projected_field_nights": {
+      "u": 1112,
+      "g": 1988,
+      "r": 2461
+    }
+  },
+  "brg": {
+    "wf_bands": [
+      "r",
+      "g"
+    ],
+    "total": 570,
+    "central": 19,
+    "r_recovery": 10,
+    "temp": 21,
+    "critical_visits_served": 28,
+    "due_visits_served": 368,
+    "planned_wf_exposures": {
+      "u": 0,
+      "g": 165,
+      "r": 263
+    },
+    "projected_field_nights": {
+      "u": 939,
+      "g": 2153,
+      "r": 2432
+    }
+  },
+  "bgr": {
+    "wf_bands": [
+      "g",
+      "r"
+    ],
+    "total": 568,
+    "central": 19,
+    "r_recovery": 10,
+    "temp": 21,
+    "critical_visits_served": 26,
+    "due_visits_served": 341,
+    "planned_wf_exposures": {
+      "u": 0,
+      "g": 213,
+      "r": 213
+    },
+    "projected_field_nights": {
+      "u": 939,
+      "g": 2201,
+      "r": 2382
+    }
+  }
+}

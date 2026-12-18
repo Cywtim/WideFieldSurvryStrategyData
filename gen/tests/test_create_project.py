@@ -2,6 +2,7 @@
 import csv
 from datetime import date
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -28,6 +29,35 @@ class BuildTests(unittest.TestCase):
         spec = json.loads(self.spec.read_text())
         edit(spec)
         self.spec.write_text(json.dumps(spec))
+
+    def test_generated_editor_matches_refresh_and_preserves_target_bindings(self):
+        def edit(spec):
+            spec["programs"]["Alerts"] = dict(spec["programs"]["Deep"], kind="temp")
+            spec["target_columns"] = {"legacy_group": "bundle_id"}
+        self.configure(edit)
+        targets = self.inputs / "targets.csv"
+        with targets.open(newline="") as source:
+            original = list(csv.reader(source))
+        with targets.open("w", newline="") as dest:
+            writer = csv.writer(dest)
+            writer.writerow(original[0] + ["bundle_id"])
+            writer.writerows(row + [""] for row in original[1:])
+            writer.writerows([["Alerts", "T1", 45, -30, 8], ["Alerts", "T2", 46, -30, 8]])
+        for spec, destination in [(self.spec, self.output), (self.output / "raw/replay.json", self.root / "replay")]:
+            info = build(spec, destination)
+            editor = Path(info["editor"])
+            self.assertEqual(editor, destination / "survey-editor.html")
+            original_page = editor.read_text()
+            payload = re.search(r'<script id="project-data" type="application/json">(.*?)</script>', original_page)
+            settings = json.loads(payload.group(1))["baseline"]
+            self.assertEqual(settings["timezone"], "America/Santiago")
+            self.assertEqual([(p["id"], p["bands"]) for p in settings["sciencePrograms"]],
+                             [("Wide", ["g", "r", "i"]), ("Deep", ["i"])])
+            self.assertEqual([(t["name"], t["group"]) for t in settings["catalog"]], [("T1", 8), ("T2", 8)])
+            self.assertNotIn("survey-editor.html", (destination / "SHA256SUMS").read_text())
+            subprocess.run([sys.executable, "-B", str(GEN.parent / "tools/temp_editor"), "--profile",
+                            info["profile"], "--no-open"], capture_output=True, check=True)
+            self.assertEqual(editor.read_text(), original_page)
 
     def test_bundled_plot_reference_survives_generation_and_replay(self):
         self.configure(lambda spec: spec.update(daily_plot_reference="builtin:wfst"))
@@ -98,10 +128,11 @@ class BuildTests(unittest.TestCase):
         build(self.spec, self.output)
         replay = json.loads((self.output / "raw/replay.json").read_text())
         subprocess.run(["git", "init", "-q"], cwd=self.output, check=True)
-        shutil.copyfile(GEN.parent / ".gitignore", self.output / ".gitignore")
+        self.assertTrue((self.output / ".gitignore").is_file())
         subprocess.run(["git", "add", "."], cwd=self.output, check=True)
         listed = subprocess.check_output(["git", "ls-files", "-z"], cwd=self.output)
         tracked = set(listed.decode().split("\0"))
+        self.assertNotIn("survey-editor.html", tracked)
         self.assertIn("logs/.gitkeep", tracked)
         self.assertIn("obs/.gitkeep", tracked)
         self.assertNotIn("logs/exposures.csv", tracked)
@@ -143,7 +174,7 @@ class BuildTests(unittest.TestCase):
         self.assertEqual((profile["request_store"], targets[0]["ra_deg"]), ("operations/temp.sqlite3", 12))
 
     def test_request_store_cannot_overlap_generated_files(self):
-        for path in ("SHA256SUMS", "SHA256SUMS/requests.db", "project.json", "logs"):
+        for path in ("SHA256SUMS", "SHA256SUMS/requests.db", "project.json", "logs", "survey-editor.html"):
             with self.subTest(path=path):
                 self.configure(lambda spec: spec.update(request_store=path))
                 with self.assertRaisesRegex(ValueError, "collides"):

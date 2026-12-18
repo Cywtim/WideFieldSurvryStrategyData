@@ -1,0 +1,9 @@
+program,target_id,grid,field_id,ra_deg,dec_deg,active,legacy_group
+EX.NEP,NEP-4,,,266.88283340679,64.8543665160365,true,
+EX.M31,M31-01,,,7.42268084099131,44.5388885284394,true,
+temp,WF2250sci,wide,2250,,,true,8
+temp,WF2251sci,wide,2251,,,true,8
+temp,WF2252sci,wide,2252,,,true,8
+temp,WF2384sci,wide,2384,,,true,8
+temp,WF2383sci,wide,2383,,,true,8
+temp,LRD,,,156.376219952845,14.0358599800054,true,

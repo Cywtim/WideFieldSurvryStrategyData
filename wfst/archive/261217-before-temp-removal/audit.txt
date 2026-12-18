@@ -1,0 +1,33 @@
+Actual program counts {'EX': Counter({'u': 17, 'r': 17}), 'temp': Counter({'u': 6, 'r': 5}), 'WF': Counter({'r': 198, 'u': 138}), 'DH': Counter({'r': 27, 'g': 27, 'u': 27})}
+Merged CSV, period files, pointing maps and operational checks passed. 11 462
+Unique WF fields 220 both bands 116
+allocation_start_local 2026-12-17T22:30:00.000+08:00
+allocation_end_local 2026-12-18T07:15:47.000+08:00
+first_open_local 2026-12-17T22:30:22.000+08:00
+last_close_local 2026-12-18T07:15:05.000+08:00
+minimum_changed_filter_gap_seconds 337.0
+Candidate ['u', 'r'] 215 17 {'u': 138, 'r': 198} 1416 True None
+History {'u': 691, 'g': 1890, 'r': 2047} {'u': 811, 'g': 2094, 'r': 2048}
+Conditional projection {'u': 829, 'g': 1890, 'r': 2245}
+Revisits u {'due_served': 10, 'deadline_unserved': 148, 'recent_overdue_remaining': 68, 'older_overdue_remaining': 573, 'planned_in_cooldown': 0}
+Revisits g {'due_served': 0, 'deadline_unserved': 1, 'recent_overdue_remaining': 190, 'older_overdue_remaining': 538, 'planned_in_cooldown': 0}
+Revisits r {'due_served': 7, 'deadline_unserved': 59, 'recent_overdue_remaining': 152, 'older_overdue_remaining': 504, 'planned_in_cooldown': 0}
+Optional LRD {'u': ('scheduled', None), 'r': ('scheduled', None)}
+Optional WF1370sci {'u': ('scheduled', None), 'r': ('scheduled', None)}
+Optional WF1014sci {'u': ('scheduled', None), 'r': ('scheduled', None)}
+Optional WF1817sci {'u': ('omitted', 'no_observable_interval'), 'r': ('omitted', 'no_observable_interval')}
+Optional WF559sci {'u': ('scheduled', None), 'r': ('omitted', 'insufficient_boundary_time,late_filter_change,visibility')}
+Optional WF2250sci {'u': ('omitted', 'whole_group_unplaced:no_observable_interval'), 'r': ('omitted', 'whole_group_unplaced:no_observable_interval')}
+Optional WF2251sci {'u': ('omitted', 'whole_group_unplaced:no_observable_interval'), 'r': ('omitted', 'whole_group_unplaced:no_observable_interval')}
+Optional WF2252sci {'u': ('omitted', 'whole_group_unplaced:no_observable_interval'), 'r': ('omitted', 'whole_group_unplaced:no_observable_interval')}
+Optional WF2384sci {'u': ('omitted', 'whole_group_unplaced:no_observable_interval'), 'r': ('omitted', 'whole_group_unplaced:no_observable_interval')}
+Optional WF2383sci {'u': ('omitted', 'whole_group_unplaced:no_observable_interval'), 'r': ('omitted', 'whole_group_unplaced:no_observable_interval')}
+Optional WF2382sci {'u': ('omitted', 'whole_group_unplaced:no_observable_interval'), 'r': ('omitted', 'whole_group_unplaced:no_observable_interval')}
+Optional WF1088sci {'u': ('scheduled', None), 'r': ('scheduled', None)}
+Optional WF2180sci {'u': ('scheduled', None), 'r': ('scheduled', None)}
+Central fields 19 /19 {'r': ['1076', '1077', '1078', '1182', '1183', '1184', '1292', '1293', '1406', '1407'], 'u': ['1079', '1185', '1186', '1294', '1295', '1296', '1408', '1409', '1410']}
+Deadline unserved {'u': 148, 'g': 1, 'r': 59}
+runs [('u', 13, 0), ('r', 115, 102), ('u', 139, 138), ('r', 126, 96), ('g', 27, 0), ('u', 36, 0), ('r', 6, 0)]
+last20 Counter({'r': 6, 'u': 1})
+[['1076', '2026-12-10', 7, 'r', '23:14:30'], ['1077', '2026-11-29', 18, 'r', '23:15:17'], ['1078', '2026-11-29', 18, 'r', '23:16:04'], ['1079', '2026-12-12', 5, 'u', '00:42:04'], ['1182', '2026-11-21', 26, 'r', '23:16:51'], ['1183', '2026-11-29', 18, 'r', '23:17:38'], ['1184', '2026-11-29', 18, 'r', '23:18:25'], ['1185', '2026-12-16', 1, 'u', '00:42:51'], ['1186', '2026-12-16', 1, 'u', '00:43:38'], ['1292', '2026-12-10', 7, 'r', '23:19:12'], ['1293', '2026-11-29', 18, 'r', '23:19:59'], ['1294', '2026-12-16', 1, 'u', '00:44:25'], ['1295', '2026-12-16', 1, 'u', '00:45:12'], ['1296', '2026-12-10', 7, 'u', '00:45:59'], ['1406', '2026-12-10', 7, 'r', '23:20:46'], ['1407', '2026-12-12', 5, 'r', '23:21:33'], ['1408', '2026-12-16', 1, 'u', '00:46:46'], ['1409', '2026-12-12', 5, 'u', '00:47:33'], ['1410', '2026-12-10', 7, 'u', '00:48:20']]
+total visits 462

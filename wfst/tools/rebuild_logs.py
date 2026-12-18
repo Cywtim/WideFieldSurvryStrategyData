@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 
 from nightly_products import WFGroupCoverage
+from wfst_strategy.dither_policy import wf_dither_policies, shifted_radians
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -261,6 +262,7 @@ def target_positions(profile, root=None):
                         for r in csv_rows(root / ref["catalog"])}
     # Trusted local WFST dictionary; values are field width along RA, in radians.
     widths = np.load(root/"raw/grid/w_fov_changed.npy", allow_pickle=True).item()
+    dither_policies = wf_dither_policies(profile)
     for target in csv_rows(root / profile["targets"]):
         program, key = target["program"], target["target_id"]
         if program not in ("WF", "DH"):
@@ -268,11 +270,15 @@ def target_positions(profile, root=None):
         grid = profile["programs"][program]["grid"]
         ra, dec = fields[grid][target["field_id"]]
         if program == "WF":
-            shifted = (ra + math.degrees(widths[int(target["field_id"])] * 1.02 / 3)) % 360
             base = f"WF{key}sci"
             nominal = ("nominal", ra, dec)
-            dither = ("legacy-east-dither", shifted, dec)
-            for suffix, points in (("", [nominal, dither]), ("-1", [nominal]), ("-2", [dither])):
+            dither_points = []
+            for i, policy in enumerate(dither_policies):
+                a, b = shifted_radians(math.radians(ra), math.radians(dec),
+                                       widths[int(target["field_id"])], policy)
+                label = "legacy-east-dither" if i == 0 else "configured-dither:" + json.dumps(policy, sort_keys=True, separators=(",", ":"))
+                dither_points.append((label, math.degrees(a) % 360, math.degrees(b)))
+            for suffix, points in (("", [nominal] + dither_points), ("-1", [nominal]), ("-2", dither_points)):
                 aliases[base+suffix].append((program, key, grid, refs[grid], points))
         elif target["log_name"]:
             aliases[target["log_name"]].append((program, key, grid, refs[grid], [("corrected", ra, dec)]))

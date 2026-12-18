@@ -4,6 +4,29 @@ This repository contains telescope project directories and shared tools. The WFS
 
 To create a profile from your own fields and observing rules, see the [project generator guide](gen/README.md).
 
+Two complete WFST examples provide alternative WF partitions over the same 1,323 pointings. The four DH groups follow the WF IDs in each profile. [24-group profile](wfst24/project.json) · [96-group profile](wfst96/project.json) · [Layout and history guide](gen/wfst-group-examples.md)
+
+## Directory responsibilities
+
+| Path | Responsibility |
+|---|---|
+| `gen/` | Create a telescope project from user requirements and input tables. `gen/example/` contains synthetic inputs; new telescope directories are created on demand. |
+| `tools/temp_editor/` | Shared offline editor source for any compatible telescope profile. |
+| `<telescope>/tools/` | Telescope-specific adapters, including WFST nightly log import. |
+| `<telescope>/raw/nightly/` | Original delivered observing logs. Preserve these sources even when two nights have identical empty files. |
+| `<telescope>/raw/grid/` | Native geometry inputs and their provenance. |
+| `<telescope>/catalogs/`, `groups/`, `targets.csv` | Standardized pointings, group membership and program target assignments. |
+| `<telescope>/logs/` | Imported cumulative histories, nightly products and audit records. |
+| `<telescope>/obs/YYMMDD/` | Canonical official lists, period files, maps and rotation snapshots. No flat copies are maintained in `obs/`. |
+| `<telescope>/trials/<run>/` | Independent trial outputs and comparisons, ignored by Git. All WFST trials previously under `obs/trials/` have moved here. |
+| `<telescope>/survey-editor.html` | Current generated editor, ignored by Git. |
+| `wfst/trials/archive/temp-editor/` | Historical dated editor export, preserved locally. |
+| `wfst/archive/legacy-obs/` | Superseded flat-layout output that differs from the canonical dated output. The old December 3 map is retained here. |
+
+WFST's `logs/groups/` and `logs/legacy/sci_list/` have separate roles: the former holds current WF group histories; the latter is the migrated DH history seed. The active profile still references a traversal mask under `raw/grid/archived-dw2/`. The directory name does not imply that every file in it is unused. Preserve both dependencies when copying or reorganizing a project.
+
+The archived `reference/sky/plan_map.npz` matches the engine's packaged plotting reference. The operational profile uses `builtin:wfst`; the Data copy supports archive reconstruction and fallback use. `observations.csv` retains coordinate-bearing records, while `exposures.csv` is the matched science ledger with quality decisions. These products are intentionally separate.
+
 ## Edit the nightly survey draft
 
 Use the shared [nightly survey editor](tools/temp_editor/) with any telescope's `project.json`. From the Data checkout, open a browser draft for the local observing night:
@@ -23,6 +46,10 @@ Open **Temp** to edit temporary targets. Use **Temp group** to join a group, cre
 ## Logs in a Git checkout
 
 Git preserves the `wfst/raw/nightly/` and `wfst/logs/` directories with `.gitkeep` files. To run the WFST example below after cloning, copy `exposures.csv` from your data archive into `wfst/logs/`. For a complete copy of the snapshot, restore the nightly CSV/XLSX files to `wfst/raw/nightly/` and the two import summaries to `wfst/logs/` before checking `SHA256SUMS`. The generator example includes a small synthetic log and can run immediately. [Generator example](gen/README.md)
+
+## Configure another telescope
+
+Follow the [telescope configuration tutorial](gen/telescope-configuration.md) for a field-by-field worksheet, a runnable example using real WFST grids, temp group definitions, a 96-group variant, log ingestion and the distinction between generic and native WFST scheduling. [Example requirements](gen/wfst-example/requirements.json) · [Example targets](gen/wfst-example/targets.csv)
 
 ## Getting started
 
@@ -44,12 +71,14 @@ Install the strategy engine with its WFST scheduling dependencies and select thi
 
 ```sh
 survey-strategy --profile /path/to/wfst/project.json plan-night --night 2026-12-03 \
-  --wf-bands u r --dh-bands u g r --output-dir /path/to/new/trial
+  --wf-bands u r --dh-bands u g r --output-dir /path/to/wfst/trials/new-run
 ```
 
-The example fixes WF to u and r. Omit `--wf-bands` to let the profile choose the two filters with the fewest accepted WF field-nights among u, g and r. Each pointing and filter contributes at most once per local observing night. Within the same revisit priority, the scheduler favors a visit that completes the pointing’s three-band coverage in the window. In `wfst/native_recipe.json`, `wf_balance.window_nights` sets the window in local calendar nights, including tonight. The prior 29 nights contribute recorded coverage to a 30-night window. `bands_per_night` sets the number of automatic filters and `bands` sets the eligible filters and tie order. Set `wf_balance` to `null` to use the fixed `wf_bands` and the four-night repeat score. Inspect the `wf_balance` entry in the generated `night-plan.json` for the decision and history availability.
+The example fixes WF to u and r. Omit `--wf-bands` for automatic comparison of complete schedules across the configured filter sets. The operational WFST cadence is 4 to 7 nights per pointing and filter, based on the last accepted observation. The recipe explicitly uses `wf_balance.monthly_constraint_mode: "soft"`: monthly history informs preferences and diagnostics but supplies no per-exposure quota or final rejection cap. After timing and visibility checks, candidate ranking preserves critical revisit service and due visits, then prefers a smaller nightly WF filter-count range, more same-pointing pairs, more WF exposures and a smaller monthly range. Some revisit obligations can remain unserved and must be reported.
 
-For a new official night, omit `--output-dir` to publish numbered period CSVs, a period index, the merged CSV, maps, and a rotation snapshot in `obs/YYMMDD/`. The dated directory uses the local observing night of the selected telescope. The profile provides the site and timezone. The native recipe selects the nightly WF/DH settings, recurring NEP and M31 programs, and the project's optional temporary-target catalog. The engine and data can live in independently named directories. [WFST recipe](wfst/native_recipe.json)
+Each active field and filter contributes at most once per local observing night to the WF visit count. `window_nights: 30` includes the planned night, with the previous 29 nights supplying retained history. `bands_per_night` controls automatic filter count, `bands` supplies the pool, `same_night_pair_bands` selects the paired filters, and `nightly_balance` enables nightly-count comparison. The current pairing is u/g. Explicit `monthly_constraint_mode: "hard"` restores the historical monthly-cap policy. Set `wf_balance` to `null` to use the fixed WF filter recipe and native repeat score. Inspect `night-plan.json` for the effective mode, selected filters, nightly counts, pairing, per-filter revisit omissions and projected monthly counts. Projected accepted visits assume successful execution and quality acceptance.
+
+For a new official night, omit `--output-dir` to publish numbered period CSVs, a period index, the merged CSV, maps, and a rotation snapshot in `obs/YYMMDD/`. The dated directory uses the local observing night of the selected telescope. The profile provides the site and timezone. The native recipe selects the nightly WF/DH settings, recurring NEP and M31 programs, and the project's optional temporary-target catalog. The engine and data can live in independently named directories. Install Strategy into the active Python environment and select this Data project with `--profile`; no fixed sibling location is required. New trial outputs must be outside the entire `obs/` tree. Strategy uses earlier `obs/YYMMDD/rotation.json` snapshots for approved rotation state and ignores snapshots in `trials/`, including migrated old trials. [WFST recipe](wfst/native_recipe.json)
 
 Each new WFST night considers enabled entries in `optional_temp_catalog`. The catalog path is relative to the telescope project directory. Set a row's `enabled` value to `false` to suspend it or `true` to resume it. The thirteen rows restored from the notebook have open observing windows and use the night's WF filters. The scheduler applies their configured group, proximity, placement and exposure settings. A candidate can therefore receive fewer visits than the number of selected filters. To add a required visit for a particular night, provide a request in `--spec` or select a registered request with `--temp TARGET_ID`. Naming an additional target keeps the project's optional candidates in consideration. [WFST optional candidates](wfst/catalogs/extra-notebook-v1/temp_candidates.csv)
 
@@ -114,7 +143,7 @@ The original nightly files came from `WFST/data/wfstlog/`. The XLSX and CSV for 
 
 For this replay, an `accepted` exposure met all four strict thresholds in the notebook's plotting code (`Ellipticity < 0.15`, `FWHM < 2.5`, `Background < 7000`, and `N_Sources > 700`). The plot title gives a source-count threshold of 800. The import statistics account for missing quality measurements, unreliable positional matches, and filters outside the program recipe. Matching exposure centers to current fields or known dithers establishes target identity. An exact sky-area measurement requires the camera footprint. See `wfst/logs/import_summary.json` for the snapshot totals.
 
-The WF replay uses u/g/r, a revisit interval of 3–4 local observing nights, and a four-night freshness window for each band. The DH trial uses the initial example's 1–2-night revisit interval and requires one exposure of at least 90 seconds per band for a complete visit. Shorter accepted exposures count toward the exposure frequency. The site is Lenghu. Filter-change, slew, and readout times, geometric limits, and priorities come from the initial trial profile. Use site-confirmed parameters and the night's allocated time window for operational scheduling.
+The current WF profile uses u/g/r, a revisit interval of 4 to 7 local observing nights and a seven-night freshness window. These settings supersede the original snapshot's 3-to-4-night WF example. The DH profile uses a 1-to-2-night interval and one exposure of at least 90 seconds per band for a complete visit. Shorter accepted exposures still count toward exposure frequency. The site is Lenghu. Read the selected profile and native recipe for the instrument limits, program recipes and nightly planning rules.
 
 The `raw/grid/` and `raw/nightly/` directories preserve the originals. The derived CSV for 2026-04-15 duplicates the CSV for 2026-04-16. The original XLSX workbooks contain different records for those two nights, so the replay uses the April 15 workbook for April 15. The exposure history is built from individual nightly records. Group percentages, schedule files, and cumulative snapshots are excluded.
 

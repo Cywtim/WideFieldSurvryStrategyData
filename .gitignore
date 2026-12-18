@@ -14,7 +14,7 @@ trail/
 trails/
 
 # Generated offline telescope editor with local nightly plan data.
-/*/survey-editor.html
+survey-editor.html
 
 # Local interpreter, operating system, and request database files.
 .DS_Store
@@ -23,3 +23,11 @@ __pycache__/
 .venv/
 *.sqlite3
 *.sqlite3-*
+
+# Generated distributable archives.
+/dist/
+
+# Keep the WFST schedule directory tree, but store schedule files locally.
+/wfst/obs/**
+!/wfst/obs/**/
+!/wfst/obs/**/.gitkeep

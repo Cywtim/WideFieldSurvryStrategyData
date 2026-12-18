@@ -1,0 +1,214 @@
+{
+  "central_single": {
+    "bands": [
+      "u",
+      "g"
+    ],
+    "monthly_range": {
+      "mode": "soft",
+      "enforced": false,
+      "excess_over_reference": 0,
+      "metric": "max_minus_min_accepted_field_nights",
+      "retained_range": 1195,
+      "previous_30_night_range": 1302,
+      "maximum_allowed_range": 1195,
+      "projected_range": 1162,
+      "passed": true,
+      "assumption": "All scheduled ordinary WF exposures pass quality checks. The reference cap is enforced only in hard mode."
+    },
+    "feasible": true,
+    "valid_schedule": true,
+    "nightly_balance": {
+      "enabled": true,
+      "unit": "distinct ordinary WF field/filter/night visits",
+      "selected_bands": [
+        "u",
+        "g"
+      ],
+      "visits_by_band": {
+        "u": 104,
+        "g": 248
+      },
+      "range": 144,
+      "monthly_necessary_range_lower_bound": 0,
+      "hypothetical_hard_monthly_lower_bound": 0,
+      "excess_over_monthly_lower_bound": 144,
+      "note": "The lower bound omits visibility, route and cadence restrictions; attainment is not guaranteed."
+    },
+    "deadline_visits_served": 78,
+    "recent_overdue_visits_served": 25,
+    "critical_visits_served": 103,
+    "due_visits_served": 252,
+    "same_night_pair_fields": 47,
+    "planned_wf_exposures": {
+      "u": 104,
+      "g": 248,
+      "r": 0
+    },
+    "projected_field_nights": {
+      "u": 1077,
+      "g": 2239,
+      "r": 2168
+    },
+    "pair_retry_margin": 0
+  },
+  "more_temp": {
+    "bands": [
+      "u",
+      "g"
+    ],
+    "monthly_range": {
+      "mode": "soft",
+      "enforced": false,
+      "excess_over_reference": 13,
+      "metric": "max_minus_min_accepted_field_nights",
+      "retained_range": 1195,
+      "previous_30_night_range": 1302,
+      "maximum_allowed_range": 1195,
+      "projected_range": 1208,
+      "passed": false,
+      "assumption": "All scheduled ordinary WF exposures pass quality checks. The reference cap is enforced only in hard mode."
+    },
+    "feasible": true,
+    "valid_schedule": true,
+    "nightly_balance": {
+      "enabled": true,
+      "unit": "distinct ordinary WF field/filter/night visits",
+      "selected_bands": [
+        "u",
+        "g"
+      ],
+      "visits_by_band": {
+        "u": 65,
+        "g": 255
+      },
+      "range": 190,
+      "monthly_necessary_range_lower_bound": 0,
+      "hypothetical_hard_monthly_lower_bound": 0,
+      "excess_over_monthly_lower_bound": 190,
+      "note": "The lower bound omits visibility, route and cadence restrictions; attainment is not guaranteed."
+    },
+    "deadline_visits_served": 54,
+    "recent_overdue_visits_served": 21,
+    "critical_visits_served": 75,
+    "due_visits_served": 235,
+    "same_night_pair_fields": 35,
+    "planned_wf_exposures": {
+      "u": 65,
+      "g": 255,
+      "r": 0
+    },
+    "projected_field_nights": {
+      "u": 1038,
+      "g": 2246,
+      "r": 2168
+    },
+    "pair_retry_margin": 0
+  },
+  "ur": {
+    "bands": [
+      "u",
+      "r"
+    ],
+    "monthly_range": {
+      "mode": "soft",
+      "enforced": false,
+      "excess_over_reference": 89,
+      "metric": "max_minus_min_accepted_field_nights",
+      "retained_range": 1195,
+      "previous_30_night_range": 1302,
+      "maximum_allowed_range": 1195,
+      "projected_range": 1284,
+      "passed": false,
+      "assumption": "All scheduled ordinary WF exposures pass quality checks. The reference cap is enforced only in hard mode."
+    },
+    "feasible": true,
+    "valid_schedule": true,
+    "nightly_balance": {
+      "enabled": true,
+      "unit": "distinct ordinary WF field/filter/night visits",
+      "selected_bands": [
+        "u",
+        "r"
+      ],
+      "visits_by_band": {
+        "u": 129,
+        "r": 218
+      },
+      "range": 89,
+      "monthly_necessary_range_lower_bound": 0,
+      "hypothetical_hard_monthly_lower_bound": 0,
+      "excess_over_monthly_lower_bound": 89,
+      "note": "The lower bound omits visibility, route and cadence restrictions; attainment is not guaranteed."
+    },
+    "deadline_visits_served": 10,
+    "recent_overdue_visits_served": 24,
+    "critical_visits_served": 34,
+    "due_visits_served": 216,
+    "same_night_pair_fields": 0,
+    "planned_wf_exposures": {
+      "u": 129,
+      "g": 0,
+      "r": 218
+    },
+    "projected_field_nights": {
+      "u": 1102,
+      "g": 1991,
+      "r": 2386
+    },
+    "pair_retry_margin": 0
+  },
+  "gr": {
+    "bands": [
+      "g",
+      "r"
+    ],
+    "monthly_range": {
+      "mode": "soft",
+      "enforced": false,
+      "excess_over_reference": 184,
+      "metric": "max_minus_min_accepted_field_nights",
+      "retained_range": 1195,
+      "previous_30_night_range": 1302,
+      "maximum_allowed_range": 1195,
+      "projected_range": 1379,
+      "passed": false,
+      "assumption": "All scheduled ordinary WF exposures pass quality checks. The reference cap is enforced only in hard mode."
+    },
+    "feasible": true,
+    "valid_schedule": true,
+    "nightly_balance": {
+      "enabled": true,
+      "unit": "distinct ordinary WF field/filter/night visits",
+      "selected_bands": [
+        "g",
+        "r"
+      ],
+      "visits_by_band": {
+        "g": 160,
+        "r": 184
+      },
+      "range": 24,
+      "monthly_necessary_range_lower_bound": 0,
+      "hypothetical_hard_monthly_lower_bound": 0,
+      "excess_over_monthly_lower_bound": 24,
+      "note": "The lower bound omits visibility, route and cadence restrictions; attainment is not guaranteed."
+    },
+    "deadline_visits_served": 29,
+    "recent_overdue_visits_served": 4,
+    "critical_visits_served": 33,
+    "due_visits_served": 324,
+    "same_night_pair_fields": 0,
+    "planned_wf_exposures": {
+      "u": 0,
+      "g": 160,
+      "r": 184
+    },
+    "projected_field_nights": {
+      "u": 973,
+      "g": 2151,
+      "r": 2352
+    },
+    "pair_retry_margin": 0
+  }
+}
